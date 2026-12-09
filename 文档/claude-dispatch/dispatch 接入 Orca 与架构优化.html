@@ -147,16 +147,16 @@ svg text{font-family:var(--sans);fill:var(--ink)}
 <div class="wrap">
 
 <header>
-  <div class="kicker">dispatch 0.10.0 · 优化记录</div>
+  <div class="kicker">dispatch 0.10.0 – 0.11.0 · 优化记录</div>
   <h1>dispatch 接入 Orca 与架构优化</h1>
-  <p class="lede">这一版让 dispatch 在 Orca 里能把独立的工作派给多个 worker 并行做，并且让文档多了一个出口。同时把整个插件的架构过了一遍：五个小问题当场修掉，七条较大的建议留待决定。</p>
-  <div class="meta">更新于 2026-12-10 · 版本 0.9.0 → 0.10.0 · 改动尚未提交</div>
+  <p class="lede">0.10.0 让 dispatch 在 Orca 里能把独立的工作派给多个 worker 并行做，并且让文档多了一个出口。同时把整个插件的架构过了一遍：五个小问题当场修掉，七条较大的建议里，四条在 0.11.0 做完，三条留待决定。</p>
+  <div class="meta">更新于 2026-12-10 · 版本 0.9.0 → 0.11.0 · 已合入 main 并推送</div>
 </header>
 
 <div class="tiles">
-  <div class="tile"><b>60 → 80</b><span>测试用例数，全部通过</span></div>
-  <div class="tile"><b>+约 500 token</b><span>常驻开销，只在 Orca 会话里才有</span></div>
-  <div class="tile"><b>3 路</b><span>同时并行的 worker 上限</span></div>
+  <div class="tile"><b>60 → 141</b><span>测试用例数，全部通过</span></div>
+  <div class="tile"><b>5049 → 4372</b><span>ROUTER.md 瘦身前后的字节数</span></div>
+  <div class="tile"><b>2 + 1</b><span>首次真实并行：两个 worker 加主会话</span></div>
 </div>
 
 <h2><span class="n">01</span>之前和现在</h2>
@@ -176,7 +176,7 @@ svg text{font-family:var(--sans);fill:var(--ink)}
       <p>一个会话从头做到尾，每组做完审一次。L4 写了“最多 3 路并行”，但没有说怎么做。</p>
     </div>
     <div class="now">
-      <div class="cap">现在 · 0.10.0（在 Orca 里）</div>
+      <div class="cap">现在 · 0.11.0（在 Orca 里）</div>
       <div class="row">
         <span class="st dim">规格</span><span class="ar">→</span>
         <div class="par">
@@ -195,16 +195,18 @@ svg text{font-family:var(--sans);fill:var(--ink)}
 </figure>
 
 <div class="tbl"><table>
-  <tr><th>方面</th><th>之前（0.9.0）</th><th>现在（0.10.0）</th></tr>
+  <tr><th>方面</th><th>之前（0.9.0）</th><th>现在（0.11.0）</th></tr>
   <tr><td>L4 的并行</td><td class="wrapok">只有一句“最多 3 路，需要 git worktree”，由进程内的 builder 承担，没有具体做法</td><td class="wrapok">每个独立的子 L3 派一个 Orca worker，各占一个子 worktree，有完整的派出和收口流程</td></tr>
   <tr><td>L3 的任务组</td><td class="wrapok">主会话逐组串行</td><td class="wrapok">文件不重叠、接口已定的几组可以并行；其余照旧</td></tr>
   <tr><td>换一种 agent</td><td class="wrapok">不支持</td><td class="wrapok">你点名即可，例如让 Codex 或 Antigravity 来做或来审。它们不加载 dispatch，验证命令要在任务说明里写全</td></tr>
   <tr><td>中断后恢复</td><td class="wrapok"><code>tasks.md</code> 记提交号和审查结论</td><td class="wrapok">另外记下每路的派出编号和分支，清上下文后能找回 worker</td></tr>
   <tr><td>文档出口</td><td class="wrapok">只有文档站</td><td class="wrapok">文档站加 Orca 产物，共用一次敏感检查</td></tr>
   <tr><td>规格审阅页</td><td class="wrapok">用系统浏览器打开本地文件</td><td class="wrapok">直接显示在聊天回复里</td></tr>
-  <tr><td>常驻开销</td><td class="wrapok">约 2.6k token</td><td class="wrapok">在 Orca 里约 3k；不在 Orca 里不变</td></tr>
+  <tr><td>L3 流程细则</td><td class="wrapok">写在常驻规则里，每个会话都加载</td><td class="wrapok">挪进 <code>dispatch:l3-flow</code>，定为 L3 以上、你同意开工时才加载</td></tr>
+  <tr><td>常驻开销</td><td class="wrapok">约 2.6k token</td><td class="wrapok">不在 Orca 里约 2.4k；在 Orca 里约 2.9k</td></tr>
   <tr><td>验证脚本</td><td class="wrapok">多参数调用会把参数拆坏</td><td class="wrapok">已修</td></tr>
-  <tr><td>测试</td><td class="wrapok">60 个，只覆盖文档站、知识库同步和笔记渲染</td><td class="wrapok">80 个，补上了 hook、验证脚本和产物出口</td></tr>
+  <tr><td>配置读取</td><td class="wrapok">两个脚本各有一份，写法略有出入</td><td class="wrapok">合成一份，两个脚本共用</td></tr>
+  <tr><td>测试和 CI</td><td class="wrapok">60 个用例，只覆盖文档站、知识库同步和笔记渲染；没有 CI</td><td class="wrapok">141 个用例，补上了 hook、验证脚本、产物出口、配置和知识库检索；每次推送在 ubuntu 和 macos 上自动跑</td></tr>
 </table></div>
 
 <h2><span class="n">02</span>整体架构</h2>
@@ -385,47 +387,73 @@ svg text{font-family:var(--sans);fill:var(--ink)}
   <tr><td class="wrapok">知识库同步读笔记时打开文件后没关</td><td class="wrapok">改成用完即关</td></tr>
 </table></div>
 
-<h2><span class="n">06</span>还没动的建议</h2>
-<p class="sub">这些改动面更大，或者要先看并行流程实际用起来怎样，所以只列出来。</p>
+<h2><span class="n">06</span>七条建议的去向</h2>
+<p class="sub">架构评估留下七条建议。四条在 0.11.0 做完，三条没动。</p>
 
 <figure>
   <div class="bars">
-    <div class="bar"><span class="name">ROUTER.md</span><div class="track"><div class="fill" style="width:81.4%"></div><div class="fill hot" style="width:18.6%"></div></div><span class="val">5049</span></div>
+    <div class="bar"><span class="name">ROUTER 改前</span><div class="track"><div class="fill" style="width:81.4%"></div><div class="fill hot" style="width:18.6%"></div></div><span class="val">5049</span></div>
+    <div class="bar"><span class="name">ROUTER 改后</span><div class="track"><div class="fill" style="width:86.6%"></div></div><span class="val">4372</span></div>
     <div class="bar"><span class="name">ORCA.md</span><div class="track"><div class="fill add" style="width:34.4%"></div></div><span class="val">1739</span></div>
     <div class="bar"><span class="name">KB.md</span><div class="track"><div class="fill" style="width:27.3%"></div></div><span class="val">1377</span></div>
     <div class="bar"><span class="name">PERSONAL.md</span><div class="track"><div class="fill" style="width:27.1%"></div></div><span class="val">1367</span></div>
     <div class="bar"><span class="name">PAGES.md</span><div class="track"><div class="fill" style="width:19.3%"></div></div><span class="val">972</span></div>
   </div>
   <div class="legend">
-    <span><i style="background:var(--t2)"></i>原有规则</span>
-    <span><i style="background:var(--warn)"></i>其中 L3 流程那一条，939 字节</span>
-    <span><i style="background:var(--accent)"></i>这一版新增</span>
+    <span><i style="background:var(--t2)"></i>常驻规则</span>
+    <span><i style="background:var(--warn)"></i>改前的 L3 流程那一条，939 字节</span>
+    <span><i style="background:var(--accent)"></i>0.10.0 新增，只在 Orca 里加载</span>
   </div>
-  <figcaption><b>图 5 · 常驻规则各文件的大小（字节）。</b>L3 流程是单独一条长段，占 <code>ROUTER.md</code> 近五分之一，而问答和 L0 的会话用不到它。这是第 1 条建议的依据。</figcaption>
+  <figcaption><b>图 5 · 常驻规则各文件的大小（字节）。</b>L3 流程原来是单独一条长段，问答和 L0 的会话用不到它。挪进 skill 后常驻规则里只留一行骨架。之后另一项工作往 <code>ROUTER.md</code> 加了半句文档模板的指引，目前是 4483 字节；新加的预算测试把上限定在 4500。</figcaption>
 </figure>
 
 <div class="tbl"><table>
-  <tr><th>#</th><th>建议</th><th>为什么</th><th>优先级</th></tr>
-  <tr><td>1</td><td class="wrapok"><b>ROUTER 瘦身</b>：常驻规则只留定级和每级一行，L3、L4 的细则挪进 skill</td><td class="wrapok">L3 开工前本来就要征得你同意，那是加载细则的自然时机。代价是多依赖一次 skill 加载</td><td><span class="tag hi">高</span></td></tr>
-  <tr><td>2</td><td class="wrapok"><b>L3 的交接改用 worker</b>：把执行阶段派给一个新 worker，主会话留下来审查</td><td class="wrapok">现在靠手动清上下文再重启。这会改 L3 的主路径，建议并行流程用过几次再定</td><td><span class="tag mid">中</span></td></tr>
-  <tr><td>3</td><td class="wrapok"><b>配置读取合成一份</b></td><td class="wrapok">两个脚本各读一遍配置，而且只有一个认测试用的配置路径，另一个没法隔离测试</td><td><span class="tag mid">中</span></td></tr>
-  <tr><td>4</td><td class="wrapok"><b>给 <code>dispatch-kb</code> 补测试，加 CI</b></td><td class="wrapok">345 行，含打分和版本折叠，目前一个用例都没有</td><td><span class="tag mid">中</span></td></tr>
-  <tr><td>5</td><td class="wrapok"><b>拆分 <code>dispatch-pages</code></b></td><td class="wrapok">敏感检查、建站、git、hook 都在一个九百多行的文件里</td><td><span class="tag lo">低</span></td></tr>
-  <tr><td>6</td><td class="wrapok"><b>覆盖日志要么用起来，要么去掉</b></td><td class="wrapok">手动指定级别会记日志，设计上用来回看自动定级哪里不准，但没有工具读它</td><td><span class="tag lo">低</span></td></tr>
-  <tr><td>7</td><td class="wrapok"><b>更新 README 的模型名和消耗表</b></td><td class="wrapok">还写着上一代的模型名</td><td><span class="tag lo">低</span></td></tr>
+  <tr><th>#</th><th>建议</th><th>结果</th><th>状态</th></tr>
+  <tr><td>1</td><td class="wrapok"><b>ROUTER 瘦身</b></td><td class="wrapok">L3、L4 细则挪进 <code>dispatch:l3-flow</code>。清上下文之后要继续 L3 任务时，常驻规则里那一行会提示先加载它、再读 <code>tasks.md</code></td><td><span class="tag done">已做</span></td></tr>
+  <tr><td>3</td><td class="wrapok"><b>配置读取合成一份</b></td><td class="wrapok">合成 <code>lib/config.py</code>。解析行为不变，唯一的变化是知识库脚本也认测试用的配置路径</td><td><span class="tag done">已做</span></td></tr>
+  <tr><td>4</td><td class="wrapok"><b>给 <code>dispatch-kb</code> 补测试，加 CI</b></td><td class="wrapok">42 个黑盒用例，没有发现 bug。CI 在 ubuntu 上已通过；macos 那一半在本文更新时还在排队，没有结果</td><td><span class="tag done">已做</span></td></tr>
+  <tr><td>7</td><td class="wrapok"><b>更新 README 的模型名和消耗表</b></td><td class="wrapok">模型名改成别名的说法；消耗表注明是 2026 年 9 月的估算，没有重算</td><td><span class="tag done">已做</span></td></tr>
+  <tr><td>2</td><td class="wrapok"><b>L3 的交接改用 worker</b></td><td class="wrapok">会改 L3 的主路径，等并行流程再多用几次</td><td><span class="tag mid">没动</span></td></tr>
+  <tr><td>5</td><td class="wrapok"><b>拆分 <code>dispatch-pages</code></b></td><td class="wrapok">九百多行的单文件，收益不大，优先级低</td><td><span class="tag lo">没动</span></td></tr>
+  <tr><td>6</td><td class="wrapok"><b>覆盖日志的去留</b></td><td class="wrapok">要么加统计命令，要么去掉，需要先定方向</td><td><span class="tag lo">没动</span></td></tr>
 </table></div>
 
-<h2><span class="n">07</span>还没验证的地方</h2>
+<h2><span class="n">07</span>并行流程第一次实跑</h2>
+<p class="sub">0.11.0 本身就是用 <code>dispatch:parallel</code> 做的：三组文件互不重叠，两组派给 worker，一组留在主会话。</p>
+
+<div class="tbl"><table>
+  <tr><th>路</th><th>做什么</th><th>谁做</th><th>结果</th></tr>
+  <tr><td>A</td><td class="wrapok">配置读取合成一份</td><td class="wrapok">Orca worker</td><td class="wrapok">完成。它回头问了一个取舍，协调者按“行为不变”定了</td></tr>
+  <tr><td>B</td><td class="wrapok">知识库检索的测试和 CI</td><td class="wrapok">Orca worker</td><td class="wrapok">完成，42 个用例</td></tr>
+  <tr><td>C</td><td class="wrapok">ROUTER 瘦身和 README</td><td class="wrapok">主会话</td><td class="wrapok">完成</td></tr>
+</table></div>
+
+<div class="cols">
+  <div class="card yes"><div class="ch">跑通并验证了的</div><ul>
+    <li>显式指定基点后，两个 worktree 确实从协调分支的提交检出</li>
+    <li>派出、汇报、唤醒、合并、合并后重新验证，整条链路正常</li>
+    <li>三组合并后审查通过，没有问题</li>
+  </ul></div>
+  <div class="card no"><div class="ch">出过的岔子</div><ul>
+    <li>同一个目录里还有另一个会话在工作，一次“全部加入暂存”把它没做完的文件带进了提交。发现后撤了出来，它的文件没动</li>
+    <li>一次验证失败被命令写法掩盖，导致提交早了一步。失败的是对方当时没写完的测试</li>
+    <li>三组只合起来审了一次，没有按流程逐路各审一次</li>
+  </ul></div>
+</div>
+<p>第一个岔子已经写回流程：工作区里有别人的改动时，只按明确的路径提交，不切分支，不暂存全部。</p>
+
+<h2><span class="n">08</span>还没验证的地方</h2>
 <ul>
-  <li><b>完整的并行流程没跑过。</b>只验证了单个只读 worker 的派出和回报。多路 worker 在子 worktree 里写代码再合并，要等第一个真实的 L3 或 L4 任务。</li>
-  <li><b>新 worktree 的检出基点是按帮助文档写的。</b>文档说不指定基点时用仓库默认基点，所以规则要求显式指定协调分支，并让 worker 开工前自查；没有实测。</li>
+  <li><b>CI 的 macos 那一半还没出结果。</b>这是 CI 第一次在 GitHub 上跑，ubuntu 已通过。</li>
   <li><b>产物链接是否匿名可访问没确认。</b>在弄清之前，按“拿到链接的人都能看”对待。</li>
-  <li><b>产物出口这一轮增量没有独立审查。</b>它有 8 个用例覆盖，用例里用的是假的 Orca 命令；真实链路跑过一次，就是发布这篇文档本身，两个出口都成功。</li>
+  <li><b>产物出口没有独立审查。</b>它有 8 个用例覆盖，用例里用的是假的 Orca 命令；真实链路跑过，就是发布这篇文档本身，两个出口都成功。</li>
+  <li><b>并行流程只跑过一次，而且是三路都不大的任务。</b>有合并冲突、worker 中途受阻、需要排队的情况还没遇到过。</li>
+  <li><b>其他 agent（Codex、Antigravity 等）当 worker 没有实际派过</b>，只确认了 Orca 能列出它们。</li>
 </ul>
 
-<div class="note">下一步建议先做第 1 条（ROUTER 瘦身），再找一个真实的 L3 任务把并行流程跑一遍，根据实际情况修订 <code>dispatch:parallel</code>。</div>
+<div class="note">通过插件市场安装的机器不会自动更新，需要在那边手动更新一次插件。手册和接入指南还是 9 月的版本，没有提 Orca 编排和产物出口。</div>
 
-<footer>dispatch 0.10.0 · 更新于 2026-12-10</footer>
+<footer>dispatch 0.11.0 · 更新于 2026-12-10</footer>
 </div>
 </body>
 </html>

@@ -18,7 +18,7 @@
     {
       "slug": "dispatch-orca-optimization",
       "title": "dispatch 接入 Orca 与架构优化",
-      "description": "dispatch 0.10.0：接入 Orca 并行编排和产物出口，顺手修掉的五个问题，以及七条还没动的架构优化建议",
+      "description": "dispatch 0.10.0–0.11.0：接入 Orca 并行编排和产物出口，ROUTER 瘦身、配置合并、补测试和 CI，以及并行流程第一次实跑的结果",
       "tags": [
         "dispatch",
         "Orca",
