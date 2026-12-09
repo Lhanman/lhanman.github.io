@@ -32,6 +32,22 @@
       "path": "文档/claude-dispatch/dispatch 接入 Orca 与架构优化.html"
     },
     {
+      "slug": "dispatch-manual",
+      "title": "dispatch 分级调度手册",
+      "description": "dispatch 插件手册（0.11.0）：分层方案、七条原则、运行过程、五个级别、模型与消耗、Orca 并行编排、知识库与个人笔记库、文档站与 Orca 产物、上手步骤和已知限制",
+      "tags": [
+        "dispatch",
+        "ClaudeCode",
+        "工作流",
+        "插件",
+        "Orca"
+      ],
+      "project": "claude-dispatch",
+      "created": "2026-09-19",
+      "updated": "2026-12-10",
+      "path": "文档/claude-dispatch/dispatch 分级调度手册.html"
+    },
+    {
       "slug": "ashare-quant-x1-review",
       "title": "X1 外围进策略 · 审阅页",
       "description": "X1 外围数据进策略规格审阅页",
@@ -357,21 +373,6 @@
       "created": "2026-09-25",
       "updated": "2026-09-25",
       "path": "文档/ashare-quant/盘前简报安装指南.html"
-    },
-    {
-      "slug": "dispatch-manual",
-      "title": "dispatch 分级调度手册",
-      "description": "dispatch 插件手册：分层方案、七条核心原理、运行过程、五个级别、审查环节、模型与消耗、知识库、文档站、脑暴和上手步骤",
-      "tags": [
-        "dispatch",
-        "ClaudeCode",
-        "工作流",
-        "插件"
-      ],
-      "project": "claude-dispatch",
-      "created": "2026-09-19",
-      "updated": "2026-09-22",
-      "path": "文档/claude-dispatch/dispatch 分级调度手册.html"
     },
     {
       "slug": "dispatch-design",

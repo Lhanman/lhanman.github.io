@@ -126,6 +126,7 @@ td code{white-space:nowrap}
 
 /* 知识库阶梯 */
 .ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.ladder.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rung{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;display:grid;gap:6px;align-content:start}
 .rung .k{font:600 11px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
 .rung code{font-size:12px;white-space:normal}
@@ -157,7 +158,7 @@ dl.faq dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
 }
 @media (max-width:620px){
   .layer{grid-template-columns:minmax(0,1fr);gap:2px}
-  .ladder{grid-template-columns:minmax(0,1fr)}
+  .ladder,.ladder.four{grid-template-columns:minmax(0,1fr)}
   .flow li{grid-template-columns:minmax(0,1fr);gap:0}
   .flow .when{text-align:left;padding:10px 0 0 22px}
   .ex div{grid-template-columns:minmax(0,1fr);gap:2px}
@@ -176,6 +177,7 @@ dl.faq dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
     <li><a href="#flow">运行过程</a></li>
     <li><a href="#tiers">五个级别</a></li>
     <li><a href="#agents">模型与消耗</a></li>
+    <li><a href="#orca">Orca 编排</a></li>
     <li><a href="#kb">知识库</a></li>
     <li><a href="#pages">文档站</a></li>
     <li><a href="#start">如何使用</a></li>
@@ -186,16 +188,17 @@ dl.faq dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
 
 <main>
 <header>
-  <span class="eyebrow">Claude Code 插件 · dispatch 0.5.0 · 更新于 2026-09-22</span>
+  <span class="eyebrow">Claude Code 插件 · dispatch 0.11.0 · 更新于 2026-12-10</span>
   <h1>dispatch 分级调度</h1>
-  <p class="lede">先判断任务有多复杂，再决定走多重的流程。小事直接做；大事才请出需求拷问、规格文档、子 agent 和终审。目标是在 Pro 订阅的额度里，把 token 花在真正需要的地方。</p>
+  <p class="lede">先判断任务有多复杂，再决定走多重的流程。小事直接做；大事才请出需求拷问、规格文档、子 agent 和终审；在 Orca 里，互不相干的大块工作还可以派给多个 worker 同时做。目标是在 Pro 订阅的额度里，把 token 花在真正需要的地方。</p>
   <div class="ramp" aria-hidden="true"><i style="background:var(--t0)"></i><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i></div>
   <div class="chips">
     <span class="chip"><b>✔</b> 已加载 · 校验通过</span>
-    <span class="chip">常驻约 2.3k token / 会话</span>
+    <span class="chip">常驻约 4k token / 会话（估算）</span>
     <span class="chip">与技术栈无关</span>
     <span class="chip">接入个人知识库</span>
     <span class="chip">HTML 自动发布到文档站</span>
+    <span class="chip">在 Orca 里可并行</span>
   </div>
 </header>
 
@@ -204,11 +207,11 @@ dl.faq dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
   <h2>一套规则，五层分工</h2>
   <p class="sub">同一套重流程用在所有任务上，小改动也要付出拷问、规格和审查的成本；一律轻装上阵，大改动又容易返工。dispatch 在动手前先定级，让流程的重量和任务的风险相称。</p>
   <div class="layers">
-    <div class="layer"><b>规则层</b><code>ROUTER.md · KB.md</code><span>会话开始时注入：怎么定级、每级怎么做、何时查和写知识库</span></div>
+    <div class="layer"><b>规则层</b><code>ROUTER.md · KB.md · PERSONAL.md · PAGES.md · ORCA.md</code><span>会话开始时注入：怎么定级、每级怎么做、何时查和写知识库。后四个文件配置了对应能力（或运行在 Orca 里）才注入</span></div>
     <div class="layer"><b>编排层</b><code>主会话</code><span>定级、执行、判断要不要派子 agent，所有决策留在这里</span></div>
-    <div class="layer"><b>委派层</b><code>scout · reviewer · builder</code><span>只做两件事：替主会话省上下文，或给出独立判断</span></div>
+    <div class="layer"><b>委派层</b><code>scout · reviewer · spec-checker · builder · Orca worker</code><span>替主会话省上下文，或给出独立判断；在 Orca 里还能把独立的大块工作分给 worker 同时做</span></div>
     <div class="layer det"><b>确定性层</b><code>hooks · dispatch-verify · dispatch-kb · dispatch-pages</code><span>本地脚本完成，不调用模型、不耗额度</span></div>
-    <div class="layer"><b>沉淀层</b><code>知识库 · 文档站 · OpenSpec 归档 · overrides.log</code><span>把方案、决策、踩坑、HTML 文档和定级偏差留下来，下次复用</span></div>
+    <div class="layer"><b>沉淀层</b><code>知识库 · 个人笔记库 · 文档站 · Orca 产物 · OpenSpec 归档 · overrides.log</code><span>把方案、决策、踩坑、HTML 文档和定级偏差留下来，下次复用</span></div>
   </div>
   <p>插件本身不含任何项目事实。验证命令和知识库目录由 <code>/dispatch:setup</code> 写进各项目的 CLAUDE.md，个人路径放在本机的 <code>~/.claude/dispatch/config</code>。同一个插件可以原样用在任何项目、任何机器上。</p>
 </section>
@@ -222,8 +225,8 @@ dl.faq dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
     <li><b>主会话是消耗大头，子 agent 要算账</b><span>约九成消耗在主会话。子 agent 只在两种情况下派：替主会话读大量文件，或需要一个不受主会话思路影响的审查。</span><em>ROUTER.md · 子 agent</em></li>
     <li><b>能用脚本的地方不用模型</b><span>验证不派 agent，改用脚本跑命令；知识库检索不派 agent，改用脚本出摘要；级别标记由 hook 识别。</span><em>dispatch-verify · dispatch-kb · hooks</em></li>
     <li><b>上下文是最稀缺的资源</b><span>构建日志落盘，只回摘要；知识库逐层打开；子 agent 回报限 30–40 行；任务组之间 <code>/clear</code>。</span><em>输出上限 · 上下文卫生</em></li>
-    <li><b>判断留在主会话，重复劳动交出去</b><span>需要权衡的实现留在主会话；规格已经写清的机械性任务组才交给 builder。</span><em>dispatch:builder</em></li>
-    <li><b>人在关键节点把关</b><span>L3 以上先征得同意；规格经你审阅才执行；写进知识库的内容先给你看。</span><em>征得同意 · 规格审阅 · 写入确认</em></li>
+    <li><b>判断留在主会话，重复劳动交出去</b><span>需要权衡的实现留在主会话；规格已经写清的机械性任务组才交给 builder。派给 Orca worker 时也一样：定级、规格、合并、验证、审查都不外包。</span><em>dispatch:builder · dispatch:parallel</em></li>
+    <li><b>人在关键节点把关</b><span>L3 以上先征得同意；规格先由 spec-checker 查一遍缺口，再配一页大白话的审阅页给你审，你批准才执行；写进知识库的内容先给你看。</span><em>征得同意 · 规格审阅 · 写入确认</em></li>
     <li><b>定级可以纠正，也可以校准</b><span>写 <code>#L2</code> 就能指定级别，它是下限，要升级会先问你；每次指定和升级确认都记一行日志，积累下来就是修改定级规则的依据。</span><em>prompt-submit.sh · overrides.log</em></li>
   </ol>
 </section>
@@ -233,14 +236,14 @@ dl.faq dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
   <h2>一条需求经过什么</h2>
   <p class="sub">绿色标签的环节由本地脚本完成，不调用模型。</p>
   <ol class="flow">
-    <li><div class="when">会话开始</div><div class="what"><b>注入规则</b><p>SessionStart hook 输出 ROUTER.md；配置了知识库时追加 KB.md。新会话、<code>/clear</code>、<code>/compact</code> 之后都会重新注入。</p><span class="cost zero">本地脚本</span></div></li>
+    <li><div class="when">会话开始</div><div class="what"><b>注入规则</b><p>SessionStart hook 输出 ROUTER.md；配置了知识库、个人笔记库、文档站时各追加一段规则，运行在 Orca 里时再追加 ORCA.md。新会话、<code>/clear</code>、<code>/compact</code> 之后都会重新注入。</p><span class="cost zero">本地脚本</span></div></li>
     <li><div class="when">每条消息</div><div class="what"><b>识别手动级别</b><p>UserPromptSubmit hook 查找 <code>#L0</code>–<code>#L4</code>。找到就告诉模型按该级别执行，并往 overrides.log 记一行；找不到就什么也不输出。你指定的级别是下限：执行中出现升级信号时先停下问你，你回复 <code>#L3</code> 这样的标记确认后才升级。</p><span class="cost zero">本地脚本</span></div></li>
     <li><div class="when">动手前</div><div class="what"><b>定级</b><p>主会话按风险最高的信号判定级别，回复第一行写 <code>〔L2 · 依据〕</code>。L0 和问答、调研类请求不写。</p><span class="cost model">主会话</span></div></li>
     <li><div class="when">L2 以上</div><div class="what"><b>查知识库</b><p><code>dispatch-kb search</code> 每篇笔记只回一行摘要，挑中后再看大纲、读小节。</p><span class="cost zero">本地脚本</span></div></li>
     <li><div class="when">执行</div><div class="what"><b>按级别走流程</b><p>按下一节的流程执行，需要时派子 agent。执行中随时重判，升级或降级时说明原因。</p><span class="cost model">主会话 + 按需子 agent</span></div></li>
     <li><div class="when">收尾</div><div class="what"><b>验证</b><p><code>dispatch-verify &lt;命令&gt;</code>：完整日志写进临时文件，只回显退出码、报错行和末尾几行。没通过不得声称完成。</p><span class="cost zero">本地脚本</span></div></li>
     <li><div class="when">值得留下时</div><div class="what"><b>沉淀</b><p>L3 归档后，或 L2 得出值得保留的结论时，提议用 <code>/dispatch:note</code> 写笔记，你确认后才写入。</p><span class="cost model">主会话</span></div></li>
-    <li><div class="when">生成 HTML 后</div><div class="what"><b>发布到文档站</b><p>发布 Artifact 页面后，hook 给出现成的发布命令；<code>dispatch-pages</code> 做敏感检查、补全页面、更新目录页并推送。</p><span class="cost zero">本地脚本</span></div></li>
+    <li><div class="when">生成 HTML 后</div><div class="what"><b>发布到文档站</b><p>发布 Artifact 页面后，hook 给出现成的发布命令；<code>dispatch-pages</code> 做敏感检查、补全页面、更新目录页并推送。在 Orca 里，同一份文件还会发成 Orca 产物。</p><span class="cost zero">本地脚本</span></div></li>
   </ol>
 </section>
 
@@ -251,23 +254,25 @@ dl.faq dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
   <div class="tiers">
     <div class="tier" style="--c:var(--t0)"><div class="lv"><b>L0</b><span>直做</span></div><div class="bd"><p class="when">一句话说得清的改动：错字、配置值、重命名。</p><p class="steps">直接改 → 最小验证</p><span class="gate">直接执行 · 无判定行</span></div></div>
     <div class="tier" style="--c:var(--t1)"><div class="lv"><b>L1</b><span>快修</span></div><div class="bd"><p class="when">位置明确的 bug 或小功能，不超过 3 个文件，不碰公共接口。</p><p class="steps">三行意图（目标 / 不做什么 / 验收）→ 修 bug 先写复现测试 → 改 → 验证。原因不明时转 systematic-debugging。</p><span class="gate">判定后直接执行</span></div></div>
-    <div class="tier" style="--c:var(--t2)"><div class="lv"><b>L2</b><span>标准</span></div><div class="bd"><p class="when">跨模块、需求有歧义、新依赖，或碰到公共接口、数据模型、并发、删除。</p><p class="steps">查知识库 → 范围不清派 scout → grilling 最多一轮 → Plan 模式出方案 → 测试先行实现 → 验证通过后派 reviewer 审一次。</p><span class="gate">判定后直接执行</span></div></div>
-    <div class="tier" style="--c:var(--t3)"><div class="lv"><b>L3</b><span>特性</span></div><div class="bd"><p class="when">一个会话做不完；改公共接口、持久化格式或做数据迁移；新增一块完整能力。</p><p class="steps">grill-me → OpenSpec 提案 → 你审规格 → 按任务组执行，每组做完审一次（组间 <code>/clear</code>）→ reviewer 终审（Opus）→ 核对规格 → 归档 → 沉淀笔记。没有 OpenSpec 时，方案写到 <code>docs/plans/</code>。</p><span class="gate ask">先征得你同意</span></div></div>
-    <div class="tier" style="--c:var(--t4)"><div class="lv"><b>L4</b><span>史诗</span></div><div class="bd"><p class="when">新子系统或大改造，要先做架构决策。</p><p class="steps"><code>/opsx:explore</code> 定决策 → 拆成多个 L3 逐个走。只有真正独立的部分才并行，最多 3 路，用 git worktree 隔离。</p><span class="gate ask">先征得你同意</span></div></div>
+    <div class="tier" style="--c:var(--t2)"><div class="lv"><b>L2</b><span>标准</span></div><div class="bd"><p class="when">跨模块、需求有歧义、新依赖，或碰到公共接口、数据模型、并发、删除。</p><p class="steps">查知识库 → 范围不清派 scout → grilling 最多一轮 → Plan 模式出方案（开头两三句大白话，末尾列「审查重点」）→ 测试先行实现 → 验证通过后派 reviewer 审一次。</p><span class="gate">判定后直接执行</span></div></div>
+    <div class="tier" style="--c:var(--t3)"><div class="lv"><b>L3</b><span>特性</span></div><div class="bd"><p class="when">一个会话做不完；改公共接口、持久化格式或做数据迁移；新增一块完整能力。</p><p class="steps">grill-me → OpenSpec 提案 → spec-checker 查缺口 → 生成 HTML 审阅页 → 你审规格 → 按任务组执行，每组做完审一次并在 tasks.md 记账 → reviewer 终审（Opus）→ 核对规格 → 归档 → 沉淀笔记。没有 OpenSpec 时，方案写到 <code>docs/plans/</code>。这套细则放在 <code>dispatch:l3-flow</code> 里，你同意开工时才加载。</p><span class="gate ask">先征得你同意</span></div></div>
+    <div class="tier" style="--c:var(--t4)"><div class="lv"><b>L4</b><span>史诗</span></div><div class="bd"><p class="when">新子系统或大改造，要先做架构决策。</p><p class="steps"><code>/opsx:explore</code> 定决策 → 拆成多个 L3 逐个走。只有真正独立的部分才并行，最多 3 路，用 git worktree 隔离。在 Orca 里，每一路派一个 worker。</p><span class="gate ask">先征得你同意</span></div></div>
   </div>
 </section>
 
 <section id="agents">
   <span class="kicker">模型与消耗</span>
   <h2>谁用什么模型</h2>
-  <p class="sub">插件的 agent 在各自文件里写死了模型，不随主会话变贵。主会话的模型和强度由你自己设置，插件不改。</p>
+  <p class="sub">插件的 agent 在各自文件里写明了模型，不随主会话变贵。Sonnet、Opus 写的是别名，跟随 Claude Code 当前对应的版本。主会话的模型和强度由你自己设置，插件不改。</p>
   <div class="tbl"><table>
     <thead><tr><th>角色</th><th>模型</th><th>什么时候用</th><th>边界</th></tr></thead>
     <tbody>
-      <tr><td class="n">主会话</td><td>你的设置（当前 Opus 5 xhigh）</td><td>所有任务</td><td>负责定级和所有需要判断的决策</td></tr>
-      <tr><td class="n">scout</td><td>Haiku 4.5</td><td>要读 5 个以上文件，或进入不熟悉的区域</td><td>只读，不加载 CLAUDE.md，最多 12 轮，回报 ≤ 40 行</td></tr>
-      <tr><td class="n">reviewer</td><td>Sonnet 5；L3 终审指定 Opus 5</td><td>L2 验证通过后一次；L3 每个任务组一次、交付前终审一次</td><td>只看改动差异，只报正确性问题和遗漏的需求，≤ 40 行</td></tr>
-      <tr><td class="n">builder</td><td>Sonnet 5</td><td>规格明确的机械性任务组、L4 并行分支</td><td>遇到歧义就停下回报，≤ 30 行</td></tr>
+      <tr><td class="n">主会话</td><td>你的设置</td><td>所有任务</td><td>负责定级和所有需要判断的决策</td></tr>
+      <tr><td class="n">scout</td><td>Haiku 5.5</td><td>要读 5 个以上文件，或进入不熟悉的区域</td><td>只读，不加载 CLAUDE.md，最多 12 轮，回报 ≤ 40 行</td></tr>
+      <tr><td class="n">reviewer</td><td>Sonnet；L3 终审指定 Opus</td><td>L2 验证通过后一次；L3 每个任务组一次、交付前终审一次</td><td>只看改动差异，只报正确性问题和遗漏的需求，≤ 40 行</td></tr>
+      <tr><td class="n">spec-checker</td><td>Sonnet</td><td>L3 规格交给你审之前一次</td><td>只读；站在将来实现者的角度，列出开工前还得问的问题，≤ 40 行</td></tr>
+      <tr><td class="n">builder</td><td>Sonnet</td><td>规格明确的机械性任务组；不在 Orca 里时的 L4 并行分支</td><td>遇到歧义就停下回报，≤ 30 行</td></tr>
+      <tr><td class="n">Orca worker</td><td>跟主会话相同，除非你点名</td><td>只在 Orca 里：L4 相互独立的子 L3；L3 里文件不重叠的任务组；你点名要另一种 agent 时</td><td>独立会话、独立 worktree；不重新定级，不碰知识库和文档站，有歧义回头问</td></tr>
       <tr><td class="n">验证</td><td>不用模型</td><td>每次声称完成之前</td><td><code>dispatch-verify</code> 脚本</td></tr>
     </tbody>
   </table></div>
@@ -278,7 +283,33 @@ dl.faq dd{margin:4px 0 0;color:var(--muted);font-size:14.5px}
     <div class="bar"><span class="lbl">Opus 5 medium + 本插件编制</span><span class="track"><i style="width:23%"></i></span><span class="v">≈23%</span></div>
     <div class="bar"><span class="lbl">Sonnet 5 + 本插件编制</span><span class="track"><i style="width:12%"></i></span><span class="v">≈12%</span></div>
   </div>
-  <p class="note">按一个月 60 个 L1、25 个 L2、6 个 L3 估算，用 API 价格作权重，只用于比较高低。Pro 额度按模型怎么折算官方没有公布，实际以 <code>/usage</code> 为准。当前配置里约九成消耗在主会话，额度紧张时先调主会话的模型或 <code>/effort</code>。</p>
+  <p class="note">这张图是 2026 年 9 月按当时的模型和价格估算的，之后模型已经更新，没有重算。按一个月 60 个 L1、25 个 L2、6 个 L3 估算，用 API 价格作权重，只用于比较高低。Pro 额度按模型怎么折算官方没有公布，实际以 <code>/usage</code> 为准。当前配置里约九成消耗在主会话，额度紧张时先调主会话的模型或 <code>/effort</code>。</p>
+</section>
+
+<section id="orca">
+  <span class="kicker">Orca 编排</span>
+  <h2>独立的工作，分给几个 worker 同时做</h2>
+  <p class="sub">只在 Orca 里生效，不用配置：hook 看到 Orca 的环境变量就追加一段编排规则。不在 Orca 里时，流程和原来完全一样。</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>进程内子 agent</th><th>Orca worker</th></tr></thead>
+    <tbody>
+      <tr><td class="n">是什么</td><td>主会话里的一次调用，当轮返回</td><td>独立会话、独立 worktree，做完由 Orca 把结果送回来</td></tr>
+      <tr><td class="n">适合</td><td>只读检索、规格检查、审查、几分钟的机械性任务</td><td>要写不少代码、彼此独立、值得各占一个分支的工作</td></tr>
+      <tr><td class="n">代价</td><td>一次调用的 token</td><td>十几秒启动，一份完整上下文，一次合并</td></tr>
+      <tr><td class="n">什么时候用</td><td>L2 以上按流程用</td><td>L4 的独立子 L3；L3 里文件不重叠、接口已定的任务组；你点名要另一种 agent 时</td></tr>
+    </tbody>
+  </table></div>
+  <h3>一轮并行怎么走</h3>
+  <ol class="start">
+    <li><div><b>先证明独立</b><span>列出每一路会改的文件，有交集的不并行；要用到另一路产物的，等那一路合并、审查完再派。</span></div></li>
+    <li><div><b>规格提交后才派</b><span>新 worktree 从提交里检出，没提交的规格 worker 看不到。同时最多 3 路。</span></div></li>
+    <li><div><b>派出后记账，然后等</b><span>在 tasks.md 记下每路的派出编号。主会话结束这一轮，worker 提问或做完时 Orca 会叫醒它。</span></div></li>
+    <li><div><b>逐路收口</b><span>合并 → 在合并后的代码上重新验证 → reviewer 审这一路 → 勾 tasks.md。worker 自己跑过的验证不算数。</span></div></li>
+    <li><div><b>全部合完再终审</b><span>跑完整验证和终审。清理 worktree 之前会先问你。</span></div></li>
+  </ol>
+  <p>细则在 <code>dispatch:parallel</code> 里，用到时才加载。主会话始终是协调者：定级、规格、和你确认、合并、验证、审查、写知识库和发文档站都不外包。</p>
+  <p><strong>换一种 agent。</strong>你点名时可以让 Codex、Gemini、Antigravity 这类 agent 来做或来审，用 <code>orca agent installed</code> 查这台机器上有哪些。它们不加载 dispatch，所以任务说明里要写原始的验证命令和完整的约束，审查全部留给主会话。</p>
+  <p class="note">想关掉这部分，在环境里设 <code>DISPATCH_ORCA=off</code>。0.11.0 本身就是用这套流程做的，过程和踩到的坑见 <a href="https://lhanman.github.io/p/dispatch-orca-optimization/">dispatch 接入 Orca 与架构优化</a>。</p>
 </section>
 
 <section id="kb">
@@ -312,21 +343,30 @@ source: dispatch
     <li>只写事实和结论；不贴大段代码，用 <code>路径:行号</code> 指向代码。</li>
     <li>不改你已有的笔记，不在知识库里执行 git 操作，除非你要求。</li>
   </ul>
+  <h3>个人笔记库：和工程知识库分开</h3>
+  <p>配置 <code>personal_dir</code> 后多一个库，记跟人有关的事：经历、习惯、计划、学习、复盘。两个库互不检索，工程检索里不会混进生活笔记。问起你自己的事时先 <code>dispatch-kb search 词 --personal</code>；说「记一下」时按 <code>/dispatch:note</code> 写入，同样先给你确认。这个库不会同步到文档站。</p>
+  <h3>把指定目录的笔记同步到文档站</h3>
+  <p>配置 <code>kb_public</code>（允许公开的顶层目录）后，<code>dispatch-pages kb-sync</code> 把这些目录里的笔记同步到文档站，网址是 <code>/kb/&lt;slug&gt;/</code>，并生成一张知识图谱 <code>/graph/</code>。默认什么都不同步。白名单之外的目录根本不会被读取；单篇可以用 <code>publish: false</code> 退出；敏感检查命中就整篇跳过，没有放行开关；指向未公开笔记的链接会换成「（未公开）」。</p>
 </section>
 
 <section id="pages">
   <span class="kicker">文档站</span>
   <h2>生成的 HTML，自动汇成一个文档站</h2>
   <p class="sub">每次生成或更新 HTML 文档（包括 Artifact 页面），都同步发布到 <a href="https://lhanman.github.io/">lhanman.github.io</a>。目录页按发布记录自动生成，可以搜索、按标签筛选。</p>
-  <div class="ladder">
+  <div class="ladder four">
     <div class="rung"><span class="k">触发</span><code>PostToolUse · Artifact</code><span>Artifact 页面发布后，hook 给出带文件路径和 slug 的发布命令；已发布过的页面按更新处理</span><span class="out">没配置文档站时不输出</span></div>
     <div class="rung"><span class="k">把关</span><code>dispatch-pages publish</code><span>先查本机路径、邮箱、密钥、敏感词和 Artifact 专属能力，命中就停下给你看</span><span class="out">退出码 3，未发布</span></div>
     <div class="rung"><span class="k">上线</span><code>/p/&lt;slug&gt;/</code><span>仓库里按项目分目录、用中文标题存放（<code>文档/&lt;项目&gt;/&lt;标题&gt;.html</code>），推送后由 GitHub Actions 部署成英文网址</span><span class="out">约 1 分钟后生效</span></div>
+    <div class="rung"><span class="k">第二个出口</span><code>Orca 产物</code><span>在 Orca 里发布时，同一份文件同时发成 Orca 产物，输出里两个链接都有。两个出口共用一次敏感检查</span><span class="out">链接 30 天有效，再次发布顺延</span></div>
   </div>
   <p><strong>站点是公开的。</strong>GitHub Pages 即使用私有仓库发布，页面也谁都能打开，所以工作项目的内部内容不发布。拦截哪些词写在 <code>~/.claude/dispatch/config</code> 的 <code>pages_deny</code> 里，随时可以增删；确认无妨的内容，可以用 <code>--allow</code> 放行。</p>
 <pre><code>dispatch-pages publish page.html --slug my-page --desc "一句话摘要" --tags 标签1,标签2 --project 项目
 dispatch-pages search 手册          <span class="c"># 每篇一行，先查有没有发布过，避免重复</span>
-dispatch-pages list · check · remove · rebuild</code></pre>
+dispatch-pages list · check · remove · rebuild
+dispatch-pages kb-sync --dry-run   <span class="c"># 先看会同步哪些笔记、哪些被拦下</span></code></pre>
+  <p>Orca 产物这一步失败只提示一行，不影响文档站；<code>remove</code> 下线文档时产物一并删除。不想要这个出口，在配置里写 <code>orca_artifacts=off</code>。产物链接会过期，长期保存以文档站为准。</p>
+  <h3>写给别人看的文档：用模板</h3>
+  <p>产品调研、PRD、技术方案、测试报告、发布说明、使用手册这类交付给别人看的文档，按 <code>dispatch:doc</code> 的模板写：16 类文档共用一套六块骨架和同一种手绘画风。样例见 <a href="https://lhanman.github.io/p/doc-templates/">全链路文档模板</a>。L2 方案、L3 规格和知识库笔记不套这套模板。</p>
 </section>
 
 <section id="start">
@@ -352,10 +392,14 @@ dispatch-pages list · check · remove · rebuild</code></pre>
   <h3>L3 完整走一遍</h3>
 <pre><code><span class="c"># 你同意按 L3 走之后</span>
 /dispatch:grill-me              <span class="c"># 逐条拷问，直到没有未决问题</span>
-/opsx:propose &lt;变更名&gt;          <span class="c"># 生成提案、规格、设计、任务清单</span>
+/opsx:propose &lt;变更名&gt;          <span class="c"># 生成提案、规格、设计、任务清单；提案开头先写两三句大白话</span>
+<span class="c"># 自动：spec-checker 读一遍规格，把缺口补上，只把要你拍板的问题带给你</span>
+<span class="c"># 自动：生成 HTML 审阅页（改前改后示意图、影响范围、要你拍板的事）</span>
 <span class="c"># 你审阅规格，满意后</span>
 /clear
-/opsx:apply                     <span class="c"># 按任务组执行，每组做完派 reviewer 审一次，组间 /clear；机械性任务组可交给 builder</span>
+/opsx:apply                     <span class="c"># 按任务组执行，每组做完审一次，提交后在 tasks.md 记账；机械性任务组可交给 builder</span>
+<span class="c"># 在 Orca 里：文件不重叠的几组可以派给 worker 同时做</span>
+<span class="c"># 中途 /clear 或压缩之后：先读 tasks.md，已勾掉的组不重做</span>
 <span class="c"># reviewer 以 Opus 终审一次</span>
 /opsx:verify                    <span class="c"># 核对实现是否符合规格</span>
 /opsx:archive                   <span class="c"># 归档</span>
@@ -372,24 +416,28 @@ dispatch-pages list · check · remove · rebuild</code></pre>
       <tr><td><code>/dispatch:setup</code></td><td>项目接入：验证矩阵、git、OpenSpec、知识库目录（只能手动调用）</td></tr>
       <tr><td><code>/dispatch:grill-me</code></td><td>L3 需求拷问，问到没有未决问题为止</td></tr>
       <tr><td><code>/dispatch:brainstorm</code></td><td>脑暴：发散 8–12 个想法，归成 3–4 个方向对比，收敛到 1–2 个推荐</td></tr>
-      <tr><td><code>/dispatch:note</code></td><td>把方案、决策、踩坑或指南写进知识库，先给你确认</td></tr>
+      <tr><td><code>/dispatch:note</code></td><td>把方案、决策、踩坑或指南写进知识库，或把经历、计划、学习、复盘写进个人笔记库，先给你确认</td></tr>
       <tr><td><code>/opsx:propose</code> · <code>apply</code> · <code>verify</code> · <code>archive</code></td><td>OpenSpec 规格流程：提案 → 执行 → 核对 → 归档</td></tr>
       <tr><td><code>/opsx:explore</code></td><td>L4 先探索、定架构决策</td></tr>
       <tr><td><code>dispatch-verify &lt;命令&gt;</code></td><td>跑验证命令，只回显摘要；失败时列出报错行和末尾 40 行</td></tr>
-      <tr><td><code>dispatch-kb search</code> · <code>outline</code> · <code>dirs</code> · <code>list</code></td><td>分层检索知识库</td></tr>
-      <tr><td><code>dispatch-pages publish</code> · <code>search</code> · <code>list</code> · <code>remove</code></td><td>发布 HTML 到文档站、查找已发布的文档、下线</td></tr>
+      <tr><td><code>dispatch-kb search</code> · <code>outline</code> · <code>dirs</code> · <code>list</code></td><td>分层检索知识库；加 <code>--personal</code> 改查个人笔记库</td></tr>
+      <tr><td><code>dispatch-pages publish</code> · <code>search</code> · <code>list</code> · <code>remove</code></td><td>发布 HTML 到文档站（在 Orca 里同时发成 Orca 产物）、查找已发布的文档、下线</td></tr>
+      <tr><td><code>dispatch-pages kb-sync</code></td><td>把白名单目录里的笔记同步到文档站，并重建知识图谱</td></tr>
       <tr><td><code>claude plugin details dispatch</code></td><td>查看插件的常驻 token 开销</td></tr>
     </tbody>
   </table></div>
-  <p>另有三个 skill 会在需要时由规则自动调用：<code>test-driven-development</code>（L2 以上）、<code>code-review</code>（L2 起派审查、处理审回的意见）和 <code>systematic-debugging</code>（原因不明，或修过一次没好）。</p>
+  <p>另有这些 skill 会在需要时由规则自动调用：<code>test-driven-development</code>（L2 以上）、<code>code-review</code>（L2 起派审查、处理审回的意见）、<code>systematic-debugging</code>（原因不明，或修过一次没好）、<code>l3-flow</code>（L3 以上的完整流程）、<code>spec-check</code> 和 <code>spec-page</code>（L3 规格交给你之前）、<code>parallel</code>（在 Orca 里并行）、<code>doc</code>（写给别人看的文档）。</p>
 
   <h3>文件都在哪</h3>
   <div class="tbl"><table>
     <thead><tr><th>位置</th><th>内容</th></tr></thead>
     <tbody>
       <tr><td><code>~/workbench/claude-dispatch/</code></td><td>插件源码，通过 <code>~/.claude/skills/dispatch</code> 软链加载；改完执行 <code>/reload-plugins</code></td></tr>
-      <tr><td><code>router/ROUTER.md</code> · <code>KB.md</code></td><td>定级和流程规则、知识库规则，想调整行为就改这两个文件</td></tr>
-      <tr><td><code>~/.claude/dispatch/config</code></td><td>本机配置：知识库（<code>kb_dir</code>、<code>kb_exclude</code>）和文档站（<code>pages_repo</code>、<code>pages_url</code>、<code>pages_title</code>、<code>pages_deny</code>）</td></tr>
+      <tr><td><code>router/ROUTER.md</code></td><td>定级和流程规则，每个会话都加载，按字计较；有测试卡着不超过 4500 字节</td></tr>
+      <tr><td><code>router/KB.md</code> · <code>PERSONAL.md</code> · <code>PAGES.md</code> · <code>ORCA.md</code></td><td>知识库、个人笔记库、文档站、Orca 编排的规则，各自满足条件才注入</td></tr>
+      <tr><td><code>skills/</code></td><td>各流程的细则，用到才加载。L3、L4 的完整流程在 <code>l3-flow</code>，并行在 <code>parallel</code></td></tr>
+      <tr><td><code>tests/</code> · <code>.github/workflows/ci.yml</code></td><td>脚本和 hook 的测试：<code>python3 -m unittest discover -s tests</code>；每次推送自动跑</td></tr>
+      <tr><td><code>~/.claude/dispatch/config</code></td><td>本机配置：知识库（<code>kb_dir</code>、<code>kb_exclude</code>、<code>kb_public</code>）、个人笔记库（<code>personal_dir</code>）、文档站（<code>pages_repo</code>、<code>pages_url</code>、<code>pages_title</code>、<code>pages_deny</code>）和 Orca 产物开关（<code>orca_artifacts</code>）</td></tr>
       <tr><td><code>~/workbench/lhanman.github.io/</code></td><td>文档站仓库：<code>文档/&lt;项目&gt;/&lt;标题&gt;.html</code> 是各篇文档，没有项目的放在 <code>文档/其他/</code>；线上网址是英文的 <code>/p/&lt;slug&gt;/</code>，由 <code>.github/</code> 里的部署流程生成；<code>index.html</code>、<code>README.md</code>、<code>catalog.json</code> 自动生成</td></tr>
       <tr><td><code>~/.claude/dispatch/overrides.log</code></td><td>每次手动指定级别的记录：时间、级别、目录</td></tr>
       <tr><td><code>$TMPDIR/dispatch-verify/</code></td><td>验证命令的完整日志</td></tr>
@@ -410,21 +458,27 @@ dispatch-pages list · check · remove · rebuild</code></pre>
     <dt>想脑暴？</dt>
     <dd>直接说「脑暴一下……」，或执行 <code>/dispatch:brainstorm</code>。结论要落地就转入对应级别的流程；要留存就写成知识库笔记，或整理成 HTML 发到文档站。</dd>
     <dt>额度还是不够用？</dt>
-    <dd>先降主会话：换 Sonnet 5，或把 <code>/effort</code> 调低；做 L3 规划时可以临时切到 <code>/model opusplan</code>（规划用 Opus，执行用 Sonnet）。再在 <code>settings.json</code> 的 <code>env</code> 里加 <code>"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"</code>，内置的 Explore、Plan agent 就不会继承主会话的贵模型。</dd>
+    <dd>先降主会话：换 Sonnet，或把 <code>/effort</code> 调低；做 L3 规划时可以临时切到 <code>/model opusplan</code>（规划用 Opus，执行用 Sonnet）。再在 <code>settings.json</code> 的 <code>env</code> 里加 <code>"CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"</code>，内置的 Explore、Plan agent 就不会继承主会话的贵模型。</dd>
     <dt>项目没有 OpenSpec？</dt>
     <dd>L3 会把方案写到 <code>docs/plans/</code>。需要时在项目里执行 <code>openspec init --tools claude</code>。</dd>
+    <dt>在 Orca 里，什么时候会并行？</dt>
+    <dd>只有 L3、L4 里能拆出两路以上互不重叠的工作时才会，L0–L2 不派 worker。也可以直接说「这几组并行做」或「让 Codex 审一遍」。派之前会把分路表给你看。</dd>
+    <dt>worker 做到一半有疑问怎么办？</dt>
+    <dd>它会回头问主会话。主会话能从规格里答的就直接答，并记进 tasks.md；涉及你看得见的行为取舍，会来问你。</dd>
     <dt>知识库没生效？</dt>
     <dd>执行 <code>dispatch-kb path</code>，检查 <code>~/.claude/dispatch/config</code> 里的 <code>kb_dir</code>。这部分功能还需要本机有 python3。</dd>
   </dl>
   <h3>已知限制</h3>
   <ul>
-    <li>常驻开销约 2.3k token/会话：路由规则约 1.2k，知识库规则约 250，文档站规则约 100，其余约 800 是各 skill 和 agent 的描述。</li>
+    <li>常驻开销约 4k token/会话，是估算：各 skill 和 agent 的描述约 1.7k（<code>claude plugin details dispatch</code> 的数字）；hook 注入的规则不在这个数字里，全部配置都打开时约 2.4k，在 Orca 里再加约 500。</li>
     <li>文档站是公开的，是否发布只靠敏感检查判断；敏感词列表要你自己维护。</li>
     <li>消耗对比是用 API 价格估算的相对值；Pro 额度的实际折算方式未公开。</li>
     <li>定级由模型判断，会有偏差；目前靠 <code>#L</code> 纠正和手动复盘，还没有自动复盘。</li>
     <li>知识库里的旧笔记没有 frontmatter，检索时摘要取的是正文第一段，可能不准。</li>
     <li>插件里的 agent 不支持 <code>hooks</code>、<code>mcpServers</code>、<code>permissionMode</code> 这几个字段，这是 Claude Code 对插件 agent 的限制。</li>
-    <li>插件仓库只执行过 <code>git init</code>，还没有提交。</li>
+    <li>并行流程只真实跑过一次，是三路都不大的任务；合并冲突、worker 中途受阻、排队这些情况还没遇到过。别的 agent 当 worker 没有实际派过。</li>
+    <li>Orca 产物的链接最后一次更新后 30 天过期；链接是否不登录也能打开没有确认过，先按「拿到链接的人都能看」对待。</li>
+    <li>CI 在 ubuntu 上已经跑通；macos 那一半第一次运行时没等到 GitHub 的机器就被取消了，还没有结果。</li>
     <li>Artifact 发布后的提醒 hook 已用模拟输入测过，还没在真实会话里触发过。</li>
   </ul>
 </section>
