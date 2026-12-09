@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="dispatch 0.10.0：接入 Orca 并行编排和产物出口，顺手修掉的五个问题，以及七条还没动的架构优化建议">
+<link rel="index" href="../../index.html">
+<title>dispatch 接入 Orca 与架构优化</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#F3F4F6; --paper:#FFFFFF; --ink:#161A21; --muted:#5B6372; --rule:#DADDE3; --code-bg:#E9EBEF;
+  --t1:#6680B3; --t2:#4865AA; --t3:#2E4893; --t-soft:#E4E8F2;
+  --accent:#A86A12; --accent-soft:#F6EBD8;
+  --ok:#2C7A4F; --ok-soft:#E0F0E6; --warn:#B4442C; --warn-soft:#F8E4DE;
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#0F1218; --paper:#171B23; --ink:#E6E9EF; --muted:#9AA3B2; --rule:#2B313C; --code-bg:#222834;
+    --t1:#7F9AD0; --t2:#93ABDD; --t3:#B4C6EC; --t-soft:#212A3F;
+    --accent:#E0A54A; --accent-soft:#3A2D14;
+    --ok:#6CC395; --ok-soft:#173326; --warn:#E88D76; --warn-soft:#3B1F18;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.75 var(--sans)}
+.wrap{max-width:920px;margin:0 auto;padding:40px 20px 72px}
+header{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:28px}
+.kicker{font:600 12px/1 var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+h1{font:900 34px/1.25 var(--serif);margin:12px 0 10px;text-wrap:balance}
+.lede{font-size:17px;color:var(--muted);margin:0;max-width:44em}
+.meta{font:400 13px/1.6 var(--mono);color:var(--muted);margin-top:14px}
+h2{font:900 24px/1.3 var(--serif);margin:52px 0 6px;padding-top:6px}
+h2 .n{font:600 14px/1 var(--mono);color:var(--accent);margin-right:10px;vertical-align:3px}
+h3{font:700 17px/1.4 var(--sans);margin:28px 0 6px}
+p{margin:10px 0}
+.sub{color:var(--muted);margin-top:0}
+code{font:400 .86em var(--mono);background:var(--code-bg);padding:1px 5px;border-radius:4px;word-break:break-word}
+ul{padding-left:1.2em;margin:10px 0}
+li{margin:5px 0}
+.new{display:inline-block;font:600 11px/1 var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:3px;padding:3px 5px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 4px}
+.tile{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.tile b{display:block;font:600 24px/1.2 var(--mono);color:var(--t3)}
+.tile span{font-size:13px;color:var(--muted)}
+
+figure{margin:20px 0 8px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:18px}
+figcaption{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.6}
+figcaption b{color:var(--ink)}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:760px;display:block;width:100%;height:auto}
+
+/* 图 1：分层 */
+.layer{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:stretch;padding:10px 0;border-top:1px dashed var(--rule)}
+.layer:first-child{border-top:0;padding-top:0}
+.layer>.lh{margin:0;font:700 13px/1.4 var(--sans);color:var(--muted);padding-top:6px}
+.layer>.lh small{display:block;font:400 12px/1.4 var(--sans);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--t-soft);color:var(--t3);border-radius:6px;padding:5px 10px;font:500 13px/1.4 var(--sans)}
+.chip small{display:block;font:400 11.5px/1.35 var(--sans);color:var(--muted)}
+.chip.opt{background:transparent;border:1px dashed var(--t1)}
+.chip.add{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent)}
+.chip.mono{font-family:var(--mono);font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+
+/* 图 3：出口 */
+.flow{display:grid;grid-template-columns:1fr auto 1.1fr auto 1.5fr;gap:10px;align-items:center}
+.box{border:1px solid var(--rule);border-radius:8px;padding:12px 14px;background:var(--ground)}
+.box b{display:block;font-size:14.5px}
+.box>span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block;margin-top:2px}
+.box.gate{border-color:var(--warn);background:var(--warn-soft)}
+.box.add{border-color:var(--accent);background:var(--accent-soft)}
+.arrow{font:400 20px/1 var(--mono);color:var(--muted)}
+.outs{display:grid;gap:10px}
+
+/* 图 4：条形 */
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:118px 1fr 62px;gap:10px;align-items:center;font-size:13px}
+.bar .name{font-family:var(--mono);font-size:12.5px}
+.bar .track{height:18px;background:var(--ground);border-radius:4px;overflow:hidden;display:flex}
+.bar .fill{background:var(--t2);height:100%}
+.bar .fill.hot{background:var(--warn)}
+.bar .fill.add{background:var(--accent)}
+.bar .val{font:400 12.5px var(--mono);color:var(--muted);text-align:right}
+
+.tbl{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--paper);border:1px solid var(--rule);border-radius:8px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.6}
+th{font:700 13px var(--sans);color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap}
+td.wrapok{white-space:normal}
+.tag{display:inline-block;font:600 12px/1 var(--sans);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.tag.hi{background:var(--warn-soft);color:var(--warn)}
+.tag.mid{background:var(--accent-soft);color:var(--accent)}
+.tag.lo{background:var(--t-soft);color:var(--t3)}
+.tag.done{background:var(--ok-soft);color:var(--ok)}
+
+.note{border:1px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:8px;margin:16px 0;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.card .ch{margin:0 0 6px;font:700 15px var(--sans)}
+.card.yes .ch{color:var(--ok)} .card.no .ch{color:var(--warn)}
+.card ul{margin:0;font-size:14.5px}
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
+
+svg text{font-family:var(--sans);fill:var(--ink)}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .wrap{padding:28px 16px 56px}
+  h1{font-size:27px} h2{font-size:21px}
+  .tiles{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr;gap:6px}
+  .flow{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg);justify-self:center}
+  .cols{grid-template-columns:1fr}
+  .bar{grid-template-columns:86px 1fr 52px}
+  figure{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">dispatch 0.10.0 · 优化记录</div>
+  <h1>dispatch 接入 Orca 与架构优化</h1>
+  <p class="lede">这一版让 dispatch 在 Orca 里能把独立的工作派给多个 worker 并行做，并且让文档多了一个出口。同时把整个插件的架构过了一遍：五个小问题当场修掉，七条较大的建议留待决定。</p>
+  <div class="meta">更新于 2026-12-09 · 版本 0.9.0 → 0.10.0 · 改动尚未提交</div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><b>60 → 80</b><span>测试用例数，全部通过</span></div>
+  <div class="tile"><b>+约 500 token</b><span>常驻开销，只在 Orca 会话里才有</span></div>
+  <div class="tile"><b>3 路</b><span>同时并行的 worker 上限</span></div>
+</div>
+
+<h2><span class="n">01</span>整体架构</h2>
+<p class="sub">插件分四层。越往上越“常驻”、越要省字；越往下越确定、越不花模型的钱。</p>
+
+<figure>
+  <div class="layer">
+    <div class="lh">入口<small>三个 hook，本地脚本</small></div>
+    <div class="chips">
+      <div class="chip">SessionStart<small>注入规则</small></div>
+      <div class="chip">UserPromptSubmit<small>识别 #L0–#L4</small></div>
+      <div class="chip">PostToolUse<small>页面发布后提示同步</small></div>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="lh">常驻规则<small>每个会话都加载</small></div>
+    <div class="chips">
+      <div class="chip mono">ROUTER.md<small>定级、流程、升降级</small></div>
+      <div class="chip opt mono">KB.md<small>配了知识库才有</small></div>
+      <div class="chip opt mono">PERSONAL.md<small>配了个人笔记库才有</small></div>
+      <div class="chip opt mono">PAGES.md<small>配了文档站才有</small></div>
+      <div class="chip add mono">ORCA.md<small>在 Orca 里才有</small></div>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="lh">按需加载<small>用到才进上下文</small></div>
+    <div class="chips">
+      <div class="chip">skill<small>grilling · spec-check · spec-page · code-review · TDD · 调试 · note · 脑暴 · setup</small></div>
+      <div class="chip add">skill：parallel<small>怎么派 worker、怎么收口</small></div>
+      <div class="chip">进程内子 agent<small>scout · reviewer · spec-checker · builder</small></div>
+      <div class="chip add">Orca worker<small>独立会话 + 独立 worktree</small></div>
+    </div>
+  </div>
+  <div class="layer">
+    <div class="lh">确定性脚本<small>不调用模型</small></div>
+    <div class="chips">
+      <div class="chip mono">dispatch-verify<small>跑验证，只回摘要</small></div>
+      <div class="chip mono">dispatch-kb<small>检索知识库</small></div>
+      <div class="chip mono">dispatch-pages<small>敏感检查 + 发布</small></div>
+      <div class="chip add">出口：Orca 产物<small>和文档站同时发</small></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--t-soft)"></i>原有</span>
+    <span><i style="border:1px dashed var(--t1)"></i>原有，配置了才注入</span>
+    <span><i style="background:var(--accent-soft);border:1px solid var(--accent)"></i>这一版新增</span>
+  </div>
+  <figcaption><b>图 1 · 四层结构和这一版加在哪。</b>新增的四块都只在 Orca 里生效，离开 Orca 时 hook 的输出和上一版逐字节相同。</figcaption>
+</figure>
+
+<p>这套分层本身是合理的，这次没有动：常驻规则短，细则放进按需加载的 skill，确定的事交给脚本，可选能力配置了才注入，L3 的进度写在 <code>tasks.md</code> 里而不靠会话记忆。</p>
+
+<h2><span class="n">02</span>Orca 并行编排</h2>
+<p class="sub">原来 L4 只写了一句“最多 3 路并行，需要 git worktree”，没有说怎么做。现在由 Orca worker 承担。</p>
+
+<figure>
+  <div class="scroll">
+  <svg viewBox="0 0 960 372" role="img" aria-label="协调者派出三个 worker，结束本轮，被唤醒后逐路合并、验证、审查">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+    </defs>
+    <!-- 泳道 -->
+    <rect x="0" y="20" width="960" height="100" rx="8" fill="var(--t-soft)" opacity=".55"/>
+    <rect x="0" y="136" width="960" height="186" rx="8" fill="var(--accent-soft)" opacity=".55"/>
+    <text x="16" y="48" font-size="13" font-weight="700">主会话</text>
+    <text x="16" y="66" font-size="12" style="fill:var(--muted)">协调者</text>
+    <text x="16" y="164" font-size="13" font-weight="700">Orca worker</text>
+    <text x="16" y="182" font-size="12" style="fill:var(--muted)">各占一个</text>
+    <text x="16" y="198" font-size="12" style="fill:var(--muted)">子 worktree</text>
+
+    <!-- 协调者步骤 -->
+    <g font-size="13" text-anchor="middle">
+      <rect x="112" y="46" width="128" height="48" rx="6" fill="var(--paper)" stroke="var(--t2)"/>
+      <text x="176" y="66" font-weight="700">① 证明独立</text><text x="176" y="84" font-size="11.5" style="fill:var(--muted)">各路文件不重叠</text>
+      <rect x="264" y="46" width="128" height="48" rx="6" fill="var(--paper)" stroke="var(--t2)"/>
+      <text x="328" y="66" font-weight="700">② 提交规格</text><text x="328" y="84" font-size="11.5" style="fill:var(--muted)">工作区干净</text>
+      <rect x="416" y="46" width="136" height="48" rx="6" fill="var(--paper)" stroke="var(--t2)"/>
+      <text x="484" y="66" font-weight="700">③ 派出并记账</text><text x="484" y="84" font-size="11.5" style="fill:var(--muted)">tasks.md 记编号</text>
+      <rect x="696" y="46" width="124" height="48" rx="6" fill="var(--paper)" stroke="var(--t2)"/>
+      <text x="758" y="66" font-weight="700">④ 逐路收口</text><text x="758" y="84" font-size="11.5" style="fill:var(--muted)">合并→验证→审查</text>
+      <rect x="836" y="46" width="112" height="48" rx="6" fill="var(--paper)" stroke="var(--t2)"/>
+      <text x="892" y="66" font-weight="700">⑤ 终审</text><text x="892" y="84" font-size="11.5" style="fill:var(--muted)">完整验证</text>
+    </g>
+    <g stroke="var(--muted)" stroke-width="1.5" fill="none" marker-end="url(#ah)">
+      <path d="M240 70H262"/><path d="M392 70H414"/><path d="M820 70H834"/>
+    </g>
+    <path d="M552 70H694" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#ah)"/>
+    <text x="623" y="60" font-size="12" text-anchor="middle" style="fill:var(--muted)">结束本轮，等唤醒</text>
+
+    <!-- worker 条 -->
+    <g font-size="12.5">
+      <rect x="500" y="152" width="196" height="38" rx="6" fill="var(--paper)" stroke="var(--accent)"/>
+      <text x="512" y="176">worker A · 实现→验证→提交</text>
+      <rect x="500" y="204" width="160" height="38" rx="6" fill="var(--paper)" stroke="var(--accent)"/>
+      <text x="512" y="228">worker B · 同上</text>
+      <rect x="500" y="256" width="214" height="38" rx="6" fill="var(--paper)" stroke="var(--accent)"/>
+      <text x="512" y="280">worker C · 同上</text>
+    </g>
+    <!-- 派出 -->
+    <g stroke="var(--muted)" stroke-width="1.5" fill="none">
+      <path d="M470 94V275"/>
+      <path d="M470 171H498" marker-end="url(#ah)"/><path d="M470 223H498" marker-end="url(#ah)"/><path d="M470 275H498" marker-end="url(#ah)"/>
+    </g>
+    <!-- 回报 -->
+    <g stroke="var(--muted)" stroke-width="1.5" fill="none" stroke-dasharray="5 4">
+      <path d="M696 171H758"/><path d="M660 223H758"/><path d="M714 275H758"/>
+      <path d="M758 275V96" marker-end="url(#ah)"/>
+    </g>
+    <text x="770" y="228" font-size="12" style="fill:var(--muted)">做完汇报，</text>
+    <text x="770" y="245" font-size="12" style="fill:var(--muted)">Orca 唤醒协调者</text>
+    <text x="112" y="346" font-size="12.5" style="fill:var(--muted)">worker 拿不准时回头问协调者；协调者从规格里答不出的，再来问你。</text>
+  </svg>
+  </div>
+  <figcaption><b>图 2 · 并行的一轮。</b>实线是协调者主动做的事，虚线是等待和回报。合并后的代码要重新验证，worker 自己跑过的不算，因为它验证的是合并前的分支。</figcaption>
+</figure>
+
+<h3>两种并行手段怎么分工</h3>
+<div class="tbl"><table>
+  <tr><th></th><th>进程内子 agent</th><th>Orca worker <span class="new">新</span></th></tr>
+  <tr><td>是什么</td><td class="wrapok">主会话里的一次调用，当轮返回</td><td class="wrapok">独立会话、独立 worktree，做完异步汇报</td></tr>
+  <tr><td>适合</td><td class="wrapok">只读检索、规格检查、审查、几分钟的机械性任务</td><td class="wrapok">要写不少代码、彼此独立、值得各占一个分支的工作</td></tr>
+  <tr><td>代价</td><td class="wrapok">一次调用的 token</td><td class="wrapok">十几秒启动，一份完整上下文，一次合并</td></tr>
+</table></div>
+
+<div class="cols">
+  <div class="card yes"><div class="ch">派 worker</div><ul>
+    <li>L4 拆出的子 L3 相互独立</li>
+    <li>L3 的任务组文件不重叠，接口已在规格里定死</li>
+    <li>你点名要另一种 agent（如 Codex）来做或来审</li>
+  </ul></div>
+  <div class="card no"><div class="ch">不派</div><ul>
+    <li>L0–L2 的任务</li>
+    <li>只读的检索、规格检查和审查</li>
+    <li>任务组共用文件，或接口还没定</li>
+    <li>拆不出两路</li>
+  </ul></div>
+</div>
+
+<h3>两条容易踩的规则</h3>
+<ul>
+  <li><b>依赖另一路产物的不算独立。</b>B 要用 A 做出来的代码时，等 A 合并、验证、审查完再派 B。不能用 Orca 的任务依赖自动接续：A 一报完成 B 就开工，那时 A 的提交还没合进来，也没审过。这一条是审查时发现的。</li>
+  <li><b>worker 也会加载 dispatch。</b>实测派出一个只读 worker，它的会话里同样注入了全套规则。所以 <code>ORCA.md</code> 里专门写了 worker 模式：不重新定级，不碰知识库和文档站，不再往下派 worker，有歧义回头问。</li>
+</ul>
+
+<p>主会话始终是协调者。定级、规格、和你确认、合并、验证、审查、勾 <code>tasks.md</code>、写知识库和发文档站，都不外包。清理 worktree 之前会先问你。</p>
+
+<h2><span class="n">03</span>文档多一个出口</h2>
+<p class="sub">在 Orca 里执行 <code>dispatch-pages publish</code>，同一份文件发到两个地方。</p>
+
+<figure>
+  <div class="flow">
+    <div class="box"><b>HTML 文档</b><span>定稿后执行一次发布命令</span></div>
+    <div class="arrow">→</div>
+    <div class="box gate"><b>敏感检查</b><span>本机路径、邮箱、密钥、敏感词。没过，两边都不发</span></div>
+    <div class="arrow">→</div>
+    <div class="outs">
+      <div class="box"><b>文档站</b><span>固定的英文网址，有目录和搜索，长期保存</span></div>
+      <div class="box add"><b>Orca 产物 <span class="new">新</span></b><span>一个分享链接，最后一次更新后 30 天过期</span></div>
+    </div>
+  </div>
+  <figcaption><b>图 3 · 一次检查，两个出口。</b>Orca 产物这一步失败只提示一行，文档站的结果不受影响；反过来文档站推送失败时，产物链接照样给出。</figcaption>
+</figure>
+
+<ul>
+  <li>同一篇再次发布是更新同一个产物，不会越发越多。标题或项目变了导致文件换位置时，先删旧产物再建新的。</li>
+  <li><code>dispatch-pages remove</code> 下线文档时，产物一并删除。</li>
+  <li>不想要这个出口，在配置里写 <code>orca_artifacts=off</code>。知识库笔记的同步不走这个出口。</li>
+  <li>L3 的规格审阅页在 Orca 聊天里改为直接显示在回复中，不再另开浏览器。</li>
+</ul>
+
+<h2><span class="n">04</span>顺手修掉的问题</h2>
+<div class="tbl"><table>
+  <tr><th>问题</th><th>处理</th></tr>
+  <tr><td class="wrapok"><code>dispatch-verify</code> 多参数调用时参数被重新拆开，带括号或空格的参数直接报语法错误</td><td class="wrapok">多参数时保住每个参数的边界；整条命令放在一对引号里的用法不变</td></tr>
+  <tr><td class="wrapok">hook 和 <code>dispatch-verify</code> 没有测试</td><td class="wrapok">新增 12 个用例，覆盖规则注入、<code>#L</code> 标记识别和验证脚本</td></tr>
+  <tr><td class="wrapok">插件自己的仓库没有验证矩阵</td><td class="wrapok">补了项目的 <code>CLAUDE.md</code></td></tr>
+  <tr><td class="wrapok">reviewer 的“只读”只靠提示词约束，这次审查中它用了 <code>git stash</code></td><td class="wrapok">在 reviewer 的说明里明确禁止会动工作区的命令</td></tr>
+  <tr><td class="wrapok">知识库同步读笔记时打开文件后没关</td><td class="wrapok">改成用完即关</td></tr>
+</table></div>
+
+<h2><span class="n">05</span>还没动的建议</h2>
+<p class="sub">这些改动面更大，或者要先看并行流程实际用起来怎样，所以只列出来。</p>
+
+<figure>
+  <div class="bars">
+    <div class="bar"><span class="name">ROUTER.md</span><div class="track"><div class="fill" style="width:81.4%"></div><div class="fill hot" style="width:18.6%"></div></div><span class="val">5049</span></div>
+    <div class="bar"><span class="name">ORCA.md</span><div class="track"><div class="fill add" style="width:34.4%"></div></div><span class="val">1739</span></div>
+    <div class="bar"><span class="name">KB.md</span><div class="track"><div class="fill" style="width:27.3%"></div></div><span class="val">1377</span></div>
+    <div class="bar"><span class="name">PERSONAL.md</span><div class="track"><div class="fill" style="width:27.1%"></div></div><span class="val">1367</span></div>
+    <div class="bar"><span class="name">PAGES.md</span><div class="track"><div class="fill" style="width:19.3%"></div></div><span class="val">972</span></div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--t2)"></i>原有规则</span>
+    <span><i style="background:var(--warn)"></i>其中 L3 流程那一条，939 字节</span>
+    <span><i style="background:var(--accent)"></i>这一版新增</span>
+  </div>
+  <figcaption><b>图 4 · 常驻规则各文件的大小（字节）。</b>L3 流程是单独一条长段，占 <code>ROUTER.md</code> 近五分之一，而问答和 L0 的会话用不到它。这是第 1 条建议的依据。</figcaption>
+</figure>
+
+<div class="tbl"><table>
+  <tr><th>#</th><th>建议</th><th>为什么</th><th>优先级</th></tr>
+  <tr><td>1</td><td class="wrapok"><b>ROUTER 瘦身</b>：常驻规则只留定级和每级一行，L3、L4 的细则挪进 skill</td><td class="wrapok">L3 开工前本来就要征得你同意，那是加载细则的自然时机。代价是多依赖一次 skill 加载</td><td><span class="tag hi">高</span></td></tr>
+  <tr><td>2</td><td class="wrapok"><b>L3 的交接改用 worker</b>：把执行阶段派给一个新 worker，主会话留下来审查</td><td class="wrapok">现在靠手动清上下文再重启。这会改 L3 的主路径，建议并行流程用过几次再定</td><td><span class="tag mid">中</span></td></tr>
+  <tr><td>3</td><td class="wrapok"><b>配置读取合成一份</b></td><td class="wrapok">两个脚本各读一遍配置，而且只有一个认测试用的配置路径，另一个没法隔离测试</td><td><span class="tag mid">中</span></td></tr>
+  <tr><td>4</td><td class="wrapok"><b>给 <code>dispatch-kb</code> 补测试，加 CI</b></td><td class="wrapok">345 行，含打分和版本折叠，目前一个用例都没有</td><td><span class="tag mid">中</span></td></tr>
+  <tr><td>5</td><td class="wrapok"><b>拆分 <code>dispatch-pages</code></b></td><td class="wrapok">敏感检查、建站、git、hook 都在一个九百多行的文件里</td><td><span class="tag lo">低</span></td></tr>
+  <tr><td>6</td><td class="wrapok"><b>覆盖日志要么用起来，要么去掉</b></td><td class="wrapok">手动指定级别会记日志，设计上用来回看自动定级哪里不准，但没有工具读它</td><td><span class="tag lo">低</span></td></tr>
+  <tr><td>7</td><td class="wrapok"><b>更新 README 的模型名和消耗表</b></td><td class="wrapok">还写着上一代的模型名</td><td><span class="tag lo">低</span></td></tr>
+</table></div>
+
+<h2><span class="n">06</span>还没验证的地方</h2>
+<ul>
+  <li><b>完整的并行流程没跑过。</b>只验证了单个只读 worker 的派出和回报。多路 worker 在子 worktree 里写代码再合并，要等第一个真实的 L3 或 L4 任务。</li>
+  <li><b>新 worktree 的检出基点是按帮助文档写的。</b>文档说不指定基点时用仓库默认基点，所以规则要求显式指定协调分支，并让 worker 开工前自查；没有实测。</li>
+  <li><b>产物链接是否匿名可访问没确认。</b>在弄清之前，按“拿到链接的人都能看”对待。</li>
+  <li><b>产物出口这一轮增量没有独立审查。</b>它有 8 个用例覆盖，用的是假的 Orca 命令。</li>
+</ul>
+
+<div class="note">下一步建议先做第 1 条（ROUTER 瘦身），再找一个真实的 L3 任务把并行流程跑一遍，根据实际情况修订 <code>dispatch:parallel</code>。</div>
+
+<footer>dispatch 0.10.0 · 更新于 2026-12-09</footer>
+</div>
+</body>
+</html>
