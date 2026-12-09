@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhone App 第一期审阅</title>
+<style>
+:root{--sp-bg:#f7f3ec;--sp-card:#fffdf9;--sp-ink:#1f1b16;--sp-sub:#6d655a;--sp-line:#d9d0c1;--sp-gray:#b9b0a2;--sp-new:#9a3b1f;--sp-newbg:#fbeae3;--sp-hi:#9a2a1a;--sp-mid:#8a5a00;--sp-low:#3c6a3c}
+@media (prefers-color-scheme:dark){:root{--sp-bg:#171512;--sp-card:#201d19;--sp-ink:#ece6dc;--sp-sub:#a89f92;--sp-line:#3a352e;--sp-gray:#5d564c;--sp-new:#f0916f;--sp-newbg:#3a241c;--sp-hi:#ff8d7a;--sp-mid:#e3b341;--sp-low:#8fc58f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sp-bg);color:var(--sp-ink);font:16px/1.65 -apple-system,"PingFang SC","Noto Sans SC",sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;line-height:1.35;margin:0 0 4px}
+h2{font-size:17px;margin:26px 0 8px;border-top:2px solid var(--sp-ink);padding-top:10px}
+h3{font-size:14px;margin:14px 0 4px;color:var(--sp-sub)}
+.meta{color:var(--sp-sub);font-size:13px;margin:0 0 14px}
+.lead{background:var(--sp-card);border:1px solid var(--sp-line);border-left:4px solid var(--sp-new);border-radius:6px;padding:12px 14px}
+ul,ol{margin:6px 0;padding-left:20px} li{margin:5px 0}
+svg{width:100%;height:auto;display:block;background:var(--sp-card);border:1px solid var(--sp-line);border-radius:8px;padding:6px;margin:8px 0}
+.box-old{fill:none;stroke:var(--sp-gray);stroke-width:1.3}
+.box-new{fill:var(--sp-newbg);stroke:var(--sp-new);stroke-width:1.8}
+.tx{fill:var(--sp-ink);font-size:13px} .tx-sub{fill:var(--sp-sub);font-size:11px} .tx-new{fill:var(--sp-new);font-size:13px;font-weight:600}
+.ar-old{stroke:var(--sp-gray);stroke-width:1.5;fill:none} .ar-new{stroke:var(--sp-new);stroke-width:2;fill:none}
+.tbl{overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;background:var(--sp-card)}
+th,td{border:1px solid var(--sp-line);padding:6px 8px;text-align:left;vertical-align:top} th{background:var(--sp-bg)}
+.r-hi{color:var(--sp-hi);font-weight:600} .r-mid{color:var(--sp-mid);font-weight:600} .r-low{color:var(--sp-low);font-weight:600}
+.safe{background:var(--sp-card);border:1px dashed var(--sp-line);border-radius:6px;padding:8px 12px;font-size:14px}
+.ask li{background:var(--sp-card);border:1px solid var(--sp-line);border-radius:6px;padding:8px 10px;list-style-position:inside}
+.ask{padding-left:0} .rec{color:var(--sp-new);font-weight:600}
+code{font-size:13px;background:var(--sp-bg);padding:0 3px;border-radius:3px}
+</style></head><body><main>
+<h1>iPhone App 第一期（只看）</h1>
+<p class="meta">变更：app1-native-viewer · 生成于 2026-12-10 · 待你审阅</p>
+
+<h2>一句话结论</h2>
+<p>你的 iPhone 上多一个 App：Face ID 一点就能看总览、持仓涨跌、日报简报、盘中、模拟盘、择时和 AI 报告，看到的东西和公网网站完全一样，不能记账。</p>
+
+<h2>大白话摘要</h2>
+<p class="lead">App 只是网站的另一个“窗口”。家里 Mac 照旧只往香港服务器送数据，服务器上本来就没有股数、成本、盈亏，App 也拿不到。登录时 App 弹出系统的登录小窗口，你照常用 Face ID 登录网站，网站发给 App 一张“只能看”的令牌。代价：每年 ¥688 的苹果开发者账号，每 90 天要重新发一版，项目里多一门 Swift 语言。</p>
+
+<h2>改前 / 改后</h2>
+<h3>数据和登录怎么走：只多了右下角这一条路，家里和服务器之间不变</h3>
+<svg viewBox="0 0 720 300" role="img" aria-label="改前改后数据流">
+  <defs><marker id="sp-a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--sp-gray)"/></marker>
+  <marker id="sp-a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--sp-new)"/></marker></defs>
+  <rect class="box-old" x="20" y="110" width="150" height="70" rx="8"/>
+  <text class="tx" x="95" y="140" text-anchor="middle">家里 Mac</text>
+  <text class="tx-sub" x="95" y="160" text-anchor="middle">算好、按白名单过滤</text>
+  <rect class="box-old" x="270" y="100" width="180" height="90" rx="8"/>
+  <text class="tx" x="360" y="130" text-anchor="middle">香港服务器（网站）</text>
+  <text class="tx-sub" x="360" y="150" text-anchor="middle">只有名称、涨跌</text>
+  <text class="tx-new" x="360" y="174" text-anchor="middle">＋App 登录、App 令牌</text>
+  <line class="ar-old" x1="170" y1="145" x2="266" y2="145" marker-end="url(#sp-a1)"/>
+  <text class="tx-sub" x="218" y="136" text-anchor="middle">只往外送</text>
+  <rect class="box-old" x="540" y="30" width="160" height="70" rx="8"/>
+  <text class="tx" x="620" y="60" text-anchor="middle">手机浏览器</text>
+  <text class="tx-sub" x="620" y="80" text-anchor="middle">网站（照旧）</text>
+  <line class="ar-old" x1="450" y1="125" x2="536" y2="70" marker-end="url(#sp-a1)"/>
+  <rect class="box-new" x="540" y="190" width="160" height="80" rx="8"/>
+  <text class="tx-new" x="620" y="220" text-anchor="middle">iPhone App（新）</text>
+  <text class="tx-sub" x="620" y="240" text-anchor="middle">只读，令牌在钥匙串</text>
+  <text class="tx-sub" x="620" y="258" text-anchor="middle">退到后台就上锁</text>
+  <line class="ar-new" x1="450" y1="170" x2="536" y2="225" marker-end="url(#sp-a2)"/>
+  <text class="tx-new" x="490" y="214" text-anchor="middle">同一份看板接口</text>
+  <text class="tx-sub" x="95" y="215" text-anchor="middle">Bark 推送照旧</text>
+  <text class="tx-sub" x="95" y="232" text-anchor="middle">（不经过服务器）</text>
+</svg>
+<h3>App 怎么登录：不在 App 里输密码，借网站自己的登录页</h3>
+<svg viewBox="0 0 720 150" role="img" aria-label="App 登录流程">
+  <defs><marker id="sp-a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--sp-new)"/></marker></defs>
+  <rect class="box-new" x="10" y="40" width="150" height="70" rx="8"/><text class="tx" x="85" y="70" text-anchor="middle">① App 点</text><text class="tx" x="85" y="90" text-anchor="middle">“用网站登录”</text>
+  <rect class="box-old" x="190" y="40" width="160" height="70" rx="8"/><text class="tx" x="270" y="70" text-anchor="middle">② 系统小窗口</text><text class="tx-sub" x="270" y="90" text-anchor="middle">网站登录 + Face ID</text>
+  <rect class="box-new" x="380" y="40" width="150" height="70" rx="8"/><text class="tx" x="455" y="70" text-anchor="middle">③ 点“允许”</text><text class="tx-sub" x="455" y="90" text-anchor="middle">一次性码 60 秒</text>
+  <rect class="box-new" x="560" y="40" width="150" height="70" rx="8"/><text class="tx" x="635" y="70" text-anchor="middle">④ 换成 App 令牌</text><text class="tx-sub" x="635" y="90" text-anchor="middle">30 天，可踢掉</text>
+  <line class="ar-new" x1="160" y1="75" x2="186" y2="75" marker-end="url(#sp-a3)"/>
+  <line class="ar-new" x1="350" y1="75" x2="376" y2="75" marker-end="url(#sp-a3)"/>
+  <line class="ar-new" x1="530" y1="75" x2="556" y2="75" marker-end="url(#sp-a3)"/>
+  <text class="tx-sub" x="360" y="138" text-anchor="middle">为什么绕一圈：App 里直接用通行密钥要动 443 端口（特助手在用）或换域名</text>
+</svg>
+
+<h2>影响范围</h2>
+<div class="tbl"><table>
+<tr><th>哪里</th><th>怎么变</th><th>谁会感受到</th><th>风险</th></tr>
+<tr><td>新目录 <code>app/ios/</code></td><td>新增 SwiftUI App，只读，10 个页面</td><td>你：手机上多一个 App</td><td class="r-mid">中</td></tr>
+<tr><td>网站登录和会话</td><td>多一种“App 会话”和三个接口（授权页、发一次性码、换令牌）；会话表加一列</td><td>你：“我的安全设置”里多一行 iPhone App，能踢掉</td><td class="r-hi">高（安全相关）</td></tr>
+<tr><td>网站权限检查</td><td>App 令牌只能进白名单接口，记账、邀请、清数据一律拒；权限测试加一种身份</td><td>看不到；测试兜底</td><td class="r-mid">中</td></tr>
+<tr><td>持仓锁</td><td>规则不变；App 可选 Face ID 代输持仓密码；切后台立即上锁</td><td>你：解锁少输一次密码</td><td class="r-low">低</td></tr>
+<tr><td>发版</td><td>新增 <code>app/ios/release.sh</code> 上传 TestFlight；服务器照旧 <code>deploy.sh</code>，先服务器后 App</td><td>每 90 天要发一版，App 提前 14 天提醒</td><td class="r-mid">中</td></tr>
+</table></div>
+<p class="safe"><b>明确不受影响：</b>家里 Mac 的全部 Python 代码（快照、送货、日报、盯盘、推送）、Bark 推送内容、持仓白名单、正在考的模拟账户和择时方案、网站现有页面的用法。</p>
+
+<h2>风险与回退</h2>
+<ul>
+<li><b>App 令牌被偷：</b>只能看、解锁持仓还要密码；在网站“我的安全设置”里踢掉，或改一次密码，App 会话立即作废。</li>
+<li><b>服务器新版有问题：</b>照旧 <code>rollback.sh --with-db</code> 换回上一版（这次库加了一列一张表，回退要带 <code>--with-db</code>）；App 会话随之丢失，重新登录即可，网站不受影响。</li>
+<li><b>90 天过期 / 年费没续：</b>只影响 App，网站、日报、推送照常；App 首页提前 14 天标黄。</li>
+</ul>
+
+<h2>需要你拍板的事</h2>
+<p>详见《手机原生App方案》第 4 节，这里是会改变做出什么的几条：</p>
+<ol class="ask">
+<li>平台和技术路线：<span class="rec">推荐只做 iPhone、用 SwiftUI</span>，不用原方案的 KMP（设计方案第 2 节两处要改写）。</li>
+<li>开通苹果开发者账号（<b>每年 ¥688</b>，你本人注册付款约 20 分钟），用 TestFlight 装自己手机、不上架：<span class="rec">推荐开通</span>。</li>
+<li>App 令牌有效期：<span class="rec">推荐 30 天</span>（网页是 7 天；App 只能看，解锁还要密码）。</li>
+<li>持仓密码用 Face ID 代输：<span class="rec">推荐允许</span>（存手机钥匙串，服务器照常校验）。</li>
+<li>第一期只做“看”、只给你自己用，记账留到第三期：<span class="rec">推荐同意</span>。</li>
+<li>告诉我 iPhone 的系统版本（设置 → 通用 → 关于本机）：App 定 iOS 17 起。</li>
+</ol>
+<h3>我替你选了的默认项（可以推翻）</h3>
+<ul>
+<li>会话表加一列标记“网页 / App”，不重建整张表；网页令牌和 App 令牌互相不能冒用。</li>
+<li>App 令牌失效时网站回一个专门的错误码，App 只在看到它时退回登录页；持仓密码输错只提示“密码不对”。</li>
+<li>本机调试时 App 连本机网站（只在调试版放开 http），服务器不加“开发模式”。</li>
+<li>代码放 <code>app/ios/</code>，项目文件用 XcodeGen 生成，不引第三方库。</li>
+</ul>
+
+<h2>这次不做的事</h2>
+<ul>
+<li>记账、撤销、说一句话记账、点分析；桌面 / 锁屏小组件；Bark 点开跳 App；没网时看持仓（第二、三期）。</li>
+<li>安卓、上架 App Store、App 自己收苹果推送、查看者用 App。</li>
+</ul>
+
+<h2>规格文件</h2>
+<ul>
+<li><code>docs/specs/2026-12-10-手机原生App方案.md</code>（架构决策和分期）</li>
+<li><code>openspec/changes/app1-native-viewer/proposal.md</code>、<code>design.md</code>、<code>tasks.md</code></li>
+<li><code>openspec/changes/app1-native-viewer/specs/</code>：<code>ios-app</code>、<code>site-app-auth</code>（新增），<code>site-auth</code>、<code>site-server</code>（修改）</li>
+</ul>
+</main></body></html>

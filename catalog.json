@@ -32,6 +32,18 @@
       "path": "文档/claude-dispatch/dispatch 接入 Orca 与架构优化.html"
     },
     {
+      "slug": "ashare-quant-app1-review",
+      "title": "iPhone App 第一期审阅",
+      "description": "iPhone App 第一期（只看）规格审阅页",
+      "tags": [
+        "规格审阅"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-10",
+      "updated": "2026-12-10",
+      "path": "文档/ashare-quant/iPhone App 第一期审阅.html"
+    },
+    {
       "slug": "ashare-quant-ai2-review",
       "title": "AI2 候选清单审阅",
       "description": "AI2 每天 14:20 候选清单的规格审阅页，含 9 条待拍板",

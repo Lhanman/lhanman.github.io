@@ -13,10 +13,11 @@
 
 这些文件全部由 `dispatch-pages` 自动生成，不要手动修改；笔记的正文请在知识库里改，下一次同步会覆盖这里的副本。
 
-## 文档清单（27 篇）
+## 文档清单（28 篇）
 
 ### ashare-quant
 
+- [iPhone App 第一期审阅](%E6%96%87%E6%A1%A3/ashare-quant/iPhone%20App%20%E7%AC%AC%E4%B8%80%E6%9C%9F%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-app1-review/) · 2026-12-10 — iPhone App 第一期（只看）规格审阅页
 - [AI2 候选清单审阅](%E6%96%87%E6%A1%A3/ashare-quant/AI2%20%E5%80%99%E9%80%89%E6%B8%85%E5%8D%95%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-ai2-review/) · 2026-12-10 — AI2 每天 14:20 候选清单的规格审阅页，含 9 条待拍板
 - [ashare-quant 路线图](%E6%96%87%E6%A1%A3/ashare-quant/ashare-quant%20%E8%B7%AF%E7%BA%BF%E5%9B%BE.html) · [线上](https://lhanman.github.io/p/ashare-quant-roadmap/) · 2026-12-09 — ashare-quant 截至 2026-12-09 的进度、在收尾的事项、考试时间轴和动真钱的四道关
 - [AI1 第二轮审阅](%E6%96%87%E6%A1%A3/ashare-quant/AI1%20%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-ai1-round2-review/) · 2026-11-13 — A 股量化助手 AI 问股第二轮改动审阅：短中长三个期限、ETF 和指数、LangGraph 串流程
