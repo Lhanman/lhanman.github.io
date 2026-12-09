@@ -56,6 +56,18 @@
       "path": "文档/ashare-quant/选股第四步审阅.html"
     },
     {
+      "slug": "ashare-quant-e2-review",
+      "title": "ETF 倾斜审阅",
+      "description": "E2 ETF 按类倾斜的规格审阅页",
+      "tags": [
+        "规格审阅"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-10",
+      "updated": "2026-12-10",
+      "path": "文档/ashare-quant/ETF 倾斜审阅.html"
+    },
+    {
       "slug": "ashare-quant-app1-review",
       "title": "iPhone App 第一期审阅",
       "description": "iPhone App 第一期（只看）规格审阅页",

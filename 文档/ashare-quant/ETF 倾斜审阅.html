@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETF 倾斜审阅</title>
+<style>
+:root{--sp-bg:#fbfaf7;--sp-fg:#1f2328;--sp-muted:#6b7078;--sp-card:#ffffff;--sp-line:#e3e1dc;--sp-accent:#c2410c;--sp-accent-soft:#fde7dc;--sp-gray:#c9ccd1;--sp-ok:#15803d;--sp-mid:#b45309;--sp-high:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--sp-bg:#16181c;--sp-fg:#e6e7e9;--sp-muted:#9aa0a8;--sp-card:#1f2228;--sp-line:#33373e;--sp-accent:#fb923c;--sp-accent-soft:#3b2417;--sp-gray:#4b5058;--sp-ok:#4ade80;--sp-mid:#fbbf24;--sp-high:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sp-bg);color:var(--sp-fg);font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header p{color:var(--sp-muted);margin:4px 0 0;font-size:14px}
+h1{font-size:24px;margin:0}
+h2{font-size:19px;margin:32px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--sp-line)}
+.card{background:var(--sp-card);border:1px solid var(--sp-line);border-radius:10px;padding:14px 16px}
+.lead{border-left:4px solid var(--sp-accent);background:var(--sp-accent-soft)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border-bottom:1px solid var(--sp-line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--sp-muted);font-weight:600}
+.r-h{color:var(--sp-high);font-weight:600}.r-m{color:var(--sp-mid);font-weight:600}.r-l{color:var(--sp-ok);font-weight:600}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--sp-line);padding:1px 4px;border-radius:4px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--sp-fg);font-size:13px}
+svg .muted{fill:var(--sp-muted)}
+.decide li{margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--sp-accent-soft);color:var(--sp-accent);margin-right:4px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>E2：ETF 按类分散为底、小幅倾斜</h1>
+<p>变更 <code>e2-etf-tilt</code> · 生成于 2026-12-10</p>
+</header>
+
+<h2>一句话结论</h2>
+<div class="card lead">ETF 线会多一个新候选 <code>etf_tilt</code>：底仓和对照组一样按类平分，每月按各类近半年涨幅小幅加减，用登记之后一年的模拟盘新数据考。</div>
+
+<h2>大白话摘要</h2>
+<div class="card">
+<p>上一轮 ETF 轮动“只拿 3 只、整只换”，样本外落后“按类等权、每月调回”的对照组 36 个百分点，亏在换得太勤、换错。这一轮反过来：以对照组的按类等权为底，每月按各类近半年的涨幅小幅加减，涨得最好的三分之一类别多拿一半、最差的三分之一少拿一半，其余不变，每一类始终至少拿着一半的份额。新做一个组合构建器 <code>kind_tilt</code>，规则先写定、封存，再登记模拟账户。</p>
+<p>代价：倾斜幅度小，一年里和对照组的差距多半只有一两个百分点，运气成分大，考一年未必看得出好坏。ETF 线不受个股名额的限制，可以马上开始。</p>
+</div>
+
+<h2>改前 / 改后：8 类时每类拿多少</h2>
+<div class="card">
+<svg viewBox="0 0 800 300" role="img" aria-label="按类等权与按类倾斜的份额对比">
+  <text x="20" y="24" font-weight="600">对照组（改前）：每类 12.5%</text>
+  <g fill="var(--sp-gray)">
+    <rect x="20" y="40" width="80" height="50"/><rect x="110" y="40" width="80" height="50"/><rect x="200" y="40" width="80" height="50"/><rect x="290" y="40" width="80" height="50"/>
+    <rect x="380" y="40" width="80" height="50"/><rect x="470" y="40" width="80" height="50"/><rect x="560" y="40" width="80" height="50"/><rect x="650" y="40" width="80" height="50"/>
+  </g>
+  <text x="20" y="150" font-weight="600">etf_tilt（改后）：按近半年涨幅排名，前 2 类 ×1.5、后 2 类 ×0.5</text>
+  <g>
+    <rect x="20" y="215" width="80" height="75" fill="var(--sp-accent)"/><rect x="110" y="215" width="80" height="75" fill="var(--sp-accent)"/>
+    <rect x="200" y="240" width="80" height="50" fill="var(--sp-gray)"/><rect x="290" y="240" width="80" height="50" fill="var(--sp-gray)"/>
+    <rect x="380" y="240" width="80" height="50" fill="var(--sp-gray)"/><rect x="470" y="240" width="80" height="50" fill="var(--sp-gray)"/>
+    <rect x="560" y="265" width="80" height="25" fill="var(--sp-accent)" opacity=".55"/><rect x="650" y="265" width="80" height="25" fill="var(--sp-accent)" opacity=".55"/>
+  </g>
+  <text x="24" y="208">18.75%</text><text x="114" y="208">18.75%</text>
+  <text x="204" y="233" class="muted">12.5%</text><text x="474" y="233" class="muted">12.5%</text>
+  <text x="564" y="258">6.25%</text><text x="654" y="258">6.25%</text>
+  <text x="20" y="182" class="muted">最多挪动 12.5% 的仓位；每类至少拿对照组份额的一半；类里仍按只均分；每月调一次</text>
+</svg>
+</div>
+
+<h2>影响范围</h2>
+<div class="tbl"><table>
+<tr><th>哪里</th><th>怎么变</th><th>谁会感受到</th><th>风险</th></tr>
+<tr><td>组合构建</td><td>新组件 <code>kind_tilt</code>（新文件），<code>kind_equal</code> 不改</td><td>只有新策略 <code>etf_tilt</code></td><td class="r-l">低</td></tr>
+<tr><td>研究规矩</td><td>新增「ETF 线新候选的规矩」（封存先于登记、模拟盘考一年、主候选最多 2 个、回撤线 20%）和本轮规矩</td><td>以后每个 ETF 新候选</td><td class="r-l">低</td></tr>
+<tr><td>模拟盘考试</td><td><code>aq paper exam</code> 另起一套 ETF 线考法（四条、对照组 <code>etf_benchmark</code>）；个股路径一行不动</td><td>一年后考试时</td><td class="r-m">中：要证明个股考试成绩逐字不变</td></tr>
+<tr><td>模拟账户</td><td>新增 <code>etf_tilt</code>（1000 万元、不开风控，被考）、<code>etf_tilt_line</code>（12 万元、开风控，只拆解）</td><td>每晚重放、日报</td><td class="r-l">低</td></tr>
+<tr><td>日报</td><td>回撤超过 20% 时写“建议停用 etf_tilt、etf_tilt_line”</td><td>你看日报时</td><td class="r-l">低</td></tr>
+</table></div>
+<p><b>明确不受影响：</b><code>etf_benchmark</code>、<code>etf_benchmark_t1</code>（T1 配对考试）、<code>etf_rotation</code> 和个股线全部账户；ETF 候选池不变。</p>
+
+<h2>风险与回退</h2>
+<div class="card"><ul>
+<li><b>改考试命令带偏个股考试</b>：改之前先用固定存档存下个股考试成绩和在考账户的重放结果，改完逐值对比；不一样就回退那次提交。</li>
+<li><b>倾斜退化成“长期少配货币和债券”</b>：货币、债券的半年涨幅多数时候靠后。规则不改，样本内记下每类进加仓档、减仓档的次数，照实写。</li>
+</ul></div>
+
+<h2>需要你拍板的事</h2>
+<div class="card decide"><ol>
+<li><span class="tag">新问题</span><b>这一轮候选池要不要加可转债 ETF</b>（你说过以后 ETF 研究要加可转债 ETF、商品 ETF）。推荐：<b>这一轮不加</b>，留给下一轮连同新的对照组一起加。理由：对照组 <code>etf_benchmark</code> 正在当 T1 的配对考试账户，池子一改它也得变；候选和对照组池子不一样，比出来的就不只是“倾斜”。现有池子里已经有商品（豆粕、有色）和黄金。</li>
+<li>已定：被考账户用 1000 万元、不开风控（2026-12-10）。</li>
+<li>已定：ETF 主候选同时最多 2 个（2026-12-10）。</li>
+<li>已定：可以改模拟盘代码，在考账户一个数不变（2026-12-10）。</li>
+</ol>
+<p><b>我替你选了的默认项</b>（想推翻就说）：</p>
+<ul>
+<li>信号只用近 120 个交易日涨幅（资产类别间中期动量的文献最充分），不用上一轮挑出来的五指标组合。</li>
+<li>加减一半、三等分、每月调一次，不按样本内调。</li>
+<li>次日收盘价成交（接近你 14:30 下单），对照组是开盘价，差距用只读脚本估出来写进记录。</li>
+<li>回撤线由日报提示，你确认后再写停用。</li>
+</ul></div>
+
+<h2>这次不做的事</h2>
+<div class="card"><ul>
+<li>不跑回测、不改配置、不登记账户（这份只是方案）。</li>
+<li>不加账户层择时，不按单只 ETF 倾斜，不改换仓频率。</li>
+</ul></div>
+
+<h2>规格文件</h2>
+<div class="card"><ul>
+<li><code>openspec/changes/e2-etf-tilt/proposal.md</code></li>
+<li><code>openspec/changes/e2-etf-tilt/design.md</code></li>
+<li><code>openspec/changes/e2-etf-tilt/tasks.md</code></li>
+<li><code>openspec/changes/e2-etf-tilt/specs/</code>（strategy-research、portfolio-construction）</li>
+<li><code>docs/research/2026-12-09-ETF倾斜研究记录.md</code></li>
+</ul></div>
+</main>
+</body>
+</html>
