@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI2 候选清单审阅</title>
+<style>
+:root{--sp-bg:#fbfaf7;--sp-fg:#1f2328;--sp-muted:#6b7280;--sp-card:#ffffff;--sp-line:#e5e2da;--sp-accent:#c2410c;--sp-accent-soft:#fff1e8;--sp-grey:#9ca3af;--sp-grey-soft:#f1f1ef;--sp-hi:#b91c1c;--sp-mid:#b45309;--sp-lo:#15803d}
+@media (prefers-color-scheme:dark){:root{--sp-bg:#16181c;--sp-fg:#e6e6e6;--sp-muted:#9aa0a6;--sp-card:#1f2227;--sp-line:#33363c;--sp-accent:#fb923c;--sp-accent-soft:#3a2416;--sp-grey:#6b7280;--sp-grey-soft:#26292e;--sp-hi:#f87171;--sp-mid:#fbbf24;--sp-lo:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sp-bg);color:var(--sp-fg);font:15px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:18px;margin:32px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--sp-line)}
+.meta{color:var(--sp-muted);font-size:13px}
+.lead{background:var(--sp-accent-soft);border-left:4px solid var(--sp-accent);padding:12px 14px;border-radius:6px;margin-top:16px}
+.card{background:var(--sp-card);border:1px solid var(--sp-line);border-radius:8px;padding:12px 14px}
+ul,ol{padding-left:22px;margin:6px 0}
+li{margin:4px 0}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{border:1px solid var(--sp-line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--sp-grey-soft)}
+.r{font-weight:600;white-space:nowrap}.r.hi{color:var(--sp-hi)}.r.mid{color:var(--sp-mid)}.r.lo{color:var(--sp-lo)}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--sp-fg);font-size:13px}
+.g rect{fill:var(--sp-grey-soft);stroke:var(--sp-grey)}
+.a rect{fill:var(--sp-accent-soft);stroke:var(--sp-accent);stroke-width:2}
+.arrow{stroke:var(--sp-grey);stroke-width:1.5;fill:none}
+.arrow.a2{stroke:var(--sp-accent)}
+.small{font-size:12px !important;fill:var(--sp-muted) !important}
+.q{margin:10px 0;padding:10px 12px;border:1px solid var(--sp-line);border-radius:8px;background:var(--sp-card)}
+.q b{color:var(--sp-accent)}
+code{font-size:13px;background:var(--sp-grey-soft);padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<h1>AI2：每天 14:20 候选清单 · 规格审阅</h1>
+<div class="meta">变更：<code>ai2-1420-candidates</code> · 生成于 2026-12-10 · 只是规格，还没开始写代码</div>
+
+<h2>1. 一句话结论</h2>
+<p class="lead">每个交易日 14:20，你的手机会收到一条"今天可以看看哪几只"的推送：程序先筛出最多 10 只，AI 给其中最多 5 只各开一次完整的会，写清看法、理由、风险和参考价位，再附上这份清单近 20 个交易日的真实成绩。系统只给建议，下不下单由你在 14:30 前后自己决定。</p>
+
+<h2>2. 大白话摘要</h2>
+<p>你每天 14:30 左右手动下单，但下午一直没有"今天可以看看哪几只"的提示。AI2 每个交易日 13:55 先用程序从模型排名靠前的主板股票里按固定条件筛出最多 10 只（不追涨停、不碰高开回落、量能正常），再让 AI 对排在最前的最多 5 只各开一次完整的会，14:20 推一条 Bark。代价是每天大约多花 3 到 4 元，和 AI1 共用每天 10 元、每月 150 元的上限；另外 13:55 到 14:25 这段时间 AI 被它占着。风险是 AI 的看法不一定准，14:20 的价格到 14:30 也可能已经变了，所以系统只给建议、不下单，每份清单都存下来记前瞻成绩，用真实涨跌来检验。</p>
+
+<h2>3. 改前 / 改后</h2>
+<p><b>下午多了一条从"排名"到"手机"的流水线；早评、午评、收盘评和日报原样不动。</b></p>
+<div class="card">
+<svg viewBox="0 0 820 330" role="img" aria-label="改前改后对比">
+  <text x="10" y="22" font-weight="600">改前：下午什么都没有</text>
+  <g class="g"><rect x="10" y="36" width="150" height="40" rx="6"/></g><text x="22" y="61">08:45 早评</text>
+  <g class="g"><rect x="180" y="36" width="150" height="40" rx="6"/></g><text x="192" y="61">11:40 午评</text>
+  <g class="g"><rect x="350" y="36" width="170" height="40" rx="6"/></g><text x="362" y="61">13:00—15:00 空白</text>
+  <g class="g"><rect x="540" y="36" width="130" height="40" rx="6"/></g><text x="552" y="61">15:30 收盘评</text>
+  <g class="g"><rect x="690" y="36" width="120" height="40" rx="6"/></g><text x="702" y="61">18:00 日报</text>
+
+  <text x="10" y="122" font-weight="600">改后：13:55—14:25 多一条流水线（橙色是新的）</text>
+  <g class="g"><rect x="10" y="138" width="150" height="40" rx="6"/></g><text x="22" y="163">lgbm_wide 排名</text>
+  <text x="22" y="194" class="small">每周一次，只读</text>
+  <path class="arrow a2" d="M160 158 H182"/>
+  <g class="a"><rect x="184" y="138" width="140" height="40" rx="6"/></g><text x="196" y="163">13:58 程序粗筛</text>
+  <text x="196" y="194" class="small">60 只→最多 10 只</text>
+  <path class="arrow a2" d="M324 158 H346"/>
+  <g class="a"><rect x="348" y="138" width="150" height="40" rx="6"/></g><text x="360" y="163">14:00 AI 开会×5</text>
+  <text x="360" y="194" class="small">同时开，14:16 截止</text>
+  <path class="arrow a2" d="M498 158 H520"/>
+  <g class="a"><rect x="522" y="138" width="120" height="40" rx="6"/></g><text x="534" y="163">14:17 复核价</text>
+  <text x="534" y="194" class="small">涨太多不追</text>
+  <path class="arrow a2" d="M642 158 H664"/>
+  <g class="a"><rect x="666" y="138" width="144" height="40" rx="6"/></g><text x="678" y="163">14:20 推送+页面</text>
+  <text x="678" y="194" class="small">14:25 后不推</text>
+
+  <g class="a"><rect x="348" y="232" width="300" height="40" rx="6"/></g><text x="360" y="257">之后 1、5、20 个交易日：前瞻成绩单</text>
+  <path class="arrow a2" d="M738 178 V252 H648"/>
+  <text x="360" y="292" class="small">和"粗筛选了但没让 AI 看的"、"候选池 60 只平均"比</text>
+  <g class="g"><rect x="10" y="232" width="300" height="40" rx="6"/></g><text x="22" y="257">早评、午评、收盘评、日报：不变</text>
+</svg>
+</div>
+
+<h2>4. 影响范围</h2>
+<p><b>新增的大多是 AI 包里的一块新功能，只对 AI1 的分析入口做两处小改。</b></p>
+<div class="tbl"><table>
+<tr><th>哪里</th><th>怎么变</th><th>谁会感受到</th><th>风险</th></tr>
+<tr><td>新命令 <code>aq ai candidates</code></td><td>run（每天跑）、screen（只看粗筛，不花钱）、scorecard（成绩单）</td><td>你：每天 14:20 多一条 Bark</td><td class="r mid">中</td></tr>
+<tr><td>AI1 的个股分析入口</td><td>多一个"盘中口径"：今天那根 K 线截至 13:58，新闻也只取到 13:58</td><td>AI 报告页会写"盘中分析，还没收盘"</td><td class="r mid">中</td></tr>
+<tr><td>AI1 成绩单和收盘评</td><td>明确不算、不复用 14:20 的盘中分析</td><td>无感（防止混算）</td><td class="r lo">低</td></tr>
+<tr><td>家里网页、公网网站 AI 页</td><td>多一种报告"14:20 候选"；网站前端要发一次版</td><td>你：手机点推送能直接打开</td><td class="r lo">低</td></tr>
+<tr><td>大模型费用</td><td>每天约 5 次完整开会，约 2.5—3.5 元；额度不够就少开几只</td><td>月账单多 60—75 元左右</td><td class="r mid">中</td></tr>
+<tr><td>定时任务</td><td>AI 的 launchd 加一个 13:55 时点</td><td>要你重装一次 AI 定时任务</td><td class="r lo">低</td></tr>
+</table></div>
+<p><b>明确不受影响：</b>回测引擎、模拟盘、机器学习、策略文件一行不改；正在考的账户（lgbm_wide、lgbm_wide_plain、qlib_wide、lgbm_wide_follow、T1）结果一个数都不变；日报、简报、盘中监控、持仓提醒照旧；大模型看不到你的成本、股数、盈亏，也不知道哪只是持仓。</p>
+
+<h2>5. 风险与回退</h2>
+<ul>
+<li><b>5 只在 14:16 前开不完：</b>按实测一次开会大约 4 分钟、最慢 8 分钟。开不完的那只写"AI 没来得及"，清单照样推。第一周看完成率，太低就提前开始或少开一只。</li>
+<li><b>14:17 的价格到 14:30 又变了：</b>推送里写的是"参考买入价不高于多少"，涨太多就标"不追"。成绩单从复核价起算。</li>
+<li><b>怎么发现：</b>每天存档 <code>data/ai/sessions/&lt;日期&gt;/candidates/</code>，用 <code>aq ai usage</code> 按来源分开看花费。</li>
+<li><b>回退：</b>配置 <code>ai.candidates.enabled: false</code> 就停，不用迁移任何数据，存档和成绩单都留着。</li>
+</ul>
+
+<h2>6. 需要你拍板的事</h2>
+<p><b>规格已经按每条的推荐项写好。你只要告诉我哪几条要改选，比如"1 选 B，5 选 B"。</b></p>
+<div class="q"><b>1. AI 深析用什么方式</b>（影响最大）<br>推荐 A：完整开会，和 AI1 个股报告一样，每只约 0.5 元，5 只 14:00 同时开。<br>B：每只只调一次 AI 出一页纸，每只约 3 分钱，很快，但深度浅。<br>C：完整开会、一只一只排队，13:35 就得开始，价格更旧。<br>理由："深析"本来就是这个意思，你说过先看效果再省钱，实测时间也够。</div>
+<div class="q"><b>2. 候选池从哪来</b><br>推荐 A：lgbm_wide 最近一次排名前 60。B：Qlib 分数前 60。C：两者合并。D：不用模型，全市场按技术条件筛。E：自选股。<br>理由：A 的证据最多，文件现成，而且全是主板。</div>
+<div class="q"><b>3. 粗筛条件按默认封存</b><br>今天涨跌幅在 −3% 到 +5% 之间，离涨停至少 2%，高开不超过 3%，高开 1% 以上又跌回开盘价以下的不要，成交量正常（按量、不按额），前一天站在 20 日线上方，上市满 60 天；14:17 复核时涨幅超过 7% 的不追。<br>封存以后再改阈值就算新版本，成绩单分开算。</div>
+<div class="q"><b>4. 只出买入候选，不评持仓</b>（推荐）<br>已经持有的在电脑本地剔除，AI 不知道这件事。持仓的看法照旧看早评、午评、收盘评。</div>
+<div class="q"><b>5. 推送和页面去哪</b><br>推荐 A：Bark 加公网网站 AI 页，点开就能看，但网站前端要发一次版；家里网页也有一份。<br>B：只发 Bark 正文加家里网页，不用发版，但人在外面点不开。</div>
+<div class="q"><b>6. 取不到数据或 AI 没做成时</b><br>推荐 A：行情取不到就推一句原因。AI 一只都没做成时，推粗筛结果，标"AI 没做成"。<br>B：这两种情况都不推。</div>
+<div class="q"><b>7. 成绩单怎么算</b><br>推荐 A：从 14:17 的复核价起算，看 1、5、20 天，主看 5 天；基准用中证 1000；再和"粗筛选了但 AI 没看的"、"候选池 60 只平均"比。<br>B：基准改成沪深 300。C：起点改成当天收盘价。</div>
+<div class="q"><b>8. 和"边用边考"账户的调仓单</b><br>推荐 A：各推各的，互不读取。B：清单里标出边用边考本周也要买的那几只。</div>
+<div class="q"><b>9. 要不要设自动停推线</b><br>推荐 A：不设。等 AI 看好的股票攒满 60 只 5 天成绩，出一次复盘结论，由你决定。B：设自动停推线。</div>
+
+<p><b>我替你选了的默认项</b>（想改直接说）：</p>
+<ul>
+<li>以 AI 的短期（5 日）看法归成"看好、观望、不看好"三类；中期看法也显示，但不参与归类。</li>
+<li>参考价位全部由程序算，AI 给的目标价不进清单。</li>
+<li>行情重试最晚到 14:05；14:25 以后不推送；当天的清单不能事后补做。</li>
+<li>成绩单各组互不重叠：复核没过的单独算一组，AI 没开成的算进"没深析"组。</li>
+<li>推送和页面都不写"实验"，保留"仅供参考，不是买卖指令"。</li>
+</ul>
+
+<h2>7. 这次不做的事</h2>
+<ul>
+<li>不做逐分钟盯盘买点，也不在一天里出好几次清单；不给卖出建议。</li>
+<li>不开模拟账户跟踪清单，清单也不喂给任何策略、风控或模拟盘；不补做以前的日子。</li>
+</ul>
+
+<h2>8. 规格文件</h2>
+<ul>
+<li><code>openspec/changes/ai2-1420-candidates/proposal.md</code></li>
+<li><code>openspec/changes/ai2-1420-candidates/design.md</code>（含"待使用者拍板"原文）</li>
+<li><code>openspec/changes/ai2-1420-candidates/specs/ai-candidate-screen/spec.md</code></li>
+<li><code>openspec/changes/ai2-1420-candidates/specs/ai-candidate-list/spec.md</code></li>
+<li><code>openspec/changes/ai2-1420-candidates/specs/ai-candidate-scorecard/spec.md</code></li>
+<li><code>openspec/changes/ai2-1420-candidates/tasks.md</code></li>
+</ul>
+</main>
+</body>
+</html>

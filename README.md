@@ -13,10 +13,11 @@
 
 这些文件全部由 `dispatch-pages` 自动生成，不要手动修改；笔记的正文请在知识库里改，下一次同步会覆盖这里的副本。
 
-## 文档清单（26 篇）
+## 文档清单（27 篇）
 
 ### ashare-quant
 
+- [AI2 候选清单审阅](%E6%96%87%E6%A1%A3/ashare-quant/AI2%20%E5%80%99%E9%80%89%E6%B8%85%E5%8D%95%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-ai2-review/) · 2026-12-10 — AI2 每天 14:20 候选清单的规格审阅页，含 9 条待拍板
 - [ashare-quant 路线图](%E6%96%87%E6%A1%A3/ashare-quant/ashare-quant%20%E8%B7%AF%E7%BA%BF%E5%9B%BE.html) · [线上](https://lhanman.github.io/p/ashare-quant-roadmap/) · 2026-12-09 — ashare-quant 截至 2026-12-09 的进度、在收尾的事项、考试时间轴和动真钱的四道关
 - [AI1 第二轮审阅](%E6%96%87%E6%A1%A3/ashare-quant/AI1%20%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-ai1-round2-review/) · 2026-11-13 — A 股量化助手 AI 问股第二轮改动审阅：短中长三个期限、ETF 和指数、LangGraph 串流程
 - [三个开源项目的数据源对比：TradingAgents、TradingAgents-CN、daily_stock_analysis](%E6%96%87%E6%A1%A3/ashare-quant/%E4%B8%89%E4%B8%AA%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E7%9A%84%E6%95%B0%E6%8D%AE%E6%BA%90%E5%AF%B9%E6%AF%94%EF%BC%9ATradingAgents%E3%80%81TradingAgents-CN%E3%80%81daily_stock_analysis.html) · [线上](https://lhanman.github.io/p/opensource-data-sources/) · 2026-10-26 — TradingAgents、TradingAgents-CN、daily_stock_analysis 三个开源项目取 A 股数据的来源与优先级，Tushare 在里面是必需还是可选，以及对 ashare-quant 的含义
