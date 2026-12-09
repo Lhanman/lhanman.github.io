@@ -18,7 +18,7 @@
 ### ashare-quant
 
 - [X1 外围进策略 · 审阅页](%E6%96%87%E6%A1%A3/ashare-quant/X1%20%E5%A4%96%E5%9B%B4%E8%BF%9B%E7%AD%96%E7%95%A5%20%C2%B7%20%E5%AE%A1%E9%98%85%E9%A1%B5.html) · [线上](https://lhanman.github.io/p/ashare-quant-x1-review/) · 2026-12-10 — X1 外围数据进策略规格审阅页
-- [ashare-quant 进展汇报](%E6%96%87%E6%A1%A3/ashare-quant/ashare-quant%20%E8%BF%9B%E5%B1%95%E6%B1%87%E6%8A%A5.html) · [线上](https://lhanman.github.io/p/ashare-quant-progress-1210/) · 2026-12-10 — ashare-quant 截至 2026-12-10 的进展汇报：变更进度、这两天做完的事、模拟盘数字、待办
+- [ashare-quant 进展汇报](%E6%96%87%E6%A1%A3/ashare-quant/ashare-quant%20%E8%BF%9B%E5%B1%95%E6%B1%87%E6%8A%A5.html) · [线上](https://lhanman.github.io/p/ashare-quant-progress-1210/) · 2026-12-10 — ashare-quant 截至 2026-12-10 的进展汇报：变更进度、这两天做完的事、模拟盘数字（账户写明策略）、待办
 - [选股第四步审阅](%E6%96%87%E6%A1%A3/ashare-quant/%E9%80%89%E8%82%A1%E7%AC%AC%E5%9B%9B%E6%AD%A5%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-m4b4-review/) · 2026-12-10 — 选股第四步：7 个观察账户的规格审阅页
 - [ETF 倾斜审阅](%E6%96%87%E6%A1%A3/ashare-quant/ETF%20%E5%80%BE%E6%96%9C%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-e2-review/) · 2026-12-10 — E2 ETF 按类倾斜的规格审阅页
 - [iPhone App 第一期审阅](%E6%96%87%E6%A1%A3/ashare-quant/iPhone%20App%20%E7%AC%AC%E4%B8%80%E6%9C%9F%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-app1-review/) · 2026-12-10 — iPhone App 第一期（只看）规格审阅页

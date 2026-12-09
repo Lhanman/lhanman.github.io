@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ashare-quant 截至 2026-12-10 的进展汇报：变更进度、这两天做完的事、模拟盘数字、待办">
+<meta name="description" content="ashare-quant 截至 2026-12-10 的进展汇报：变更进度、这两天做完的事、模拟盘数字（账户写明策略）、待办">
 <link rel="index" href="../../index.html">
 <title>ashare-quant 进展汇报</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -67,7 +67,10 @@ td.nm small{display:block;font-weight:400;color:var(--soft);font-size:13px}
 .done h3::before{content:counter(d) "　";font-family:"Space Grotesk",sans-serif;color:var(--blue)}
 .done p{margin:0;color:var(--soft);font-size:15px}
 .perf td,.perf th{white-space:nowrap}
-.perf td.nm{white-space:nowrap}
+.perf td.nm{white-space:normal;font-weight:600}
+.perf td.nm small{display:block;font-weight:400;color:var(--soft);font-size:13px;margin-top:2px}
+.tt{margin:26px 0 8px;font-size:17px}
+.tt:first-of-type{margin-top:0}
 .perf .r{text-align:right;font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
 .track{position:relative;height:12px;background:var(--line);min-width:120px}
 .track i{position:absolute;right:0;top:0;bottom:0;background:var(--blue)}
@@ -102,7 +105,11 @@ a{color:var(--blue)}
 .track{min-width:70px}
 .board tr.grp{border:0;padding:18px 0 0}
 .board tr.grp td{padding:0}
-.perf th,.perf td{padding:8px 5px;font-size:13px}
+.perf thead{display:none}
+.perf tr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:6px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.perf td{border:0;padding:0;font-size:14px}
+.perf td.nm{grid-column:1/-1;font-size:15px}
+.perf td.r::before{content:attr(data-l) " ";color:var(--soft);font:400 12px system-ui,sans-serif}
 .perf .hide{display:none}
 .dates li{grid-template-columns:minmax(0,1fr);gap:2px}
 }
@@ -113,38 +120,38 @@ a{color:var(--blue)}
     <div>
       <p class="asof">截至 2026 年 12 月 10 日 · 模拟盘数字截至 12 月 9 日收盘</p>
       <h1>ashare-quant 进展汇报</h1>
-      <p class="lede">这两天清掉了一大半收尾：6 个变更归档，14:20 候选清单写完合并，还修好了午评指数算错的问题。往下走卡在两件事上：第二批 26 条等你拍板，4 个新项目答完就开工；M6 等一份交割单，交了能连着归档 4 个。</p>
+      <p class="lede">这两天清掉了一大半收尾：6 个变更归档，14:20 候选清单写完合并，还修好了午评指数算错的问题。第二批 26 条你已答完：14:20 推送今天起开，4 个新项目按你的答案开工，3 路已在做。还卡着的只有一件：M6 等一份交割单，交了能连着归档 4 个。</p>
     </div>
     <div class="kpis">
       <div class="kpi"><b class="num">23</b><span>已归档，这两天新增 6 个</span></div>
       <div class="kpi"><b class="num">7</b><span>在收尾，代码都写完了</span></div>
-      <div class="kpi"><b class="num">4</b><span>规格写好，等你答题开工</span></div>
-      <div class="kpi hot"><b class="num">26</b><span>条第二批问题待你答</span></div>
+      <div class="kpi"><b class="num">4</b><span>新项目按你的答案开工</span></div>
+      <div class="kpi hot"><b class="num">1</b><span>份交割单，交了能归档 4 个</span></div>
     </div>
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>在做的 11 个变更：收尾的只差真实核对，新开的只等你答题</h2>
+    <h2>在做的 11 个变更：收尾的只差真实核对，新开的已经动手</h2>
     <p class="sub">进度按各自任务清单里勾掉的条数算。红字是要你动手的。</p>
     <div class="scroll">
       <table class="board">
         <thead><tr><th style="width:24%">变更</th><th style="width:22%">进度</th><th>还差什么</th><th style="width:9em">谁</th></tr></thead>
         <tbody>
           <tr class="grp"><td colspan="4">在收尾 · 7 个</td></tr>
-          <tr><td class="nm">AI2 · 14:20 候选清单<small>今天合并进主分支</small></td><td class="pg"><div class="bar"><span class="t"><i style="width:96.7%"></i></span><span class="n">29/30</span></div></td><td class="gap">开推送以后，连续 5 个交易日看真实运行</td><td class="who you">你先答第 40 条</td></tr>
+          <tr><td class="nm">AI2 · 14:20 候选清单<small>今天合并进主分支</small></td><td class="pg"><div class="bar"><span class="t"><i style="width:96.7%"></i></span><span class="n">29/30</span></div></td><td class="gap">已打开，今天 13:55 起每个交易日自动跑；第 42—45 条的四处小改正在做，做完给网站发版</td><td class="who you">你看 5 天推送</td></tr>
           <tr><td class="nm">AI1 · 个股 AI 分析</td><td class="pg"><div class="bar"><span class="t"><i style="width:96.7%"></i></span><span class="n">87/90</span></div></td><td class="gap">三项手动核对（待办 ③④⑤）；12 月 11 日以后两周真实运行的核对表</td><td class="who you">你 + 我</td></tr>
           <tr><td class="nm">M6 · 每日收盘流水线</td><td class="pg"><div class="bar"><span class="t"><i style="width:94.1%"></i></span><span class="n">32/34</span></div></td><td class="gap">一份真实交割单（待办 ①），读进日报对账以后归档</td><td class="who you">你</td></tr>
           <tr><td class="nm">T1 · 账户层择时</td><td class="pg"><div class="bar"><span class="t"><i style="width:97.1%"></i></span><span class="n">34/35</span></div></td><td class="gap">验收已完，排在 M6 后面归档</td><td class="who">等 M6</td></tr>
           <tr><td class="nm">M7b · 盘中告警</td><td class="pg"><div class="bar"><span class="t"><i style="width:94.4%"></i></span><span class="n">17/18</span></div></td><td class="gap">验收已完，排在 T1 后面归档</td><td class="who">等 M6</td></tr>
           <tr><td class="nm">M8 · 家里网页控制台</td><td class="pg"><div class="bar"><span class="t"><i style="width:97.9%"></i></span><span class="n">46/47</span></div></td><td class="gap">验收已完（你定了免做界面验收），排在 M7b 后面归档</td><td class="who">等 M6</td></tr>
           <tr><td class="nm">P1 · 边用边考账户</td><td class="pg"><div class="bar"><span class="t"><i style="width:95.5%"></i></span><span class="n">21/22</span></div></td><td class="gap">核一次周末成绩单在网页上的显示，记下这一步用了多久</td><td class="who">我</td></tr>
-          <tr class="grp"><td colspan="4">规格写好、等你答题 · 4 个</td></tr>
-          <tr><td class="nm">App1 · iPhone App 第一期<small>只看不记账</small></td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/17</span></div></td><td class="gap">第 20–29 条：技术路线、登录、推送、开发者账号、你的系统版本</td><td class="who you">你答题</td></tr>
-          <tr><td class="nm">X1 · 外围数据进策略</td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/28</span></div></td><td class="gap">第 30–36 条：选股和择时两支怎么试、什么算有用、补数据什么时候跑</td><td class="who you">你答题</td></tr>
-          <tr><td class="nm">M4b4 · 选股第四步<small>7 个观察账户</small></td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/22</span></div></td><td class="gap">第 37 条：回测结果汇总里加一个只加不改的分支</td><td class="who you">你答题</td></tr>
-          <tr><td class="nm">E2 · ETF 按类倾斜</td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/16</span></div></td><td class="gap">第 38 条：这一轮候选池加不加可转债 ETF</td><td class="who you">你答题</td></tr>
+          <tr class="grp"><td colspan="4">按你的答案开工 · 4 个</td></tr>
+          <tr><td class="nm">X1 · 外围数据进策略</td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/28</span></div></td><td class="gap">已开工：先写代码（外围数据补到 2016 年、选股指标、打分器、择时分组、研究护栏）；样本内研究开跑前再问你</td><td class="who">我（已派单）</td></tr>
+          <tr><td class="nm">M4b4 · 选股第四步<small>7 个观察账户</small></td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/22</span></div></td><td class="gap">已开工：先写代码和 7 份策略文件；登记观察账户前再问你</td><td class="who">我（已派单）</td></tr>
+          <tr><td class="nm">App1 · iPhone App 第一期</td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/17</span></div></td><td class="gap">你改了两条：第一期就带记账；不开开发者账号（免费签名每 7 天要重装，我打算做成家里电脑自动重装）。先按这两条改规格，下一轮开工</td><td class="who">我</td></tr>
+          <tr><td class="nm">E2 · ETF 按类倾斜</td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/16</span></div></td><td class="gap">排在选股第四步后面开工，两边都要改模拟盘的考试代码</td><td class="who">我</td></tr>
           <tr class="grp"><td colspan="4">这两天归档 · 6 个</td></tr>
           <tr><td colspan="4" class="pg"><ul class="chips"><li><b>M5</b>盘前简报</li><li><b>M7a</b>微信问答</li><li><b>S1</b>数据底座补漏</li><li><b>M4b3</b>选股改进版</li><li><b>W5</b>网站 AI 报告</li><li><b>W6</b>网站只看涨跌</li></ul></td></tr>
         </tbody>
@@ -160,10 +167,10 @@ a{color:var(--blue)}
     <ol class="done">
       <li><h3>14:20 候选清单（AI2）写完了</h3><p>每个交易日 13:55 从选股模型前 60 只里按规则挑 10 只，AI 深看前 5 只，14:17 再按现价复核，14:20 前推一条 Bark。复核不过的不给参考买入价，你的持仓只用来剔除已经买的，不发给 AI。成绩单记 1、5、20 天后的涨跌，和“挑出来但没让 AI 看的”比，看 AI 有没有帮上忙。配置默认关着，现在不推也不花钱。</p></li>
       <li><h3>午评的大盘涨跌一直写错了，已修好</h3><p>午评把前一天当成了报价日，写出来的是前一天收盘的涨跌。11 月 30 日以来推出去的 8 次午评，指数数字都不对，比如 12 月 9 日写中证 1000 +3.26%，当时实际是 −1.72%。现在改用 11:30 的价格。</p></li>
-      <li><h3>AI 成绩单能给 ETF 记分了</h3><p>ETF 的日线只有腾讯一个来源，原来一律当临时数据，所以永远“待到期”。按你的拍板改成正式数据后，本月 ETF 从 0 格记上了 13 格。个股用腾讯补的行情仍算临时。</p></li>
+      <li><h3>AI 成绩单能给 ETF 记分了</h3><p>ETF 的日线只有腾讯一个来源，原来一律当临时数据，所以永远“待到期”。按你的拍板改成正式数据后，本月 ETF 从 0 格记上了 13 格。个股用腾讯补的行情仍算临时。11 月的成绩单已按新口径重算，没推送；重算时发现月报里的花费错取成了 12 月的，已修好，11 月实际花了 14.20 元。</p></li>
       <li><h3>不再写“实验”</h3><p>Bark 标题、点评和个股报告页、成绩单、家里网页和网站的 AI 页都去掉了，“仅供参考、不是买卖指令”保留。网站上以前送过去的旧报告还带着这两个字，要重送一遍。</p></li>
       <li><h3>收尾归档 6 个</h3><p>盘前简报、微信问答、数据底座补漏、选股改进版、网站 AI 报告、网站只看涨跌。M6、T1、M7b、M8 的验收也都勾完了，只等交割单。</p></li>
-      <li><h3>你拍板的 19 条记进项目说明，新写了 4 份规格</h3><p>iPhone App、外围数据进策略、选股第四步、ETF 按类倾斜。每份都让一个没参与写的审查员挑过一遍，补上了缺的信息，做了审阅页。选股第四步按你的改法变成 7 个观察账户。</p></li>
+      <li><h3>你两批拍板的 45 条记进项目说明，新写了 4 份规格</h3><p>iPhone App、外围数据进策略、选股第四步、ETF 按类倾斜。每份都让一个没参与写的审查员挑过一遍，补上了缺的信息，做了审阅页。选股第四步按你的改法变成 7 个观察账户。</p></li>
     </ol>
   </div>
 </section>
@@ -172,44 +179,38 @@ a{color:var(--blue)}
   <div class="wrap">
     <h2>模拟盘两个月：大盘跌得深，在考的账户大多比中证 1000 少亏</h2>
     <p class="sub">这些只是过程数字，不判过关。规矩是半年内只许判停，满一年才正式考一次。</p>
-    <div class="two">
-      <div>
-        <h3 style="margin:0 0 8px;font-size:17px">选股候选</h3>
-        <div class="scroll">
-          <table class="perf">
-            <thead><tr><th>账户</th><th class="r">累计</th><th class="r">中证1000</th><th class="r hide">最大回撤</th><th style="width:34%">累计（0 到 −15%）</th></tr></thead>
-            <tbody>
-              <tr><td class="nm">lgbm_wide<br><small>主候选 · 10-08 起</small></td><td class="r">−6.85%</td><td class="r">−14.33%</td><td class="r hide">9.9%</td><td><div class="track"><i style="width:45.7%"></i><u style="right:95.5%"></u></div></td></tr>
-              <tr><td class="nm">lgbm_wide_plain<br><small>拆解 · 10-08 起</small></td><td class="r">−5.49%</td><td class="r">−14.33%</td><td class="r hide">9.4%</td><td><div class="track"><i style="width:36.6%"></i><u style="right:95.5%"></u></div></td></tr>
-              <tr><td class="nm">factor_linear_select<br><small>对照组 · 10-08 起</small></td><td class="r">−5.89%</td><td class="r">−14.33%</td><td class="r hide">8.0%</td><td><div class="track"><i style="width:39.3%"></i><u style="right:95.5%"></u></div></td></tr>
-              <tr><td class="nm">qlib_wide<br><small>主候选 · 11-13 起</small></td><td class="r">−0.73%</td><td class="r">−3.80%</td><td class="r hide">4.6%</td><td><div class="track"><i style="width:4.9%"></i><u style="right:25.3%"></u></div></td></tr>
-              <tr><td class="nm">lgbm_wide_follow<br><small>边用边考 · 11-16 起</small></td><td class="r">−2.11%</td><td class="r">−0.79%</td><td class="r hide">4.8%</td><td><div class="track"><i style="width:14.1%"></i><u style="right:5.3%"></u></div></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="key"><span><i></i>账户累计</span><span><i class="ix"></i>同期中证 1000（起算日收盘起）</span></p>
-      </div>
-      <div>
-        <h3 style="margin:0 0 8px;font-size:17px">T1 择时配对（同一份选股或 ETF 池，只差择时）</h3>
-        <div class="scroll">
-          <table class="perf">
-            <thead><tr><th>账户</th><th class="r">累计</th><th class="r">最大回撤</th><th style="width:40%">累计（0 到 −15%）</th></tr></thead>
-            <tbody>
-              <tr><td class="nm">个股 · 不择时</td><td class="r">−12.43%</td><td class="r">15.9%</td><td><div class="track"><i style="width:82.9%"></i></div></td></tr>
-              <tr><td class="nm">个股 · 现在的规则<br><small>总仓位随大盘</small></td><td class="r">−5.89%</td><td class="r">8.0%</td><td><div class="track"><i style="width:39.3%"></i></div></td></tr>
-              <tr><td class="nm">个股 · T1 择时</td><td class="r">−3.82%</td><td class="r">5.1%</td><td><div class="track"><i style="width:25.5%"></i></div></td></tr>
-              <tr><td class="nm">ETF · 不择时</td><td class="r">−5.16%</td><td class="r">9.7%</td><td><div class="track"><i style="width:34.4%"></i></div></td></tr>
-              <tr><td class="nm">ETF · T1 择时</td><td class="r">−4.82%</td><td class="r">8.8%</td><td><div class="track"><i style="width:32.1%"></i></div></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <h3 class="tt">在考的选股账户：每周换一次仓，只买沪深主板</h3>
+    <div class="scroll">
+      <table class="perf">
+        <thead><tr><th>账户（选法）</th><th class="r">累计</th><th class="r">同期中证1000</th><th class="r hide">最大回撤</th><th style="width:26%">累计（0 到 −15%）</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">机器学习选股：买分数最高的 30 只，避开波动最大的三成<small>代号 lgbm_wide · 主候选，明年 10 月 8 日考试 · 10-08 起</small></td><td data-l="累计" class="r">−6.85%</td><td data-l="中证1000" class="r">−14.33%</td><td data-l="最大回撤" class="r hide">9.9%</td><td><div class="track"><i style="width:45.7%"></i><u style="right:95.5%"></u></div></td></tr>
+          <tr><td class="nm">机器学习选股：买分数最高的 30 只，不避开高波动<small>代号 lgbm_wide_plain · 拆解对照，看“避开高波动”有没有用 · 10-08 起</small></td><td data-l="累计" class="r">−5.49%</td><td data-l="中证1000" class="r">−14.33%</td><td data-l="最大回撤" class="r hide">9.4%</td><td><div class="track"><i style="width:36.6%"></i><u style="right:95.5%"></u></div></td></tr>
+          <tr><td class="nm">多指标打分选股：12 个量价和估值指标加权，买最高的 10 只<small>代号 factor_linear_select · 对照组，主候选考试要不输它 · 10-08 起</small></td><td data-l="累计" class="r">−5.89%</td><td data-l="中证1000" class="r">−14.33%</td><td data-l="最大回撤" class="r hide">8.0%</td><td><div class="track"><i style="width:39.3%"></i><u style="right:95.5%"></u></div></td></tr>
+          <tr><td class="nm">Qlib 模型选股：选法和第一行一样，只换成 Qlib 的打分模型<small>代号 qlib_wide · 主候选，明年 11 月 13 日考试 · 11-13 起</small></td><td data-l="累计" class="r">−0.73%</td><td data-l="中证1000" class="r">−3.80%</td><td data-l="最大回撤" class="r hide">4.6%</td><td><div class="track"><i style="width:4.9%"></i><u style="right:25.3%"></u></div></td></tr>
+          <tr><td class="nm">跟用账户：原样照搬第一行的机器学习选股<small>代号 lgbm_wide_follow · 边用边考，满 4 周起按证据等级推调仓单 · 11-16 起</small></td><td data-l="累计" class="r">−2.11%</td><td data-l="中证1000" class="r">−0.79%</td><td data-l="最大回撤" class="r hide">4.8%</td><td><div class="track"><i style="width:14.1%"></i><u style="right:5.3%"></u></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="key"><span><i></i>账户累计</span><span><i class="ix"></i>同期中证 1000（起算日收盘起）</span></p>
+    <h3 class="tt">T1 择时的配对账户：同一套选法，只差“股票仓位开多少”</h3>
+    <div class="scroll">
+      <table class="perf">
+        <thead><tr><th>账户（选法 · 仓位怎么定）</th><th class="r">累计</th><th class="r">最大回撤</th><th style="width:26%">累计（0 到 −15%）</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">多指标打分选股 · 不择时，一直满仓<small>代号 factor_linear_select_flat · 10-08 起</small></td><td data-l="累计" class="r">−12.43%</td><td data-l="最大回撤" class="r">15.9%</td><td><div class="track"><i style="width:82.9%"></i></div></td></tr>
+          <tr><td class="nm">多指标打分选股 · 现在的风控规则：中证 1000 跌破 120 日均线时，股票仓位最多 5 成<small>代号 factor_linear_select · 也是上表的对照组 · 10-08 起</small></td><td data-l="累计" class="r">−5.89%</td><td data-l="最大回撤" class="r">8.0%</td><td><div class="track"><i style="width:39.3%"></i></div></td></tr>
+          <tr><td class="nm">多指标打分选股 · T1 择时，每周按趋势读数定股票仓位（最低 3 成）<small>代号 factor_linear_select_t1 · 10-08 起</small></td><td data-l="累计" class="r">−3.82%</td><td data-l="最大回撤" class="r">5.1%</td><td><div class="track"><i style="width:25.5%"></i></div></td></tr>
+          <tr><td class="nm">ETF 按类等权（宽基、行业、债券、黄金等各类均分，每月调回）· 不择时<small>代号 etf_benchmark · 也是 ETF 线的对照组 · 10-08 起</small></td><td data-l="累计" class="r">−5.16%</td><td data-l="最大回撤" class="r">9.7%</td><td><div class="track"><i style="width:34.4%"></i></div></td></tr>
+          <tr><td class="nm">ETF 按类等权 · T1 择时<small>代号 etf_benchmark_t1 · 10-08 起</small></td><td data-l="累计" class="r">−4.82%</td><td data-l="最大回撤" class="r">8.8%</td><td><div class="track"><i style="width:32.1%"></i></div></td></tr>
+        </tbody>
+      </table>
     </div>
     <div class="find">
       <p><b>值得留意的三点。</b></p>
-      <p>1. lgbm_wide 比中证 1000 少亏约 7.5 个百分点，但比对照组多亏约 1 个百分点。“不输对照组”是正式考试五条之一，离考试还有 10 个月。最大回撤 9.9%，离 25% 的早停线还远。</p>
-      <p>2. 中证 1000 从 10 月 9 日到 11 月 26 日最多跌了 22.7%。T1 的考试要求这一年里中证 1000 跌过 15%，现在已经满足，明年 10 月不会因为“没跌够”延后。这段下跌里 T1 比不择时少亏 8.6 个百分点。</p>
-      <p>3. lgbm_wide_follow 起算以后大盘基本走平，它反而落后中证 1000 约 1.3 个百分点。它 12 月 11 日满 4 周，按等级可能开始推调仓单。</p>
+      <p>1. 主候选“机器学习选股·避开高波动”比中证 1000 少亏约 7.5 个百分点，但比对照组“多指标打分选股”多亏约 1 个百分点。“不输对照组”是正式考试五条之一，离考试还有 10 个月。最大回撤 9.9%，离 25% 的早停线还远。</p>
+      <p>2. 中证 1000 从 10 月 9 日到 11 月 26 日最多跌了 22.7%。T1 的考试要求这一年里中证 1000 跌过 15%，现在已经满足，明年 10 月不会因为“没跌够”延后。这段下跌里，T1 择时比一直满仓少亏 8.6 个百分点，比现在的风控规则少亏 2.1 个百分点。</p>
+      <p>3. 跟用账户起算以后大盘基本走平，它反而落后中证 1000 约 1.3 个百分点。它 12 月 11 日满 4 周，按等级可能开始推调仓单。</p>
     </div>
   </div>
 </section>
@@ -219,23 +220,23 @@ a{color:var(--blue)}
     <div class="card">
       <h3>等你做的</h3>
       <ol>
-        <li><b>答第二批 26 条</b>：14:20 候选 6 条（40–45）、AI 成绩单重算 1 条（39）、选股和 ETF 各 1 条（37、38）、iPhone App 10 条（20–29）、外围数据 7 条（30–36）。推荐项都替你选好了，只改想改的。<small>约 15 分钟，手机上能答</small></li>
+        <li><b>⑨ 看 5 天 14:20 推送</b>：今天起连续 5 个交易日，留意 14:25 前有没有收到“14:20 候选”，点开清单页能不能看。<small>每天 1 分钟 · 花费我来对</small></li>
         <li><b>① 交割单</b>：从金太阳导出一份，丢进 iCloud 云盘“ashare-quant/交割单”。<small>约 5 分钟 · 交了能连着归档 M6、T1、M7b、M8</small></li>
         <li><b>③④⑤ AI 分析的三项核对</b>：家里网页提交 1 只股票；挑 3 只对技术信号；DeepSeek 后台对扣费。<small>共约 20 分钟</small></li>
         <li><b>⑥</b> 12 月 11 日以后，手机关掉 Wi-Fi 用流量打开一次网站的 AI 点评页。<small>约 2 分钟</small></li>
         <li><b>⑦</b> 在金太阳看看账户有没有可转债权限。<small>约 2 分钟 · 只影响可转债什么时候能做</small></li>
       </ol>
-      <a class="go" href="https://claude.ai/artifact/5BxnnitV2erCwntWUAMS7Z">打开答题页</a>
     </div>
     <div class="card">
       <h3>我这边接下来</h3>
       <ol>
-        <li>今天北京时间 09:47，盘中跑一次“看一眼”，补盘中告警最后一份真实记录。</li>
-        <li>P1 边用边考：核一次周末成绩单的网页显示和耗时，然后归档。</li>
-        <li>你答完第二批：按答案改 4 份规格，再分头开工，App、外围、选股第四步、ETF 各开一路。第 40 条选“开”，我就改本机配置、装定时任务；第 41 条同意，我就给网站发版。</li>
-        <li>网站上已经送过去的 AI 旧报告重送一遍，去掉“实验”（第 2 条你已拍板）。</li>
-        <li>你交了交割单：M6 → T1 → M7b → M8 依次归档。</li>
-        <li>AI1：12 月 11 日以后补两周真实运行的核对表，你确认后归档。</li>
+        <li>已做：14:20 候选的配置打开、定时任务重装（多了 13:55）；11 月成绩单重算；第二批拍板记进项目说明和 4 份规格。</li>
+        <li>在做（3 路同时）：14:20 候选的四处小改、外围数据进策略的代码、选股第四步的代码。</li>
+        <li>今天北京时间 09:47 盘中跑一次“看一眼”，补盘中告警最后一份真实记录。</li>
+        <li>14:20 候选小改做完：给网站发一次版（你已同意）。外围代码第 1 组好了：在家里电脑上把外围数据补到 2016 年。</li>
+        <li>iPhone App 按你改的两条改规格后开工；ETF 倾斜排在选股第四步后面。</li>
+        <li>P1 边用边考收尾；网站上的 AI 旧报告重送一遍、去掉“实验”。</li>
+        <li>你交了交割单：M6 → T1 → M7b → M8 依次归档。AI1 在 12 月 11 日以后补两周真实运行核对。</li>
       </ol>
     </div>
   </div>
@@ -246,11 +247,11 @@ a{color:var(--blue)}
     <h2>定死的日子没变，动真钱最早在 2027 年 10 月 8 日以后</h2>
     <p class="sub">完整时间轴见 <a href="https://lhanman.github.io/p/ashare-quant-roadmap/">12 月 9 日的路线图</a>。</p>
     <ul class="dates">
-      <li><span class="d">2026-12-11</span><span>lgbm_wide_follow 满 4 周，按证据等级可能开始推调仓单</span></li>
-      <li><span class="d">约 2027-01-08</span><span>lgbm_wide 第 13 周体检，模型分数在新数据上的预测力太低就判停</span></li>
-      <li><span class="d">约 2027-02 上旬</span><span>qlib_wide 第 13 周体检</span></li>
-      <li><span class="d">2027-10-08</span><span>lgbm_wide 正式考试，T1 择时同日考</span></li>
-      <li><span class="d">2027-11-13</span><span>qlib_wide 正式考试</span></li>
+      <li><span class="d">2026-12-11</span><span>跟用账户（lgbm_wide_follow）满 4 周，按证据等级可能开始推调仓单</span></li>
+      <li><span class="d">约 2027-01-08</span><span>机器学习选股主候选（lgbm_wide）第 13 周体检，模型分数在新数据上的预测力太低就判停</span></li>
+      <li><span class="d">约 2027-02 上旬</span><span>Qlib 模型选股主候选（qlib_wide）第 13 周体检</span></li>
+      <li><span class="d">2027-10-08</span><span>机器学习选股主候选正式考试，T1 择时同日考</span></li>
+      <li><span class="d">2027-11-13</span><span>Qlib 模型选股主候选正式考试</span></li>
     </ul>
   </div>
 </section>
