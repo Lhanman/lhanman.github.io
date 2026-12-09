@@ -16,18 +16,6 @@
       "path": "文档/其他/全链路文档模板.html"
     },
     {
-      "slug": "ashare-quant-ai2-review",
-      "title": "AI2 候选清单审阅",
-      "description": "AI2 每天 14:20 候选清单的规格审阅页，含 9 条待拍板",
-      "tags": [
-        "规格审阅"
-      ],
-      "project": "ashare-quant",
-      "created": "2026-12-10",
-      "updated": "2026-12-10",
-      "path": "文档/ashare-quant/AI2 候选清单审阅.html"
-    },
-    {
       "slug": "dispatch-orca-optimization",
       "title": "dispatch 接入 Orca 与架构优化",
       "description": "dispatch 0.10.0：接入 Orca 并行编排和产物出口，顺手修掉的五个问题，以及七条还没动的架构优化建议",
@@ -40,8 +28,20 @@
       ],
       "project": "claude-dispatch",
       "created": "2026-12-09",
-      "updated": "2026-12-09",
+      "updated": "2026-12-10",
       "path": "文档/claude-dispatch/dispatch 接入 Orca 与架构优化.html"
+    },
+    {
+      "slug": "ashare-quant-ai2-review",
+      "title": "AI2 候选清单审阅",
+      "description": "AI2 每天 14:20 候选清单的规格审阅页，含 9 条待拍板",
+      "tags": [
+        "规格审阅"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-10",
+      "updated": "2026-12-10",
+      "path": "文档/ashare-quant/AI2 候选清单审阅.html"
     },
     {
       "slug": "ashare-quant-roadmap",
