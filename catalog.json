@@ -76,6 +76,20 @@
       "path": "文档/ashare-quant/X1 外围进策略 · 审阅页.html"
     },
     {
+      "slug": "ashare-quant-progress-1210",
+      "title": "ashare-quant 进展汇报",
+      "description": "ashare-quant 截至 2026-12-10 的进展汇报：变更进度、这两天做完的事、模拟盘数字、待办",
+      "tags": [
+        "ashare-quant",
+        "进展",
+        "量化"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-10",
+      "updated": "2026-12-10",
+      "path": "文档/ashare-quant/ashare-quant 进展汇报.html"
+    },
+    {
       "slug": "ashare-quant-m4b4-review",
       "title": "选股第四步审阅",
       "description": "选股第四步：7 个观察账户的规格审阅页",

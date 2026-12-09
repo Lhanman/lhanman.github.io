@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ashare-quant 截至 2026-12-10 的进展汇报：变更进度、这两天做完的事、模拟盘数字、待办">
+<link rel="index" href="../../index.html">
+<title>ashare-quant 进展汇报</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fafaf9}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* VOICE work：给自己看的阶段进展，接着 12 月 9 日那份路线图
+   IDEA 项目进度单：钴蓝标题条 + 一张按状态分组的变更进度表，像工程周报
+   PICTURE 全部在做的变更：每行一根进度条，分“在收尾 / 等你答题 / 刚归档”三段
+   COLOUR 白底黑字、钴蓝 #1240e0 主色、浅蓝分区、朱红只标“要你动手”和中证 1000
+   TYPE Space Grotesk 数字 + 系统中文黑体
+   LAYOUT 桌面：标题条左结论右四个数，下接整宽进度表；手机：逐项堆叠，表格改成卡片 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--soft:light-dark(#4a5162,#a7aec2);--line:light-dark(#d6dbe6,#263050);--zone:light-dark(#eef2ff,#121a33);--blue:light-dark(#1240e0,#6d8dff);--grey:light-dark(#b8bfcc,#4a5370);--red:light-dark(#d4231a,#ff6a5c);--strip:#1240e0;--stripInk:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--strip:#14245e}}
+:root[data-theme=dark]{--strip:#14245e}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.num{font-family:"Space Grotesk","PingFang SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--strip);color:var(--stripInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.lede{font-size:18px;line-height:1.6;margin:0;max-width:34em}
+.asof{margin:0 0 10px;font-size:14px;opacity:.88}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.28)}
+.kpi{background:var(--strip);padding:14px 16px}
+.kpi b{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;opacity:.92}
+.kpi.hot b{color:#ffd2cc}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.25;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px;max-width:46em}
+.zone{background:var(--zone)}
+section+section{border-top:1px solid var(--line)}
+section.zone+section,section+section.zone{border-top:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+tr.grp td{border-bottom:0;padding:22px 10px 6px;font-weight:700;font-size:15px;color:var(--blue)}
+tr.grp:first-child td{padding-top:12px}
+td.nm{font-weight:600}
+td.nm small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.bar{display:flex;align-items:center;gap:10px}
+.bar .t{flex:1;height:8px;background:var(--line);min-width:60px}
+.bar .t i{display:block;height:100%;background:var(--blue)}
+.bar .n{font:600 14px "Space Grotesk",sans-serif;white-space:nowrap;width:3.6em;text-align:right}
+.who{font-size:13px;white-space:nowrap;color:var(--soft)}
+.who.you{color:var(--red);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--bg);padding:4px 10px;font-size:14px}
+.chips b{font-family:"Space Grotesk",sans-serif;margin-right:4px}
+.done{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;counter-reset:d}
+.done li{border:1px solid var(--line);padding:16px 18px;counter-increment:d;background:var(--bg)}
+.done h3{margin:0 0 6px;font-size:17px;line-height:1.4}
+.done h3::before{content:counter(d) "　";font-family:"Space Grotesk",sans-serif;color:var(--blue)}
+.done p{margin:0;color:var(--soft);font-size:15px}
+.perf td,.perf th{white-space:nowrap}
+.perf td.nm{white-space:nowrap}
+.perf .r{text-align:right;font-family:"Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.track{position:relative;height:12px;background:var(--line);min-width:120px}
+.track i{position:absolute;right:0;top:0;bottom:0;background:var(--blue)}
+.track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:10px 0 0}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--blue)}
+.key i.ix{width:2px;height:14px;background:var(--red)}
+.find{border-left:3px solid var(--blue);padding:2px 0 2px 14px;margin:18px 0 0;max-width:52em}
+.find p{margin:0 0 6px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.card h3{margin:0 0 10px;font-size:18px}
+.card ol,.card ul{margin:0;padding-left:1.3em}
+.card li{margin:6px 0}
+.card li small{display:block;color:var(--soft);font-size:14px}
+.go{display:inline-block;margin-top:14px;background:var(--blue);color:var(--bg);text-decoration:none;font-weight:600;padding:10px 16px;min-height:44px}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dates .d{font:600 15px "Space Grotesk",sans-serif;white-space:nowrap}
+.foot{color:var(--soft);font-size:14px}
+.foot code{font-size:13px;overflow-wrap:anywhere}
+a{color:var(--blue)}
+@media(max-width:820px){.head,.two,.done{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.board thead{display:none}
+.board tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.board td{border:0;padding:0}
+.board td.pg{grid-column:1/-1}
+.board td.gap{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.board td.who{grid-row:1;grid-column:2;text-align:right}
+.perf td.nm{white-space:normal;overflow-wrap:anywhere}
+.track{min-width:70px}
+.board tr.grp{border:0;padding:18px 0 0}
+.board tr.grp td{padding:0}
+.perf th,.perf td{padding:8px 5px;font-size:13px}
+.perf .hide{display:none}
+.dates li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+</style>
+
+<section class="band strip">
+  <div class="wrap head">
+    <div>
+      <p class="asof">截至 2026 年 12 月 10 日 · 模拟盘数字截至 12 月 9 日收盘</p>
+      <h1>ashare-quant 进展汇报</h1>
+      <p class="lede">这两天清掉了一大半收尾：6 个变更归档，14:20 候选清单写完合并，还修好了午评指数算错的问题。往下走卡在两件事上：第二批 26 条等你拍板，4 个新项目答完就开工；M6 等一份交割单，交了能连着归档 4 个。</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b class="num">23</b><span>已归档，这两天新增 6 个</span></div>
+      <div class="kpi"><b class="num">7</b><span>在收尾，代码都写完了</span></div>
+      <div class="kpi"><b class="num">4</b><span>规格写好，等你答题开工</span></div>
+      <div class="kpi hot"><b class="num">26</b><span>条第二批问题待你答</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>在做的 11 个变更：收尾的只差真实核对，新开的只等你答题</h2>
+    <p class="sub">进度按各自任务清单里勾掉的条数算。红字是要你动手的。</p>
+    <div class="scroll">
+      <table class="board">
+        <thead><tr><th style="width:24%">变更</th><th style="width:22%">进度</th><th>还差什么</th><th style="width:9em">谁</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">在收尾 · 7 个</td></tr>
+          <tr><td class="nm">AI2 · 14:20 候选清单<small>今天合并进主分支</small></td><td class="pg"><div class="bar"><span class="t"><i style="width:96.7%"></i></span><span class="n">29/30</span></div></td><td class="gap">开推送以后，连续 5 个交易日看真实运行</td><td class="who you">你先答第 40 条</td></tr>
+          <tr><td class="nm">AI1 · 个股 AI 分析</td><td class="pg"><div class="bar"><span class="t"><i style="width:96.7%"></i></span><span class="n">87/90</span></div></td><td class="gap">三项手动核对（待办 ③④⑤）；12 月 11 日以后两周真实运行的核对表</td><td class="who you">你 + 我</td></tr>
+          <tr><td class="nm">M6 · 每日收盘流水线</td><td class="pg"><div class="bar"><span class="t"><i style="width:94.1%"></i></span><span class="n">32/34</span></div></td><td class="gap">一份真实交割单（待办 ①），读进日报对账以后归档</td><td class="who you">你</td></tr>
+          <tr><td class="nm">T1 · 账户层择时</td><td class="pg"><div class="bar"><span class="t"><i style="width:97.1%"></i></span><span class="n">34/35</span></div></td><td class="gap">验收已完，排在 M6 后面归档</td><td class="who">等 M6</td></tr>
+          <tr><td class="nm">M7b · 盘中告警</td><td class="pg"><div class="bar"><span class="t"><i style="width:94.4%"></i></span><span class="n">17/18</span></div></td><td class="gap">验收已完，排在 T1 后面归档</td><td class="who">等 M6</td></tr>
+          <tr><td class="nm">M8 · 家里网页控制台</td><td class="pg"><div class="bar"><span class="t"><i style="width:97.9%"></i></span><span class="n">46/47</span></div></td><td class="gap">验收已完（你定了免做界面验收），排在 M7b 后面归档</td><td class="who">等 M6</td></tr>
+          <tr><td class="nm">P1 · 边用边考账户</td><td class="pg"><div class="bar"><span class="t"><i style="width:95.5%"></i></span><span class="n">21/22</span></div></td><td class="gap">核一次周末成绩单在网页上的显示，记下这一步用了多久</td><td class="who">我</td></tr>
+          <tr class="grp"><td colspan="4">规格写好、等你答题 · 4 个</td></tr>
+          <tr><td class="nm">App1 · iPhone App 第一期<small>只看不记账</small></td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/17</span></div></td><td class="gap">第 20–29 条：技术路线、登录、推送、开发者账号、你的系统版本</td><td class="who you">你答题</td></tr>
+          <tr><td class="nm">X1 · 外围数据进策略</td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/28</span></div></td><td class="gap">第 30–36 条：选股和择时两支怎么试、什么算有用、补数据什么时候跑</td><td class="who you">你答题</td></tr>
+          <tr><td class="nm">M4b4 · 选股第四步<small>7 个观察账户</small></td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/22</span></div></td><td class="gap">第 37 条：回测结果汇总里加一个只加不改的分支</td><td class="who you">你答题</td></tr>
+          <tr><td class="nm">E2 · ETF 按类倾斜</td><td class="pg"><div class="bar"><span class="t"><i style="width:0"></i></span><span class="n">0/16</span></div></td><td class="gap">第 38 条：这一轮候选池加不加可转债 ETF</td><td class="who you">你答题</td></tr>
+          <tr class="grp"><td colspan="4">这两天归档 · 6 个</td></tr>
+          <tr><td colspan="4" class="pg"><ul class="chips"><li><b>M5</b>盘前简报</li><li><b>M7a</b>微信问答</li><li><b>S1</b>数据底座补漏</li><li><b>M4b3</b>选股改进版</li><li><b>W5</b>网站 AI 报告</li><li><b>W6</b>网站只看涨跌</li></ul></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band zone">
+  <div class="wrap">
+    <h2>这两天做完的 6 件事</h2>
+    <p class="sub">共 58 次提交，都在主分支上。合并后整套测试跑过一遍：7067 个通过，没有失败。</p>
+    <ol class="done">
+      <li><h3>14:20 候选清单（AI2）写完了</h3><p>每个交易日 13:55 从选股模型前 60 只里按规则挑 10 只，AI 深看前 5 只，14:17 再按现价复核，14:20 前推一条 Bark。复核不过的不给参考买入价，你的持仓只用来剔除已经买的，不发给 AI。成绩单记 1、5、20 天后的涨跌，和“挑出来但没让 AI 看的”比，看 AI 有没有帮上忙。配置默认关着，现在不推也不花钱。</p></li>
+      <li><h3>午评的大盘涨跌一直写错了，已修好</h3><p>午评把前一天当成了报价日，写出来的是前一天收盘的涨跌。11 月 30 日以来推出去的 8 次午评，指数数字都不对，比如 12 月 9 日写中证 1000 +3.26%，当时实际是 −1.72%。现在改用 11:30 的价格。</p></li>
+      <li><h3>AI 成绩单能给 ETF 记分了</h3><p>ETF 的日线只有腾讯一个来源，原来一律当临时数据，所以永远“待到期”。按你的拍板改成正式数据后，本月 ETF 从 0 格记上了 13 格。个股用腾讯补的行情仍算临时。</p></li>
+      <li><h3>不再写“实验”</h3><p>Bark 标题、点评和个股报告页、成绩单、家里网页和网站的 AI 页都去掉了，“仅供参考、不是买卖指令”保留。网站上以前送过去的旧报告还带着这两个字，要重送一遍。</p></li>
+      <li><h3>收尾归档 6 个</h3><p>盘前简报、微信问答、数据底座补漏、选股改进版、网站 AI 报告、网站只看涨跌。M6、T1、M7b、M8 的验收也都勾完了，只等交割单。</p></li>
+      <li><h3>你拍板的 19 条记进项目说明，新写了 4 份规格</h3><p>iPhone App、外围数据进策略、选股第四步、ETF 按类倾斜。每份都让一个没参与写的审查员挑过一遍，补上了缺的信息，做了审阅页。选股第四步按你的改法变成 7 个观察账户。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>模拟盘两个月：大盘跌得深，在考的账户大多比中证 1000 少亏</h2>
+    <p class="sub">这些只是过程数字，不判过关。规矩是半年内只许判停，满一年才正式考一次。</p>
+    <div class="two">
+      <div>
+        <h3 style="margin:0 0 8px;font-size:17px">选股候选</h3>
+        <div class="scroll">
+          <table class="perf">
+            <thead><tr><th>账户</th><th class="r">累计</th><th class="r">中证1000</th><th class="r hide">最大回撤</th><th style="width:34%">累计（0 到 −15%）</th></tr></thead>
+            <tbody>
+              <tr><td class="nm">lgbm_wide<br><small>主候选 · 10-08 起</small></td><td class="r">−6.85%</td><td class="r">−14.33%</td><td class="r hide">9.9%</td><td><div class="track"><i style="width:45.7%"></i><u style="right:95.5%"></u></div></td></tr>
+              <tr><td class="nm">lgbm_wide_plain<br><small>拆解 · 10-08 起</small></td><td class="r">−5.49%</td><td class="r">−14.33%</td><td class="r hide">9.4%</td><td><div class="track"><i style="width:36.6%"></i><u style="right:95.5%"></u></div></td></tr>
+              <tr><td class="nm">factor_linear_select<br><small>对照组 · 10-08 起</small></td><td class="r">−5.89%</td><td class="r">−14.33%</td><td class="r hide">8.0%</td><td><div class="track"><i style="width:39.3%"></i><u style="right:95.5%"></u></div></td></tr>
+              <tr><td class="nm">qlib_wide<br><small>主候选 · 11-13 起</small></td><td class="r">−0.73%</td><td class="r">−3.80%</td><td class="r hide">4.6%</td><td><div class="track"><i style="width:4.9%"></i><u style="right:25.3%"></u></div></td></tr>
+              <tr><td class="nm">lgbm_wide_follow<br><small>边用边考 · 11-16 起</small></td><td class="r">−2.11%</td><td class="r">−0.79%</td><td class="r hide">4.8%</td><td><div class="track"><i style="width:14.1%"></i><u style="right:5.3%"></u></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="key"><span><i></i>账户累计</span><span><i class="ix"></i>同期中证 1000（起算日收盘起）</span></p>
+      </div>
+      <div>
+        <h3 style="margin:0 0 8px;font-size:17px">T1 择时配对（同一份选股或 ETF 池，只差择时）</h3>
+        <div class="scroll">
+          <table class="perf">
+            <thead><tr><th>账户</th><th class="r">累计</th><th class="r">最大回撤</th><th style="width:40%">累计（0 到 −15%）</th></tr></thead>
+            <tbody>
+              <tr><td class="nm">个股 · 不择时</td><td class="r">−12.43%</td><td class="r">15.9%</td><td><div class="track"><i style="width:82.9%"></i></div></td></tr>
+              <tr><td class="nm">个股 · 现在的规则<br><small>总仓位随大盘</small></td><td class="r">−5.89%</td><td class="r">8.0%</td><td><div class="track"><i style="width:39.3%"></i></div></td></tr>
+              <tr><td class="nm">个股 · T1 择时</td><td class="r">−3.82%</td><td class="r">5.1%</td><td><div class="track"><i style="width:25.5%"></i></div></td></tr>
+              <tr><td class="nm">ETF · 不择时</td><td class="r">−5.16%</td><td class="r">9.7%</td><td><div class="track"><i style="width:34.4%"></i></div></td></tr>
+              <tr><td class="nm">ETF · T1 择时</td><td class="r">−4.82%</td><td class="r">8.8%</td><td><div class="track"><i style="width:32.1%"></i></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="find">
+      <p><b>值得留意的三点。</b></p>
+      <p>1. lgbm_wide 比中证 1000 少亏约 7.5 个百分点，但比对照组多亏约 1 个百分点。“不输对照组”是正式考试五条之一，离考试还有 10 个月。最大回撤 9.9%，离 25% 的早停线还远。</p>
+      <p>2. 中证 1000 从 10 月 9 日到 11 月 26 日最多跌了 22.7%。T1 的考试要求这一年里中证 1000 跌过 15%，现在已经满足，明年 10 月不会因为“没跌够”延后。这段下跌里 T1 比不择时少亏 8.6 个百分点。</p>
+      <p>3. lgbm_wide_follow 起算以后大盘基本走平，它反而落后中证 1000 约 1.3 个百分点。它 12 月 11 日满 4 周，按等级可能开始推调仓单。</p>
+    </div>
+  </div>
+</section>
+
+<section class="band zone">
+  <div class="wrap two">
+    <div class="card">
+      <h3>等你做的</h3>
+      <ol>
+        <li><b>答第二批 26 条</b>：14:20 候选 6 条（40–45）、AI 成绩单重算 1 条（39）、选股和 ETF 各 1 条（37、38）、iPhone App 10 条（20–29）、外围数据 7 条（30–36）。推荐项都替你选好了，只改想改的。<small>约 15 分钟，手机上能答</small></li>
+        <li><b>① 交割单</b>：从金太阳导出一份，丢进 iCloud 云盘“ashare-quant/交割单”。<small>约 5 分钟 · 交了能连着归档 M6、T1、M7b、M8</small></li>
+        <li><b>③④⑤ AI 分析的三项核对</b>：家里网页提交 1 只股票；挑 3 只对技术信号；DeepSeek 后台对扣费。<small>共约 20 分钟</small></li>
+        <li><b>⑥</b> 12 月 11 日以后，手机关掉 Wi-Fi 用流量打开一次网站的 AI 点评页。<small>约 2 分钟</small></li>
+        <li><b>⑦</b> 在金太阳看看账户有没有可转债权限。<small>约 2 分钟 · 只影响可转债什么时候能做</small></li>
+      </ol>
+      <a class="go" href="https://claude.ai/artifact/5BxnnitV2erCwntWUAMS7Z">打开答题页</a>
+    </div>
+    <div class="card">
+      <h3>我这边接下来</h3>
+      <ol>
+        <li>今天北京时间 09:47，盘中跑一次“看一眼”，补盘中告警最后一份真实记录。</li>
+        <li>P1 边用边考：核一次周末成绩单的网页显示和耗时，然后归档。</li>
+        <li>你答完第二批：按答案改 4 份规格，再分头开工，App、外围、选股第四步、ETF 各开一路。第 40 条选“开”，我就改本机配置、装定时任务；第 41 条同意，我就给网站发版。</li>
+        <li>网站上已经送过去的 AI 旧报告重送一遍，去掉“实验”（第 2 条你已拍板）。</li>
+        <li>你交了交割单：M6 → T1 → M7b → M8 依次归档。</li>
+        <li>AI1：12 月 11 日以后补两周真实运行的核对表，你确认后归档。</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>定死的日子没变，动真钱最早在 2027 年 10 月 8 日以后</h2>
+    <p class="sub">完整时间轴见 <a href="https://lhanman.github.io/p/ashare-quant-roadmap/">12 月 9 日的路线图</a>。</p>
+    <ul class="dates">
+      <li><span class="d">2026-12-11</span><span>lgbm_wide_follow 满 4 周，按证据等级可能开始推调仓单</span></li>
+      <li><span class="d">约 2027-01-08</span><span>lgbm_wide 第 13 周体检，模型分数在新数据上的预测力太低就判停</span></li>
+      <li><span class="d">约 2027-02 上旬</span><span>qlib_wide 第 13 周体检</span></li>
+      <li><span class="d">2027-10-08</span><span>lgbm_wide 正式考试，T1 择时同日考</span></li>
+      <li><span class="d">2027-11-13</span><span>qlib_wide 正式考试</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band foot">
+  <div class="wrap">
+    依据：<code>openspec/changes/</code> 下各变更的任务清单（2026-12-10 统计）、<code>aq paper status</code> 和各模拟账户 <code>latest/meta.json</code>（重放到 2026-12-09）、本地中证 1000 日线、主分支提交记录。这份只汇总，不新增决定。
+  </div>
+</section>
+</body>
+</html>
