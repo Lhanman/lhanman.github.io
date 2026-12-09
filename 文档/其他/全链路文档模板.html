@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="产品全链路 16 类文档的统一模板：一页纸版式、手账彩铅手绘图，附样例和 Markdown 空白模板">
+<link rel="index" href="../../index.html">
+<title>全链路文档模板</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fafaf9}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* VOICE work：团队共用的文档规范，安静、清楚
+   IDEA 一本摊开的手账：每份文档是一页纸，图用彩铅手绘
+   PICTURE 顶部是手绘的「产品全链路地图」，下面是 16 份文档的样张和空白模板
+   COLOUR 页面白底黑字一支蓝笔；纸面暖米色、棕墨、橙红批注、便签黄
+   TYPE 正文系统黑体；图里文字用龙藏体手写
+   LAYOUT 标题横跨顶部，地图在下；文档库按环节分组的标签切换，手机上单栏 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#eceae6);--mute:light-dark(#5b5e66,#a4a7ae);--line:light-dark(#e2e2e4,#2e3036);--soft:light-dark(#f5f5f3,#1b1d21);--acc:light-dark(#2254d6,#93b2ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--soft)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.01em;margin:0 0 8px}
+.lede{font-size:18px;max-width:46em;margin:0 0 6px}
+.upd,.sub{color:var(--mute)}
+.upd{font-size:14px;margin:0}
+.sub{margin:0 0 20px;max-width:52em}
+a{color:var(--acc)}
+.scroll,.fw{overflow-x:auto}
+.mapbox{margin-top:22px;border-radius:10px;padding:8px;border:1px solid var(--line)}
+.mapbox svg{display:block;width:100%;min-width:760px;height:auto}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+/* 文档库控件 */
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17em),1fr));gap:10px 18px;margin:0 0 16px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp i{font-style:normal;font-size:13px;color:var(--mute);width:2.6em;flex:none}
+.grp button{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);cursor:pointer}
+.grp button:hover{border-color:var(--mute)}
+.grp button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;min-height:40px;padding:0 16px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{font:inherit;font-size:15px;min-height:40px;padding:0 16px;border:1px solid var(--acc);border-radius:8px;background:var(--bg);color:var(--acc);cursor:pointer}
+.btn:hover{background:var(--acc);color:#fff}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#copied{font-size:14px;color:var(--mute)}
+/* 纸面：手账彩铅，深色模式下仍是一张浅色纸 */
+.paper{--pp:#fbf5e6;--pi:#4a3728;--pa:#c2410c;--pm:#ffc9a0;--pl:#e6d7b8;--pmu:#7d6a55;background-color:var(--pp);color:var(--pi);background-image:radial-gradient(#e2d3b2 1px,transparent 1.3px);background-size:18px 18px}
+.doc{padding:clamp(20px,4.5vw,48px);border-radius:8px;border:1px solid var(--line);line-height:1.7}
+.doc .dt{font-size:14px;font-weight:600;color:var(--pa)}
+.doc h3{font-size:clamp(24px,3.6vw,32px);line-height:1.22;letter-spacing:-.01em;margin:4px 0 16px}
+.doc .tl{margin:0 0 18px;padding:14px 18px;border:2.5px solid var(--pi);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;max-width:820px}
+.doc .tl b{display:block;font-size:13px;color:var(--pa);margin-bottom:2px}
+.doc .tl p{margin:0;font-size:18px;line-height:1.6;font-weight:500}
+.doc .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 20px;margin:0 0 22px;font-size:14px;padding-bottom:16px;border-bottom:1.5px dashed var(--pl)}
+.doc .meta dt{color:var(--pmu)}
+.doc .meta dd{margin:0;font-weight:500}
+.doc figure{margin:0 0 6px}
+.doc .fw svg{display:block;width:100%;min-width:540px;max-width:780px;height:auto}
+.doc figcaption{font-size:14px;color:var(--pmu);margin-top:6px}
+.doc .body{max-width:820px}
+.doc .sec h4{font-size:19px;line-height:1.4;margin:26px 0 6px}
+.doc .sec p{margin:0 0 8px}
+.doc ul{margin:0;padding-left:1.2em}
+.doc li{margin:2px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:15px;margin:2px 0 6px}
+.doc th,.doc td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--pl);vertical-align:top}
+.doc th{font-weight:600;font-size:14px;color:var(--pmu)}
+.doc code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.doc mark{color:inherit;background:linear-gradient(transparent 52%,var(--pm) 52%)}
+.doc .ph{color:var(--pmu)}
+.doc h4 .ph::before{content:"〔"}
+.doc h4 .ph::after{content:"〕"}
+.doc .gd{color:var(--pmu);font-size:15px}
+.doc .hint{font-size:14px;color:var(--pi);background:rgba(255,230,128,.45);padding:8px 12px;border-radius:4px;margin:-6px 0 18px;max-width:820px}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;margin-right:6px;font-weight:600}
+.tag.add{background:#d3f9d8;color:#2b6a37}
+.tag.mod{background:#fff3bf;color:#7a5d00}
+.tag.del{background:#ffe3e3;color:#b02525}
+td.ok{color:#2b7a3e;font-weight:600;white-space:nowrap}
+td.no{color:#c02525;font-weight:600;white-space:nowrap}
+td.nw{white-space:nowrap}
+/* 规则与骨架 */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rules{margin:0;padding-left:1.4em}
+.rules li{margin:0 0 14px}
+.rules b{display:block;font-size:17px}
+.rules span{color:var(--mute)}
+.skel{border-radius:10px;padding:18px}
+.skel div{border:2px solid var(--pi);padding:8px 12px;margin-bottom:10px;font-size:15px;border-radius:255px 14px 225px 14px/14px 225px 14px 255px}
+.skel div:nth-child(1){background:var(--pm)}
+.skel div:nth-child(1) small{color:var(--pi)}
+.skel div:nth-child(3){padding-block:22px;text-align:center;border-style:dashed}
+.skel small{display:block;color:var(--pmu);font-size:13px}
+/* 清单 */
+table.cat{border-collapse:collapse;width:100%;font-size:15px}
+.cat th,.cat td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.cat th{font-size:14px;color:var(--mute);font-weight:600}
+.cat td:first-child{white-space:nowrap;font-weight:600}
+.cat button{font:inherit;font-size:14px;color:var(--acc);background:none;border:1px solid var(--acc);border-radius:14px;padding:2px 10px;cursor:pointer;white-space:nowrap}
+.src{font-size:14px;color:var(--mute);padding-left:1.2em}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ table{font-size:13px}
+ .doc th,.doc td{padding:6px 5px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal!important;text-align:right}
+ .stack td::before{content:attr(data-l);color:var(--mute);flex:none}
+}
+</style>
+
+<header class="band">
+ <div class="wrap">
+  <h1>全链路文档模板</h1>
+  <p class="lede">一个产品从调研到赚钱，要经过九个环节、七八个部门，一共 16 份文档。所有文档都按同一套骨架写，版式是「一页纸」，图用手账彩铅风格手绘。每份文档都有样例和空白模板，空白模板可以复制成 Markdown 直接用。</p>
+  <p class="upd">更新于 2026-12-09 · v1 定稿</p>
+  <div class="paper mapbox"><div class="fw"><svg id="map" role="img" aria-label="产品全链路地图：洞察、定义、设计、开发、测试、发布、增长、变现、复盘九个环节，每个环节标出负责部门和要交的文档"></svg></div></div>
+  <p class="note">图：产品全链路。框里是环节和负责部门，框下是这个环节要交的文档，复盘结论会带进下一轮洞察。</p>
+ </div>
+</header>
+
+<section class="band alt" id="viewer">
+ <div class="wrap">
+  <h2>16 份文档，每份都有样例和空白模板</h2>
+  <p class="sub">样例讲的是同一件事：虚构的记账 App「轻记」做「双人账本」，从调研一路写到复盘，前后文档对得上，数字都是编的。切到「空白模板」可以看每一节该写什么。</p>
+  <div class="groups" id="groups"></div>
+  <div class="bar">
+   <span class="seg" id="mode"><button type="button" data-k="eg">样例</button><button type="button" data-k="tpl">空白模板</button></span>
+   <button class="btn" id="copy" type="button">复制 Markdown 模板</button>
+   <span id="copied" aria-live="polite"></span>
+  </div>
+  <article class="doc paper" id="doc"></article>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>写易懂文档的七条规矩</h2>
+   <p class="sub">综合了美国政府的 plainlanguage.gov 指南、ISO 24495-1 简明语言标准、Nielsen Norman Group 的网页写作研究、军队公文的 BLUF 写法和 Diátaxis 文档框架。</p>
+   <ol class="rules">
+    <li><b>结论放第一句</b><span>读者只读第一句也能拿走要点（倒金字塔、BLUF）。读者缺背景时，先补一句背景再给结论。</span></li>
+    <li><b>一份文档只回答一个问题</b><span>教程、操作、参考、解释要分开写（Diátaxis）。放到这里，就是一个环节一份文档，下面的清单写明每份回答什么。</span></li>
+    <li><b>小标题本身就是结论</b><span>人看网页是扫读，视线沿左边往下走。只看小标题，也该能读懂全文。</span></li>
+    <li><b>比你想的再短一半</b><span>NN/g 建议网页文字比印刷品少一半。一段不超过三句，能用表格的不用段落。</span></li>
+    <li><b>用读者的词</b><span>少用行话；非用不可的术语，第一次出现时用一句话解释。</span></li>
+    <li><b>一张图顶一段话</b><span>流程、结构、对比、数量变化都画出来。每份文档至少一张手绘图，图下写一句话说明看什么。</span></li>
+    <li><b>结尾写清谁、何时、做什么</b><span>风险也要写负责人。没人跟进的风险，最后会变成复盘里的原因（见样例「数据复盘」）。</span></li>
+   </ol>
+  </div>
+  <div>
+   <h2>固定骨架</h2>
+   <p class="sub">16 份文档都按这六块排，顺序不变，变的只是第四块正文的小标题。</p>
+   <div class="paper skel">
+    <div><b>一句话结论</b><small>读到这里就能决定要不要往下读</small></div>
+    <div><b>文档卡</b><small>阶段 · 负责人 · 读者 · 状态 · 更新日期 · 上游 → 下游</small></div>
+    <div><b>一张手绘图</b><small>图下一句话：这张图看什么</small></div>
+    <div><b>正文 3–4 节</b><small>每节标题就是这一节的结论</small></div>
+    <div><b>风险与待决</b><small>每条写负责人</small></div>
+    <div><b>下一步</b><small>谁 · 何时 · 做什么</small></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>全链路文档清单</h2>
+  <p class="sub">点「看文档」跳到上面对应的样例。</p>
+  <div class="scroll"><table class="cat stack" id="cat"></table></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <h2 style="font-size:20px">参考来源</h2>
+  <ul class="src">
+   <li><a href="https://plainlanguage.gov/guidelines/">Federal Plain Language Guidelines（plainlanguage.gov）</a></li>
+   <li><a href="https://digital.gov/guides/plain-language/principles/avoid-jargon">Plain Language Guide：Avoid jargon（digital.gov）</a></li>
+   <li><a href="https://knowledge.bsigroup.com/products/plain-language-governing-principles-and-guidelines/standard">ISO 24495-1 Plain language（BSI）</a></li>
+   <li><a href="https://www.nngroup.com/topic/writing-web/">Nielsen Norman Group：Writing for the Web</a> · <a href="https://sjsu.edu/digital/standards/writing-for-the-web.php">SJSU 对倒金字塔与扫读的整理</a></li>
+   <li><a href="https://en.wikipedia.org/wiki/BLUF_(communication)">BLUF（Wikipedia）</a> · <a href="https://www.abajournal.com/columns/article/should-the-bottom-line-be-up-front-only-with-context-says-bryan-garner">Bryan Garner：结论先行要配背景</a></li>
+   <li><a href="https://diataxis.fr/">Diátaxis 文档框架</a> · <a href="https://engineering.homeoffice.gov.uk/patterns/write-effective-documentation">UK Home Office：Write effective documentation</a></li>
+  </ul>
+ </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+{
+/*DATA*/
+const DOCS=[
+{id:'research',tab:'产品调研',type:'产品调研报告',stage:'洞察',ask:'这个市场值不值得进？',writer:'产品、市场',reader:'老板、产品负责人',
+ title:'家庭共享记账有空位，值得做',owner:'产品 · 王一',status:'待评审',date:'2026-12-09',up:'用户访谈纪要',down:'需求理解文档',
+ tldr:'主流记账 App 都能记账，但没有一款把「两个人记同一本账」做顺。建议做，先做双人账本。',
+ fig:'quad',cap:'图：竞品位置。右上角（多人协作、操作轻）还没人占。',
+ secs:[
+ {t:'情侣和新婚家庭在找一起记账的办法',b:'<p>访谈 12 对同居或新婚用户，<mark>9 对试过共享表格或群聊记账</mark>，都没坚持过两个月。原因一样：账记在两个人手里，月底要花一晚上对账。</p>'},
+ {t:'竞品的「共享」大多只是导出表格',b:'<ul><li><b>竞品 A</b>：单人记账最快，没有共享。</li><li><b>竞品 B</b>：支持多人，但要建「家庭」、设权限，共 7 步。</li><li><b>竞品 C</b>：只能导出 Excel 再发给对方。</li></ul>'},
+ {t:'机会在轻量的双人账本',b:'<p>不做大而全的家庭财务，只做一件事：两个人记在同一本账上，<mark>对方 3 秒内能看到</mark>。邀请一步完成，不设权限。</p>'}],
+ risks:['样本只有 12 对，结论偏定性，上线后要用数据验证（用研 · 赵六）','竞品 B 如果简化流程，窗口期可能只有 3–6 个月（产品 · 王一）'],
+ next:[['产品 · 王一','12 月 16 日','写需求理解文档，和老板确认范围'],['用研 · 赵六','12 月 20 日','再补 8 对访谈，覆盖二三线城市']],
+ tpl:{tl:'这个机会值不值得做：建议做、不做还是再调研，选一个',fig:'竞品象限图或市场规模图',secs:[['谁需要它','人群、场景、规模，数字要标来源'],['现有方案为什么不够','每个竞品一句话说短板，最多 5 个'],['我们的机会','一句话说清我们做什么不一样']]}},
+{id:'interview',tab:'访谈纪要',type:'用户访谈纪要',stage:'洞察',ask:'用户原话是什么？',writer:'用研',reader:'产品、设计',
+ title:'对账才是情绪最低点，记账本身不难',owner:'用研 · 赵六',status:'已发布',date:'2026-12-05',up:'—',down:'产品调研报告',
+ tldr:'12 对用户里有 9 对试过一起记账，后来都放弃了。他们不嫌记账麻烦，受不了的是月底对账：翻聊天记录、对不上、吵架。',
+ fig:'journey',cap:'图：一对用户一起记账时的心情变化，最低点在「对不上」。',
+ secs:[
+ {t:'访谈了 12 对同居或新婚用户',b:'<p>年龄 25–34 岁，一线和新一线城市各 6 对。每对 45 分钟，线上视频，两人一起参加。</p>'},
+ {t:'反复出现的三个发现',b:'<ul><li><b>账在两个人手里</b>：「我记在 App 里，他记在备忘录里。」</li><li><b>对账靠翻聊天记录</b>：「每个月对账都像审计。」</li><li><b>放弃往往发生在吵架后</b>：「为 30 块钱吵完，就都不记了。」</li></ul>'},
+ {t:'意外的发现：管钱的人想被看见',b:'<p>负责记账的一方常说<mark>「我记了那么多，他从来不看」</mark>。对他们来说，共同账本也是一种认可。</p>'},
+ {t:'对产品的启发',b:'<table><tr><th>发现</th><th>我们可以做</th></tr><tr><td>账在两处</td><td>一本账，两人都能记</td></tr><tr><td>对账靠翻记录</td><td>记一笔，对方马上看到</td></tr><tr><td>想被看见</td><td>标出谁记的，月报里写「本月 TA 记了 46 笔」</td></tr></table>'}],
+ risks:['样本集中在一二线城市，二三线还要补访（用研 · 赵六）'],
+ next:[['产品 · 王一','12 月 9 日','据此写产品调研报告'],['用研 · 赵六','12 月 20 日','补 8 对二三线城市访谈']],
+ tpl:{tl:'最重要的一个发现，以及它对产品意味着什么',fig:'用户旅程或情绪曲线',secs:[['访谈了谁','人数、画像、时间、方式'],['反复出现的发现','最多 3 条，每条配一句用户原话'],['意外的发现','和预想不一样的地方'],['对产品的启发','「发现 | 我们可以做」两列表格']]}},
+{id:'understand',tab:'需求理解',type:'需求理解文档',stage:'定义',ask:'我们理解对了吗？',writer:'产品',reader:'需求方、产品',
+ title:'要解决的是「月底对账」，不是「记账」',owner:'产品 · 王一',status:'待确认',date:'2026-12-12',up:'产品调研报告',down:'需求分析文档',
+ tldr:'我们理解的需求是：两个人记在同一本账上，月底不用再对账。不包括 AA 分账和 3 人以上的家庭。请老板在 12 月 18 日前确认。',
+ fig:'story',cap:'图：用户现在怎么吵起来的，以及我们想让它变成什么样。',
+ secs:[
+ {t:'需求来自老板转述和访谈原话',b:'<p>老板原话是「做个家庭记账」。访谈里用户说得更具体：<mark>「每个月对账都像审计」</mark>。所以真正的痛点是对账，记账本身不难。</p>'},
+ {t:'我们把「家庭记账」收窄成「双人账本」',b:'<table><tr><th>听到的</th><th>我们理解的</th></tr><tr><td>做个家庭记账</td><td>两个人共用一本账</td></tr><tr><td>要方便</td><td>邀请一步完成，对方马上看到</td></tr><tr><td>能看清钱花哪了</td><td>月底自动出一张两人合并的月报</td></tr></table>'},
+ {t:'这一版明确不做三件事',b:'<ul><li>AA 分账、谁欠谁多少</li><li>3 人及以上的家庭账本</li><li>理财、预算规划</li></ul>'}],
+ risks:['「家庭」要不要包含父母？要的话，3 人以上得提前进 MVP（老板）','两人各自的旧账要不要合并进新账本？（老板）','先免费拉新，还是一上来就收费？（老板）'],
+ next:[['老板','12 月 18 日','回复上面 3 个问题'],['产品 · 王一','12 月 20 日','确认后开始写需求分析文档']],
+ tpl:{tl:'我们理解的需求是什么、不包括什么，请谁在哪天之前确认',fig:'用户现状和期望的分镜',secs:[['需求从哪来','需求方原话加用户原话'],['听到的和理解的','「听到的 | 我们理解的」两列表格'],['这次不做什么','至少写 3 条']],risk:'待需求方确认的问题，一条一问，写明谁来答'}},
+{id:'prd',tab:'需求分析',type:'需求分析文档（PRD）',stage:'定义',ask:'做什么、不做什么、怎么算成？',writer:'产品',reader:'设计、研发、测试',
+ title:'MVP 只做 4 件事，6 周上线',owner:'产品 · 王一',status:'评审通过',date:'2026-12-19',up:'需求理解文档',down:'埋点调研、交互说明、技术方案',
+ tldr:'MVP 做 4 件事：建账本、邀请另一半、同步记账、月度报表。成功标准：邀请成功率不低于 40%，双人账本 30 天留存不低于 35%。',
+ fig:'smap',cap:'图：用户故事地图。虚线以上是 MVP，以下放到下一版。',
+ secs:[
+ {t:'目标用户是同居或新婚、有一方管钱的两个人',b:'<p>典型用户 28 岁，和伴侣同住，<mark>一个人负责记账，另一个人「偶尔补一笔」</mark>。他们要的是少操心，不是更多功能。</p>'},
+ {t:'每个功能都写清怎么验收',b:'<table><tr><th>功能</th><th>验收标准</th></tr><tr><td>建账本</td><td>30 秒内建好，默认带 8 个常用分类</td></tr><tr><td>邀请另一半</td><td>发微信链接，对方点开即加入，不用重新注册</td></tr><tr><td>同步记账</td><td>一方记完，另一方 3 秒内看到，并标出是谁记的</td></tr><tr><td>月度报表</td><td>每月 1 日推送两人合并的月报</td></tr></table>'},
+ {t:'用两个数判断做没做成',b:'<ul><li><b>邀请成功率</b> = 对方加入数 ÷ 发出邀请数，目标不低于 40%</li><li><b>30 天留存</b>：双人账本建好 30 天后仍有人在记，目标不低于 35%</li></ul>'}],
+ risks:['「对方不用注册」依赖微信授权登录，要确认能不能过审（研发 · 张三）','月报推送可能打扰用户，先做成可关闭（设计 · 李二）'],
+ next:[['数据 · 吴九','12 月 22 日','埋点调研'],['设计 · 李二','12 月 23 日','交互稿'],['研发 · 张三','12 月 23 日','技术方案']],
+ tpl:{tl:'做哪几件事、什么时候上线、用什么数判断成功',fig:'用户故事地图，画出 MVP 线',secs:[['给谁用','一个典型用户的画像'],['做什么，怎么验收','「功能 | 验收标准」表格，验收标准要能测'],['怎么算做成了','1–2 个指标和目标值']]}},
+{id:'tracking',tab:'埋点调研',type:'数据埋点调研',stage:'定义',ask:'上线后靠什么数据判断好坏？',writer:'数据、产品',reader:'产品、研发、数据组',
+ title:'上线前新增 9 个埋点，盯住邀请漏斗',owner:'数据 · 吴九',status:'评审通过',date:'2026-12-22',up:'需求分析文档',down:'技术方案、数据复盘',
+ tldr:'为了回答「邀请成功率是多少、卡在哪一步」，要新增 9 个埋点事件。复用现有埋点 SDK，不接第三方，研发约 2 人天。',
+ fig:'events',cap:'图：邀请链路上的 6 个关键埋点，按用户走的顺序排。',
+ secs:[
+ {t:'只为两个业务问题埋点',b:'<table><tr><th>业务问题</th><th>看哪个指标</th></tr><tr><td>邀请有没有用？</td><td>邀请成功率 = 加入账本 ÷ 发出邀请</td></tr><tr><td>双人账本留不留得住？</td><td>30 天内仍有记账的双人账本占比</td></tr></table><p>回答不了这两个问题的埋点，这一版不加。</p>'},
+ {t:'9 个事件，邀请链路占 6 个',b:'<table><tr><th>事件</th><th>什么时候触发</th><th>带的属性</th></tr><tr><td><code>ledger_create</code></td><td>新建账本</td><td>账本类型</td></tr><tr><td><code>invite_card_show</code></td><td>邀请卡弹出</td><td>第几笔账</td></tr><tr><td><code>invite_send</code></td><td>点了发送</td><td>渠道</td></tr><tr><td><code>invite_link_open</code></td><td>对方点开链接</td><td>邀请码</td></tr><tr><td><code>app_install</code></td><td>首次启动</td><td>邀请码</td></tr><tr><td><code>register_done</code></td><td>注册完成</td><td>注册方式</td></tr><tr><td><code>ledger_join</code></td><td>加入账本</td><td>账本 ID</td></tr><tr><td><code>bill_create</code></td><td>记一笔</td><td>账本 ID、记账人</td></tr><tr><td><code>report_open</code></td><td>打开月报</td><td>月份</td></tr></table>'},
+ {t:'用邀请码把两个人串起来',b:'<p>被邀请的人还没注册时没有用户 ID，<mark>靠邀请码把「点开链接」和「加入账本」连成一条线</mark>。邀请码 7 天有效。</p>'},
+ {t:'上线前在测试环境逐个核对',b:'<p>测试按图里的顺序走一遍，每个事件在数据后台都能查到 1 条、属性齐全，才算通过。</p>'}],
+ risks:['iOS 从链接跳到首次启动时可能丢失邀请码，需要用剪贴板兜底（研发 · 张三）'],
+ next:[['研发 · 张三','1 月 15 日','埋点开发'],['测试 · 孙五','1 月 20 日','逐个核对埋点']],
+ tpl:{tl:'要回答哪些业务问题、新增多少埋点、工作量多大',fig:'用户路径和每一步的埋点',secs:[['要回答哪些业务问题','「业务问题 | 指标」表格，回答不了问题的埋点不加'],['事件清单','「事件 | 触发时机 | 属性」表格'],['数据怎么串起来','跨端、跨登录状态时用什么 ID 关联'],['上线前怎么核对','谁来核对、按什么路径、核对什么']]}},
+{id:'design',tab:'交互视觉',type:'交互 / 视觉说明',stage:'设计',ask:'长什么样、怎么用？',writer:'设计',reader:'研发、测试',
+ title:'邀请流程 3 屏走完，对方什么都不用填',owner:'设计 · 李二',status:'已定稿',date:'2026-12-23',up:'需求分析文档',down:'技术方案、测试用例',
+ tldr:'邀请只有 3 屏：弹出邀请卡、对方在微信里点开、直接加入。新增 2 个组件，其余沿用现有设计规范。',
+ fig:'screens',cap:'图：邀请主流程，从左到右 3 屏。',
+ secs:[
+ {t:'入口只有一个：记满 3 笔后弹出',b:'<p>不在注册时打扰。邀请卡可以关掉，关掉后在「我的 → 账本成员」里还能找到。</p>'},
+ {t:'每屏都写清出错时长什么样',b:'<table><tr><th>屏</th><th>正常</th><th>出错</th></tr><tr><td>邀请卡</td><td>头像、一句话、发送按钮</td><td>没装微信：改成「复制链接」</td></tr><tr><td>微信卡片</td><td>邀请人头像和账本名</td><td>链接过期：提示「请对方重新邀请」</td></tr><tr><td>加入成功</td><td>对号和账本名，2 秒后进入账本</td><td>账本已满 2 人：提示并引导新建</td></tr></table>'},
+ {t:'新增 2 个组件',b:'<ul><li><b>双头像</b>：两个头像重叠 30%，用在账本标题和账单里</li><li><b>记账人标签</b>：每笔账右下角标出谁记的</li></ul>'},
+ {t:'文案以这张表为准',b:'<table><tr><th>位置</th><th>文案</th></tr><tr><td>邀请卡标题</td><td>叫上另一半，一起记</td></tr><tr><td>发送按钮</td><td>发微信邀请</td></tr><tr><td>加入成功</td><td>你已加入「{账本名}」</td></tr></table>'}],
+ risks:['双头像在小屏安卓机上可能挤压标题，需要真机确认（研发 · 张三）'],
+ next:[['研发 · 张三','12 月 26 日','评审交互稿'],['测试 · 孙五','12 月 27 日','按出错状态补用例']],
+ tpl:{tl:'主流程几步走完、新增了什么组件',fig:'主流程线框图，从左到右',secs:[['入口在哪','从哪里进、能不能关掉、关掉后去哪找'],['每屏的状态','「屏 | 正常 | 出错」表格，空状态和加载中也要写'],['新增或改动的组件','沿用设计规范的不用写'],['文案清单','「位置 | 文案」表格，以这张表为准']]}},
+{id:'tech',tab:'技术方案',type:'技术方案',stage:'开发',ask:'怎么搭、代价多大？',writer:'研发',reader:'研发团队、架构师',
+ title:'加一层账本，复用现有账户，3 周做完',owner:'研发 · 张三',status:'评审中',date:'2026-12-24',up:'需求分析文档、埋点调研',down:'Diff 变更文档、测试计划',
+ tldr:'新增账本服务和同步通道，账户体系不动。两人同时改同一笔账时，后改的生效，并留下修改记录。2 人 3 周。',
+ fig:'arch',cap:'图：标了「新增」的是这次要做的，其余沿用现有系统。',
+ secs:[
+ {t:'现在账单只认人，不认账本',b:'<p>账单表只有 <code>user_id</code>，一笔账只属于一个人。要让两个人共用，得在人和账单之间加一层「账本」。</p>'},
+ {t:'加两张表，老账单自动迁进个人账本',b:'<ul><li>新增 <code>ledger</code>（账本）和 <code>ledger_member</code>（成员）两张表</li><li>账单加 <code>ledger_id</code>，老账单迁进每人默认的「个人账本」</li><li>同步通道用 WebSocket，App 在后台时改走推送</li></ul>'},
+ {t:'两人同时改一笔：后改的生效，留记录',b:'<p>两人恰好同时改同一笔的情况很少。<mark>后改的覆盖先改的</mark>，修改记录保留 30 天，可以回看。不做多人实时协同编辑。</p>'},
+ {t:'另外两个方案代价更大',b:'<table><tr><th>方案</th><th>没选的原因</th></tr><tr><td>CRDT 协同编辑</td><td>工期翻倍，这个场景用不上</td></tr><tr><td>定时轮询</td><td>延迟 30 秒，还费电</td></tr></table>'}],
+ risks:['迁移 800 万条老账单要停写约 10 分钟，安排在凌晨 3 点（运维 · 周七）','长连接会让服务器连接数涨到约 2 倍，需要扩容（运维 · 周七）'],
+ next:[['研发 · 张三','12 月 26 日','方案评审'],['运维 · 周七','12 月 30 日','评估长连接扩容']],
+ tpl:{tl:'怎么改、复用什么、要几个人做几天',fig:'架构图，标出新增部分',secs:[['现在是什么样','只写和这次改动有关的部分'],['打算怎么改','改哪些模块、表、接口'],['难点怎么处理','并发、迁移、兼容这类问题'],['为什么不用别的方案','「方案 | 没选的原因」表格']]}},
+{id:'diff',tab:'Diff 文档',type:'Diff 变更文档',stage:'开发',ask:'改了什么、影响谁、怎么回滚？',writer:'研发',reader:'代码评审人、测试、运维、数据组',
+ title:'账单改为挂在账本下，老用户无感',owner:'研发 · 张三',status:'待合并',date:'2026-12-30',up:'技术方案',down:'测试报告、发布说明',
+ tldr:'账单从「属于一个人」改成「属于一个账本」。老账单自动迁进个人账本，用户无感。动了 3 个接口，其中 1 个不兼容旧版，要求客户端 5.2 及以上。',
+ fig:'diff',cap:'图：改动前后的数据关系，中间的「账本」是新加的一层。',
+ secs:[
+ {t:'加了 2 张表，改了 3 个接口',b:'<ul><li><span class="tag add">新增</span><code>ledger</code>、<code>ledger_member</code> 两张表</li><li><span class="tag mod">修改</span><code>POST /bills</code> 新增可选参数 <code>ledger_id</code>，不传就记进个人账本</li><li><span class="tag mod">修改</span><code>GET /bills</code> 返回值多了 <code>ledger_id</code> 和记账人</li><li><span class="tag del">下线</span><code>GET /bills?user_id=</code>，改用 <code>?ledger_id=</code></li></ul>'},
+ {t:'影响两类人：旧版客户端和数据组',b:'<ul><li><b>5.2 以下的客户端</b>：账单列表会加载失败，上线时同步打开强制更新提示</li><li><b>数据组</b>：日报里按 <code>user_id</code> 统计的 4 张报表要改 SQL</li></ul>'},
+ {t:'迁移前后账数一致，回归用例全过',b:'<p>迁移脚本在生产快照上试跑，<mark>迁移前后账单条数、金额合计都一致</mark>。126 个回归用例全部通过，另外新增 18 个用例。</p>'},
+ {t:'出问题关开关，10 分钟内回滚',b:'<p>关掉开关 <code>ledger_enabled</code> 就回到旧逻辑。新表和新字段保留不删，回滚不丢数据。</p>'}],
+ risks:['旧版客户端约占 6%，强制更新可能带来少量卸载（产品 · 王一）'],
+ next:[['评审 · 陈八','12 月 31 日','代码评审'],['数据 · 吴九','1 月 3 日','改完 4 张报表']],
+ tpl:{tl:'改了什么、谁会受影响、有没有不兼容的地方',fig:'改动前后对比图',secs:[['改了什么','逐条标「新增 / 修改 / 下线」'],['会影响谁','用户、客户端版本、下游团队'],['怎么确认没改坏','测试结果和数据核对'],['出事怎么回滚','步骤、耗时、会不会丢数据']]}},
+{id:'test',tab:'测试报告',type:'测试计划 / 报告',stage:'测试',ask:'能不能上线？',writer:'测试',reader:'产品、研发',
+ title:'144 个用例过了 143 个，可以上线',owner:'测试 · 孙五',status:'已完成',date:'2027-02-06',up:'需求分析文档、Diff 变更文档',down:'发布说明',
+ tldr:'结论：可以上线。共跑 144 个用例，143 个通过。没通过的 1 个是低端安卓机同步慢 5 秒，已记录，不阻塞上线。',
+ fig:'grid',cap:'图：144 个用例，一格一个，颜色是类别，红框打叉的是没通过的那个。',
+ secs:[
+ {t:'测了功能、兼容、性能、迁移四类',b:'<p>覆盖需求分析里的 4 个功能、交互说明里的全部出错状态，以及老账单迁移。iPad 版不在这次范围内。</p>'},
+ {t:'只有兼容性有 1 个没过',b:'<table><tr><th>类别</th><th>用例</th><th>通过</th></tr><tr><td>功能</td><td>86</td><td>86</td></tr><tr><td>兼容</td><td>30</td><td>29</td></tr><tr><td>性能</td><td>10</td><td>10</td></tr><tr><td>迁移</td><td>18</td><td>18</td></tr></table>'},
+ {t:'已知问题：低端安卓机同步慢 5 秒',b:'<p>在 2GB 内存的机型上，对方记账后 <mark>5 秒才能看到</mark>，要求是 3 秒。这类机型约占用户 2%，数据不会出错，放到下个版本优化。</p>'},
+ {t:'9 个埋点全部核对通过',b:'<p>按埋点调研里的顺序走了一遍，9 个事件都能在后台查到，属性齐全。</p>'}],
+ risks:['上线后同步延迟的投诉如果超过每天 20 条，就提前修（研发 · 张三）'],
+ next:[['研发 · 张三','2 月 8 日','发布前最后一轮冒烟测试'],['测试 · 孙五','2 月 10 日','上线后巡检']],
+ tpl:{tl:'能不能上线，跑了多少用例、过了多少',fig:'用例格子图或通过率',secs:[['测了什么','范围，以及明确不测的部分'],['结果','「类别 | 用例 | 通过」表格'],['已知问题','每条写影响范围、是否阻塞上线'],['上线建议','能上、不能上，还是带条件上']]}},
+{id:'release',tab:'发布说明',type:'发布说明 + 上线清单',stage:'发布',ask:'怎么上、出事怎么退？',writer:'研发、运维',reader:'研发、运维、客服',
+ title:'2 月 10 日凌晨分 3 批放量，出事 10 分钟回滚',owner:'运维 · 周七',status:'执行中',date:'2027-02-08',up:'测试报告',down:'用户使用手册、运营方案',
+ tldr:'5.2 版 2 月 10 日凌晨 3 点开始上线，按 5%、30%、100% 分三批放量，每批观察一天。崩溃率超过 0.3% 或同步失败率超过 1%，就关开关回滚。',
+ fig:'rollout',cap:'图：三批放量的时间和比例。',
+ secs:[
+ {t:'给用户看的更新说明',b:'<p>「新增双人账本：和另一半共用一本账，谁记的都能马上看到。月底自动出两人月报，不用再对账。」这段话直接用作应用商店的更新说明。</p>'},
+ {t:'上线步骤按时间排',b:'<table><tr><th>时间</th><th>动作</th><th>负责人</th></tr><tr><td class="nw">2/10 03:00</td><td>停写 10 分钟，迁移老账单</td><td class="nw">周七</td></tr><tr><td class="nw">2/10 03:15</td><td>开放给 5% 用户</td><td class="nw">周七</td></tr><tr><td class="nw">2/11 10:00</td><td>开放到 30%</td><td class="nw">周七</td></tr><tr><td class="nw">2/12 10:00</td><td>全量，打开强制更新提示</td><td class="nw">张三</td></tr></table>'},
+ {t:'盯三个指标',b:'<ul><li>崩溃率低于 0.3%</li><li>同步失败率低于 1%</li><li>相关客服工单每天不超过 50 条</li></ul>'},
+ {t:'回滚只要一步',b:'<p>关掉开关 <code>ledger_enabled</code>，10 分钟内回到旧逻辑，数据不丢。客服话术已提前发到客服群。</p>'}],
+ risks:['迁移超过 10 分钟时，停下来，第二天凌晨重来（运维 · 周七）'],
+ next:[['客服 · 钱十二','2 月 9 日','熟悉新功能和话术'],['运维 · 周七','2 月 12 日','全量后写一份上线小结']],
+ tpl:{tl:'什么时候上、分几批、什么情况回滚',fig:'放量节奏图',secs:[['给用户看的更新说明','能直接贴到应用商店的一段话'],['上线步骤','「时间 | 动作 | 负责人」表格'],['盯哪些指标','每个指标写阈值'],['怎么回滚','步骤、耗时、会不会丢数据']]}},
+{id:'manual',tab:'使用手册',type:'用户使用手册',stage:'发布',ask:'用户怎么用？',writer:'客服、产品',reader:'用户',
+ title:'3 步和另一半共用一本账',owner:'客服 · 钱十二',status:'已上线',date:'2027-02-10',up:'交互 / 视觉说明、发布说明',down:'帮助中心 FAQ',
+ tldr:'新建一个双人账本，把链接发给另一半，对方点开就能加入。之后不管谁记的账，两个人都能马上看到。',
+ fig:'steps',cap:'图：三步完成，大约 1 分钟。',
+ secs:[
+ {t:'第一步：新建双人账本',b:'<p>首页右下角点「+」，选「双人账本」，起个名字，比如「我们的家」。</p>'},
+ {t:'第二步：把邀请发给另一半',b:'<p>点「发微信邀请」，选对方。没装微信的话，点「复制链接」，用任何聊天软件发过去。<mark>链接 7 天内有效</mark>。</p>'},
+ {t:'第三步：一起记账',b:'<p>对方加入后，你们俩谁记的账，另一个人几秒内就能看到。每笔账右下角会标出是谁记的。</p>'}],
+ riskH:'遇到问题',
+ risks:['<b>对方说链接打不开</b>：链接超过 7 天会失效，重新发一次就行。','<b>想退出账本</b>：「我的 → 账本成员 → 退出」。退出后，你记过的账会留在账本里。','<b>能邀请第三个人吗</b>：现在一本账最多两个人。'],
+ nextH:'接下来可以试试',
+ next:[['你','记满一个月后','打开「月报」，看两人这个月钱花在哪'],['你','想分开记的时候','再建一本「个人账本」，两本互不影响']],
+ tpl:{tl:'用户读完能做成什么事，一共几步',fig:'分步插图，一步一格',secs:[['第一步：动词开头','一步只做一件事，写用户在屏幕上看得到的按钮名'],['第二步：动词开头','同上'],['第三步：动词开头','同上']],risk:'用户最常问的 3–5 个问题，问题加粗，答案一句话'}},
+{id:'ops',tab:'运营方案',type:'运营方案',stage:'增长',ask:'怎么让人用起来、留下来？',writer:'运营',reader:'运营、产品、设计',
+ title:'把「邀请另一半」做成新用户的第一个动作',owner:'运营 · 郑十',status:'执行中',date:'2027-01-04',up:'需求分析文档',down:'数据复盘',
+ tldr:'上线后 4 周只抓一件事：让新用户邀请另一半。目标是邀请成功率 40%。',
+ fig:'funnel',cap:'图：每 100 个新用户的预期去向，关键在「对方加入」这一步。',
+ secs:[
+ {t:'在记第 3 笔账时提醒邀请',b:'<p>记满 3 笔，说明已经用顺手了。这时弹出邀请卡，比注册时就弹更不招人烦。</p>'},
+ {t:'三个动作，按周推进',b:'<table><tr><th>时间</th><th>动作</th></tr><tr><td class="nw">第 1 周</td><td>上线邀请卡，A/B 测两版文案</td></tr><tr><td class="nw">第 2 周</td><td>月报加「分享给另一半」按钮</td></tr><tr><td class="nw">第 3–4 周</td><td>情人节活动：两人连续记账 7 天，送 1 个月会员</td></tr></table>'},
+ {t:'每周一看一次邀请成功率',b:'<p>每周一出一张表：发出邀请数、对方加入数、成功率。<mark>连续两周低于 25% 就换方案</mark>。</p>'}],
+ risks:['情人节活动的会员成本约 1.5 万元，需要预算审批（运营 · 郑十）'],
+ next:[['设计 · 李二','1 月 6 日','邀请卡两版文案'],['运营 · 郑十','1 月 10 日','活动规则和预算申请']],
+ tpl:{tl:'这段时间只抓哪件事、目标是多少',fig:'用户漏斗，标出要拉动的那一步',secs:[['什么时候触达用户','时机和理由'],['具体做哪些事','「时间 | 动作」表格'],['怎么判断有没有用','看什么数、多久看一次、什么情况换方案']]}},
+{id:'gtm',tab:'推广方案',type:'推广方案（GTM）',stage:'增长',ask:'对谁说、说什么、在哪说？',writer:'市场',reader:'市场、销售、老板',
+ title:'一句话：两个人，一本账，不吵架',owner:'市场 · 冯十一',status:'待审批',date:'2026-12-18',up:'产品调研报告、需求分析文档',down:'投放日报、数据复盘',
+ tldr:'对同居和新婚的年轻人只说一句话：「两个人，一本账，不吵架」。先在小红书和 B 站投情侣博主，2 月 14 日集中发布，总预算 8 万元。',
+ fig:'timeline',cap:'图：三段节奏，以及每段花多少钱。',
+ secs:[
+ {t:'只对一类人说话：25–35 岁同居或新婚',b:'<p>他们刚开始一起管钱，<mark>最怕的不是花多了，是说不清</mark>。这是我们和单人记账 App 最不一样的地方。</p>'},
+ {t:'一句话加三个卖点，不列功能清单',b:'<ul><li>一个人记，另一个人马上看到</li><li>点个链接就加入</li><li>月底自动出两人月报，不用对账</li></ul>'},
+ {t:'钱集中花在情侣内容最多的两个平台',b:'<table><tr><th>渠道</th><th>做法</th><th>预算</th></tr><tr><td>小红书</td><td>20 篇情侣记账笔记</td><td class="nw">3 万</td></tr><tr><td>B 站</td><td>3 位情侣 UP 主定制视频</td><td class="nw">4 万</td></tr><tr><td>应用商店</td><td>情人节专题位</td><td class="nw">1 万</td></tr></table>'},
+ {t:'每个新增双人账本，成本不超过 12 元',b:'<p>看新增的双人账本数，不看下载量。哪个渠道单个成本超过 12 元，第二周就停投。</p>'}],
+ risks:['情人节前后达人报价普遍上涨约 30%，要提前 4 周锁档期（市场 · 冯十一）'],
+ next:[['老板','12 月 20 日','审批 8 万预算'],['市场 · 冯十一','1 月 5 日','锁定 3 位 UP 主']],
+ tpl:{tl:'对谁说、说哪句话、在哪说、花多少钱',fig:'推广节奏时间线',secs:[['说给谁听','只选一类人，写清他们最在意什么'],['说什么','一句话加三个卖点，不列功能清单'],['在哪说、花多少','「渠道 | 做法 | 预算」表格'],['怎么算值不值','获客成本上限和止损规则']]}},
+{id:'pricing',tab:'定价方案',type:'定价与商业化方案',stage:'变现',ask:'怎么收钱、收多少？',writer:'商务',reader:'老板、财务、产品',
+ title:'双人账本免费，高级功能 6 元一个月',owner:'商务 · 何十三',status:'待审批',date:'2027-03-18',up:'数据复盘、产品调研报告',down:'销售手册',
+ tldr:'双人账本永久免费，用来拉新。高级月报、多个账本、导出 Excel 放进会员，6 元/月或 48 元/年。目标：3 个月内付费率达到 3%。',
+ fig:'tiers',cap:'图：免费版和会员各有什么。',
+ secs:[
+ {t:'拉新的功能免费，深度用户的功能收费',b:'<p>双人账本是拉新的钩子，收费会直接拉低邀请率。<mark>只对用了一个月以上才会需要的功能收费</mark>。</p>'},
+ {t:'6 元比竞品便宜，在用户心理价位内',b:'<ul><li>竞品会员价在 8–15 元/月</li><li>访谈中约 7 成用户说「10 元以内可以接受」</li><li>年付 48 元，相当于月付价打 67 折，引导年付</li></ul>'},
+ {t:'收入预估：每月约 2.9 万元',b:'<table><tr><th>项目</th><th>数值</th></tr><tr><td>月活用户</td><td>20 万</td></tr><tr><td>付费率</td><td>3%，即 6000 人</td></tr><tr><td>每个付费用户每月贡献</td><td>4.8 元（年付占 60%）</td></tr><tr><td>月收入</td><td>约 2.9 万元</td></tr></table>'},
+ {t:'两种情况会调价',b:'<p>3 个月后付费率低于 1.5%，考虑降到 4 元；高于 6%，测试 8 元档。</p>'}],
+ risks:['会员费走应用商店要被抽成 15–30%，实际到手更少（财务）'],
+ next:[['老板','3 月 25 日','审批定价'],['产品 · 王一','4 月 5 日','写会员功能的需求理解文档']],
+ tpl:{tl:'哪些免费、哪些收费、收多少、目标付费率是多少',fig:'免费版和付费版对比卡',secs:[['免费和收费怎么划分','分界线和理由'],['为什么定这个价','竞品价格、用户心理价位'],['收入预估','列出算式，每个数标来源'],['什么情况调价','触发条件和调整方向']]}},
+{id:'sales',tab:'销售手册',type:'销售手册',stage:'变现',ask:'卖给谁、怎么谈？',writer:'商务、销售',reader:'商务、销售',
+ title:'找婚庆平台合作：送新人第一本共同账本',owner:'商务 · 何十三',status:'已发布',date:'2027-03-28',up:'定价与商业化方案',down:'合作合同、数据复盘',
+ tldr:'主推渠道合作：婚庆和婚恋平台把「3 个月会员」当作新人礼包送出去，我们按激活付费，每个 5 元。谈的时候讲清三件事：对方得到什么、新人得到什么、怎么结算。',
+ fig:'triangle',cap:'图：三方各自得到什么。',
+ secs:[
+ {t:'先找三类客户',b:'<table><tr><th>客户</th><th>为什么会合作</th></tr><tr><td>婚庆平台</td><td>新人礼包需要不花钱又实用的礼物</td></tr><tr><td>婚恋 App</td><td>配对成功后需要留住用户的理由</td></tr><tr><td>银行信用卡中心</td><td>想推「家庭副卡」，需要使用场景</td></tr></table>'},
+ {t:'一句话介绍',b:'<p>「轻记让新婚夫妻共用一本账，月底不用对账。你们把它送给新人，<mark>一分钱不用花，每激活一个我们付你 5 元</mark>。」</p>'},
+ {t:'常见顾虑这样回',b:'<table><tr><th>对方说</th><th>这样回</th></tr><tr><td>用户会觉得是广告</td><td>礼包里是会员，不是下载链接，可以挂你们的品牌</td></tr><tr><td>数据安全怎么保证</td><td>我们不拿你们的任何用户数据，只回传激活数</td></tr><tr><td>5 元太少</td><td>不占你们的预算，是纯增量收入</td></tr></table>'},
+ {t:'按月结算，双方都能看数据',b:'<p>每个渠道一个专属邀请码，激活数在共享后台实时可查。每月 5 日对账，15 日前付款。</p>'}],
+ risks:['每个激活付 5 元，加上送出的会员成本，不能超过推广方案里 12 元的上限（财务）'],
+ next:[['商务 · 何十三','4 月 10 日','拜访 3 家婚庆平台'],['法务','4 月 15 日','出合作合同模板']],
+ tpl:{tl:'卖给谁、怎么收费、销售要讲清哪几件事',fig:'各方得到什么的关系图',secs:[['先找哪类客户','「客户 | 为什么会合作」表格'],['一句话介绍','销售能背下来的一句话'],['常见顾虑怎么回','「对方说 | 这样回」表格'],['报价和结算','价格、结算周期、数据怎么核对']]}},
+{id:'review',tab:'数据复盘',type:'数据复盘',stage:'复盘',ask:'目标达成了吗、学到什么？',writer:'全员',reader:'全员',
+ title:'邀请成功率 31%，没到 40%，卡在注册',owner:'产品 · 王一',status:'已发布',date:'2027-03-16',up:'需求分析文档、埋点调研、运营方案',down:'下一版需求理解文档',
+ tldr:'上线 30 天，邀请成功率 31%，没到 40% 的目标。主要原因是被邀请的人点开链接后，还得注册手机号。下个月改成微信一键加入。',
+ fig:'line',cap:'图：上线 30 天的邀请成功率，第 12 天以后基本不涨了。',
+ secs:[
+ {t:'三个指标达成两个',b:'<table><tr><th>指标</th><th>目标</th><th>实际</th><th>结果</th></tr><tr><td>邀请成功率</td><td>40%</td><td>31%</td><td class="no">未达成</td></tr><tr><td>双人账本 30 天留存</td><td>35%</td><td>38%</td><td class="ok">达成</td></tr><tr><td>每个新增双人账本的成本</td><td class="nw">≤ 12 元</td><td class="nw">10.5 元</td><td class="ok">达成</td></tr></table>'},
+ {t:'被邀请的人，一半卡在注册',b:'<p>微信一键登录没过审，上线前临时改成手机号注册。埋点数据显示，每 100 个收到邀请的人里有 64 个下载了 App，<mark>注册完并加入账本的只有 31 个</mark>。</p>'},
+ {t:'关键依赖要有人盯到底',b:'<p>PRD 早就把「微信授权」列为风险，也写了负责人，但没有截止日期，一直拖到上线前。从这次起，风险栏每一条都要写负责人和截止日期。</p>'}],
+ risks:['微信授权第二次送审仍可能被拒，备选方案是短信验证码一步登录（研发 · 张三）'],
+ next:[['研发 · 张三','3 月 20 日','重新提交微信授权审核'],['产品 · 王一','3 月 22 日','把复盘结论写进下一版需求理解文档']],
+ tpl:{tl:'目标达成没有、最主要的原因、下一步改什么',fig:'指标随时间的变化，画出目标线',secs:[['结果怎么样','「指标 | 目标 | 实际 | 结果」表格'],['问题出在哪','用数据定位到具体哪一步'],['下次怎么避免','改流程，不只是补这一次']]}}
+];
+/*END*/
+const STAGES=['洞察','定义','设计','开发','测试','发布','增长','变现','复盘'];
+const ST={font:'"Long Cang","Kaiti SC","STKaiti",cursive',fs:1.22,paper:'#fbf5e6',ink:'#4a3728',acc:'#c2410c',mute:'#8f7c66',fills:['#ffe680','#ffc0a8','#a8e6cf','#cdbdf7','#a5d8ff'],fillStyle:'solid',rough:1.7,bow:1.6,sw:1.8,gap:5,fw:1};
+const NS='http://www.w3.org/2000/svg';
+let cur={doc:'research',mode:'eg'};
+try{const s=JSON.parse(localStorage.getItem('doc-tpl-v1')||'null');if(s&&DOCS.some(d=>d.id===s.doc))cur=Object.assign(cur,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('doc-tpl-v1',JSON.stringify(cur))}catch(e){}};
+
+function mk(svg,vb){
+ const st=ST;svg.innerHTML='';svg.setAttribute('viewBox',vb);
+ const rc=rough.svg(svg);let sd=11;
+ const add=n=>{svg.appendChild(n);return n};
+ const O=x=>Object.assign({roughness:st.rough,bowing:st.bow,stroke:st.ink,strokeWidth:st.sw,fillStyle:st.fillStyle,hachureGap:st.gap,fillWeight:st.fw,seed:sd++},x||{});
+ const F=(f,o)=>Object.assign(f?{fill:f}:{},o||{});
+ const D={st,
+  rect:(x,y,w,h,f,o)=>add(rc.rectangle(x,y,w,h,O(F(f,o)))),
+  line:(x1,y1,x2,y2,o)=>add(rc.line(x1,y1,x2,y2,O(o))),
+  circ:(x,y,d,f,o)=>add(rc.circle(x,y,d,O(F(f,o)))),
+  ell:(x,y,w,h,f,o)=>add(rc.ellipse(x,y,w,h,O(F(f,o)))),
+  poly:(p,f,o)=>add(rc.polygon(p,O(F(f,o)))),
+  curve:(p,o)=>add(rc.curve(p,O(o))),
+  lp:(p,o)=>add(rc.linearPath(p,O(o))),
+  head(x,y,a,o){const L=13;D.line(x,y,x-L*Math.cos(a-.42),y-L*Math.sin(a-.42),o);D.line(x,y,x-L*Math.cos(a+.42),y-L*Math.sin(a+.42),o)},
+  arrow(x1,y1,x2,y2,o){D.line(x1,y1,x2,y2,o);D.head(x2,y2,Math.atan2(y2-y1,x2-x1),o)},
+  text(x,y,s,o){o=o||{};const L=String(s).split('\n'),z=(o.size||18)*st.fs;
+   L.forEach((ln,i)=>{const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',x);t.setAttribute('y',y+(i-(L.length-1)/2)*z*1.18+z*.36);
+    t.setAttribute('font-size',z);t.setAttribute('text-anchor',o.anchor||'middle');
+    t.setAttribute('fill',o.color||st.ink);t.setAttribute('font-family',st.font);
+    if(o.halo!==false){t.setAttribute('stroke',st.paper);t.setAttribute('stroke-width',5);t.setAttribute('paint-order','stroke');t.setAttribute('stroke-linejoin','round')}
+    t.textContent=ln;add(t)})},
+  box(x,y,w,h,label,f,o){o=o||{};D.rect(x,y,w,h,f,o.r);D.text(x+w/2,y+h/2,label,{size:o.size||17,color:o.color,halo:false})},
+  person(x,y,c){D.circ(x,y,24,c);D.line(x,y+12,x,y+48);D.line(x-17,y+27,x+17,y+27);D.line(x,y+48,x-12,y+70);D.line(x,y+48,x+12,y+70)},
+  star(cx,cy,R,r,f){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;p.push([cx+k*Math.cos(a),cy+k*Math.sin(a)])}D.poly(p,f)}
+ };
+ return D;
+}
+const FIG={
+ map:['0 0 1200 440',D=>{const s=D.st,F=s.fills;
+  const P=[[120,105],[350,105],[580,105],[810,105],[1040,105],[1040,315],[810,315],[580,315],[350,315]];
+  const dept=['产品 · 市场','产品 · 数据','设计','研发','测试','研发 · 运维','运营 · 市场','商务 · 销售','全员'];
+  STAGES.forEach((n,i)=>{const[x,y]=P[i],ds=DOCS.filter(d=>d.stage===n).map(d=>d.type.replace('（PRD）',' PRD').replace('（GTM）',''));
+   D.rect(x-85,y-32,170,64,i===7?s.acc:F[i%5],i===7?{fillStyle:'hachure',hachureGap:8}:{});
+   D.text(x,y-9,n,{size:22,halo:i===7});D.text(x,y+17,dept[i],{size:14,halo:i===7});
+   D.text(x,y+50+ds.length*10,ds.join('\n'),{size:13})});
+  for(let i=0;i<4;i++)D.arrow(P[i][0]+92,105,P[i+1][0]-92,105);
+  for(let i=5;i<8;i++)D.arrow(P[i][0]-92,315,P[i+1][0]+92,315);
+  D.curve([[1128,105],[1172,160],[1172,260],[1128,315]]);D.head(1128,315,2.4);
+  D.curve([[263,315],[150,338],[66,272],[52,142]],{stroke:s.acc});D.head(52,142,-1.69,{stroke:s.acc});
+  D.text(120,380,'复盘结论\n进入下一轮',{size:15,color:s.acc});
+  D.text(580,258,'赚钱在这里',{size:15,color:s.acc});
+ }],
+ quad:['0 0 640 330',D=>{const s=D.st,F=s.fills;
+  D.arrow(60,292,615,292);D.arrow(60,292,60,22);
+  D.text(612,316,'多人协作',{size:15,anchor:'end'});D.text(64,316,'单人',{size:15,anchor:'start'});
+  D.text(74,34,'操作轻',{size:15,anchor:'start'});D.text(74,272,'操作重',{size:15,anchor:'start'});
+  D.line(338,40,338,286,{strokeLineDash:[6,9],strokeWidth:1,stroke:s.mute});D.line(66,160,608,160,{strokeLineDash:[6,9],strokeWidth:1,stroke:s.mute});
+  [['竞品 A',175,90],['竞品 B',455,235],['竞品 C',190,225]].forEach(c=>{D.circ(c[1],c[2],30,F[4]);D.text(c[1]+24,c[2],c[0],{size:17,anchor:'start'})});
+  D.ell(498,92,210,104,null,{stroke:s.acc,strokeWidth:1.6});
+  D.star(450,92,22,9,s.acc);D.text(480,92,'轻记',{size:20,anchor:'start',color:s.acc});
+  D.text(498,162,'这里还没人',{size:15,color:s.acc});
+ }],
+ journey:['0 0 640 300',D=>{const s=D.st,F=s.fills;
+  const P=[['记一笔',80,120],['想看总账',200,138],['翻聊天记录',320,195],['对不上',440,250],['不记了',560,222]];
+  D.arrow(44,262,44,70);D.text(36,84,'开心',{size:14,anchor:'end'});D.text(36,250,'烦',{size:14,anchor:'end'});
+  D.line(50,150,620,150,{strokeLineDash:[5,8],stroke:s.mute,strokeWidth:1});
+  D.curve(P.map(p=>[p[1],p[2]]),{stroke:s.acc,strokeWidth:s.sw+.8});
+  P.forEach((p,i)=>{D.circ(p[1],p[2],16,i===3?s.acc:F[i]);D.text(p[1],286,p[0],{size:15})});
+  D.text(505,62,'「每个月对账\n都像审计」',{size:16,color:s.acc});D.arrow(480,96,446,232,{stroke:s.acc});
+ }],
+ story:['0 0 640 300',D=>{const s=D.st,F=s.fills;
+  [12,222,432].forEach(x=>D.rect(x,10,196,212));
+  D.person(70,85,F[1]);D.rect(118,118,40,36,F[0]);D.text(138,104,'¥86',{size:16});D.text(70,186,'小美',{size:14});
+  D.person(282,85,F[4]);D.rect(330,118,40,36,F[0]);D.text(350,104,'¥92',{size:16});D.text(282,40,'?',{size:30,color:s.acc});D.text(282,186,'小李',{size:14});
+  D.person(482,85,F[1]);D.person(578,85,F[4]);D.lp([[506,62],[514,50],[522,64],[530,50],[538,64],[546,50],[554,62]],{stroke:s.acc});
+  D.text(530,30,'对不上！',{size:15,color:s.acc});D.text(482,186,'小美',{size:14});D.text(578,186,'小李',{size:14});
+  D.text(110,244,'① 小美买了菜',{size:16});D.text(320,244,'② 小李又买了一遍',{size:16});D.text(530,244,'③ 月底对账吵起来',{size:16});
+  D.text(320,282,'期望：一个人记一笔，另一个人马上看到',{size:18,color:s.acc});
+ }],
+ smap:['0 0 640 272',D=>{const s=D.st,F=s.fills;
+  const C=[['建账本','起名 + 封面','默认 8 个分类','多个账本'],['邀请另一半','微信链接邀请','点开即加入','3 人以上'],['一起记账','记一笔即同步','标出谁记的','AA 分账'],['看月报','每月 1 日推送','两人合并统计','年度报告']];
+  C.forEach((c,i)=>{const x=14+i*156;D.box(x,12,140,48,c[0],F[4],{size:18});D.box(x,78,140,40,c[1],F[0],{size:15});D.box(x,128,140,40,c[2],F[0],{size:15});
+   D.box(x,214,140,40,c[3],null,{size:15,color:s.mute,r:{stroke:s.mute,strokeLineDash:[5,6]}})});
+  D.line(8,192,632,192,{strokeLineDash:[10,8],stroke:s.acc,strokeWidth:2});
+  D.text(628,180,'MVP 线：先做线上面的',{size:14,anchor:'end',color:s.acc});
+ }],
+ events:['0 0 640 290',D=>{const s=D.st,F=s.fills;
+  const R1=[['看到邀请卡','invite_card_show'],['发出邀请','invite_send'],['对方点开链接','invite_link_open']],R2=[['下载 App','app_install'],['注册','register_done'],['加入账本','ledger_join']];
+  R1.forEach((r,i)=>{const x=20+i*225;D.box(x,20,150,50,r[0],F[i%2?4:0],{size:16});D.text(x+75,90,r[1],{size:12,color:s.mute})});
+  for(let i=0;i<2;i++)D.arrow(20+i*225+156,45,20+(i+1)*225-6,45);
+  R2.forEach((r,i)=>{const x=470-i*225;D.box(x,180,150,50,r[0],F[i%2?4:0],{size:16});D.text(x+75,250,r[1],{size:12,color:s.mute})});
+  for(let i=0;i<2;i++)D.arrow(470-i*225-6,205,470-(i+1)*225+156,205);
+  D.curve([[624,50],[636,125],[624,200]]);D.head(624,202,2.1);
+  D.text(320,138,'邀请码把两个人串成一条线',{size:15,color:s.acc});
+ }],
+ screens:['0 0 640 310',D=>{const s=D.st,F=s.fills;
+  [30,250,470].forEach(x=>{D.rect(x,14,140,236);D.line(x+50,28,x+90,28)});
+  D.line(46,56,154,56,{strokeWidth:1});D.line(46,78,130,78,{strokeWidth:1});
+  D.rect(42,104,116,126,F[0]);D.text(100,130,'叫上另一半',{size:15,halo:false});D.text(100,154,'一起记',{size:15,halo:false});
+  D.rect(56,182,88,34,s.acc);D.text(100,199,'发微信邀请',{size:12,color:'#fff',halo:false});
+  D.circ(276,84,22,F[4]);D.rect(292,70,86,96,F[1]);D.text(335,96,'小美邀请你',{size:13,halo:false});D.text(335,120,'一起记账',{size:13,halo:false});D.text(335,146,'点开加入 ›',{size:12,color:s.acc,halo:false});
+  D.circ(540,110,70,F[2]);D.lp([[516,110],[533,128],[566,92]],{strokeWidth:s.sw+1.5});D.text(540,178,'已加入',{size:16});D.text(540,204,'「我们的家」',{size:14});
+  D.arrow(176,132,244,132);D.arrow(396,132,464,132);
+  D.text(100,278,'① 记满 3 笔后弹出',{size:15});D.text(320,278,'② 对方在微信点开',{size:15});D.text(540,278,'③ 直接加入',{size:15});
+ }],
+ arch:['0 0 640 300',D=>{const s=D.st,F=s.fills;
+  D.box(20,25,84,110,'小美\n手机',F[3],{size:16});D.box(20,180,84,110,'小李\n手机',F[3],{size:16});
+  D.box(150,110,110,64,'API 网关',F[4]);
+  D.box(310,110,130,64,'账本服务',F[0]);D.text(375,96,'新增',{size:14,color:s.acc});
+  D.box(495,25,125,70,'MySQL\n+ 账本表',F[2],{size:16});
+  D.box(495,198,125,64,'同步通道\nWebSocket',F[0],{size:15});D.text(557,184,'新增',{size:14,color:s.acc});
+  D.arrow(106,82,148,128);D.arrow(262,142,308,142);D.arrow(442,128,493,70);D.arrow(442,158,493,214);
+  D.arrow(493,246,108,246,{stroke:s.acc});D.text(300,230,'推给另一半',{size:14,color:s.acc});
+ }],
+ diff:['0 0 640 296',D=>{const s=D.st,F=s.fills;
+  D.text(130,24,'改之前',{size:19});D.text(470,24,'改之后',{size:19});
+  D.box(70,58,120,50,'用户',F[4]);D.box(70,200,120,50,'账单',F[2]);D.arrow(130,198,130,112);D.text(140,155,'user_id',{size:14,anchor:'start'});
+  D.arrow(222,152,292,152,{stroke:s.acc,strokeWidth:s.sw+1.5});
+  D.box(330,58,105,46,'小美',F[4],{size:16});D.box(505,58,105,46,'小李',F[4],{size:16});
+  D.box(400,132,140,50,'账本',F[0]);D.text(556,148,'新增',{size:14,color:s.acc,anchor:'start'});
+  D.box(400,226,140,50,'账单',F[2]);
+  D.arrow(470,224,470,186);D.arrow(440,132,396,108);D.arrow(500,132,544,108);D.text(482,205,'ledger_id',{size:14,anchor:'start'});
+ }],
+ grid:['0 0 640 236',D=>{const s=D.st,F=s.fills;
+  const C=[['功能',86,F[4]],['兼容',30,F[0]],['性能',10,F[2]],['迁移',18,F[3]]];let k=0;const fail=100;
+  C.forEach(c=>{for(let j=0;j<c[1];j++,k++){const x=22+(k%24)*25,y=14+Math.floor(k/24)*25;D.rect(x,y,20,20,c[2],{strokeWidth:1,roughness:1.1})}});
+  const fx=22+(fail%24)*25,fy=14+Math.floor(fail/24)*25;
+  D.rect(fx-4,fy-4,28,28,null,{stroke:s.acc,strokeWidth:2.4});D.line(fx+3,fy+3,fx+17,fy+17,{stroke:s.acc,strokeWidth:2});D.line(fx+17,fy+3,fx+3,fy+17,{stroke:s.acc,strokeWidth:2});
+  C.forEach((c,i)=>{const x=22+i*122;D.rect(x,196,18,18,c[2],{strokeWidth:1});D.text(x+26,205,c[0]+' '+c[1],{size:14,anchor:'start'})});
+  D.text(510,205,'✗ 未通过 1',{size:14,anchor:'start',color:s.acc});
+ }],
+ rollout:['0 0 640 280',D=>{const s=D.st,F=s.fills;
+  const B=[[40,'5%','2/10 03:15',28],[230,'30%','2/11 10:00',80],[420,'100%','2/12 10:00',180]];
+  D.line(20,230,620,230);
+  B.forEach((b,i)=>{D.rect(b[0],230-b[3],180,b[3],[F[4],F[0],F[2]][i]);D.text(b[0]+90,230-b[3]-18,b[1],{size:22,color:i===2?s.acc:s.ink});D.text(b[0]+90,256,b[2],{size:15})});
+  D.text(140,84,'每批观察一天\n指标正常再放下一批',{size:15,color:s.mute});
+ }],
+ steps:['0 0 640 280',D=>{const s=D.st,F=s.fills;
+  D.rect(45,15,110,190);D.circ(100,92,56,s.acc);D.line(100,74,100,110,{stroke:'#fff',strokeWidth:3});D.line(82,92,118,92,{stroke:'#fff',strokeWidth:3});D.text(100,158,'双人账本',{size:15});
+  D.rect(265,15,110,190);D.rect(277,60,86,74,F[0]);D.text(320,86,'我们的家',{size:14,halo:false});D.text(320,112,'点击加入',{size:12,color:s.acc,halo:false});
+  D.arrow(385,95,452,95,{stroke:s.acc});
+  D.person(490,62,F[1]);D.person(590,62,F[4]);D.rect(515,112,50,38,F[0]);D.text(540,131,'账本',{size:13,halo:false});
+  D.text(100,244,'① 点「+」新建',{size:16});D.text(320,244,'② 把链接发给另一半',{size:16});D.text(540,244,'③ 两人一起记',{size:16});
+ }],
+ funnel:['0 0 640 300',D=>{const s=D.st,F=s.fills;
+  const L=[['新用户',100],['记满 3 笔',62],['发出邀请',30],['对方加入',12],['30 天后还在用',9]],w=v=>170+400*v/100,cx=250,h=52,y0=16;
+  L.forEach((l,i)=>{const t=w(l[1])/2,b=(i<L.length-1?w(L[i+1][1]):w(l[1])*.86)/2,y=y0+i*h,hit=i===3;
+   D.poly([[cx-t,y],[cx+t,y],[cx+b,y+h-4],[cx-b,y+h-4]],hit?s.acc:F[[4,0,2,0,3][i]],hit?{fillStyle:'hachure',hachureGap:8,fillWeight:1.2}:{});
+   D.text(cx,y+h/2-2,l[0]+'  '+l[1],{size:16,halo:hit})});
+  D.arrow(520,150,392,190,{stroke:s.acc});D.text(540,116,'目标：12 ÷ 30 = 40%\n邀请成功率',{size:15,color:s.acc});
+ }],
+ timeline:['0 0 640 240',D=>{const s=D.st,F=s.fills;
+  D.curve([[24,120],[120,108],[220,132],[320,116],[430,130],[540,112],[612,122]]);D.head(612,122,0.1);
+  const P=[[110,'1 月 · 预热','小红书笔记 20 篇','3 万'],[320,'2/14 · 发布','B 站视频 + 商店专题','5 万'],[530,'3 月 · 持续','征集真实用户故事','0 元']];
+  P.forEach((p,i)=>{if(i===1)D.star(p[0],119,24,10,s.acc);else D.circ(p[0],119,24,F[i?2:4]);
+   D.text(p[0],70,p[1],{size:20,color:i===1?s.acc:s.ink});D.text(p[0],170,p[2],{size:15});D.text(p[0],204,p[3],{size:15,color:s.mute})});
+ }],
+ tiers:['0 0 640 300',D=>{const s=D.st,F=s.fills;
+  D.rect(50,40,240,230,F[2]);D.text(170,76,'免费',{size:24,halo:false});
+  ['双人账本','同步记账','基础月报'].forEach((t,i)=>D.text(170,130+i*40,t,{size:17,halo:false}));
+  D.rect(350,20,240,260,F[0]);D.text(470,56,'会员',{size:24,halo:false});D.text(470,90,'6 元/月 · 48 元/年',{size:15,color:s.acc,halo:false});
+  ['含免费版全部','高级月报','多个账本','导出 Excel'].forEach((t,i)=>D.text(470,134+i*36,t,{size:16,halo:false,color:i?s.ink:s.mute}));
+  D.star(584,24,18,8,s.acc);
+ }],
+ triangle:['0 0 640 300',D=>{const s=D.st,F=s.fills;
+  D.ell(120,64,170,60,F[4]);D.text(120,64,'婚庆平台',{size:17,halo:false});
+  D.ell(520,64,170,60,F[0]);D.text(520,64,'轻记',{size:19,halo:false});
+  D.ell(320,244,150,60,F[1]);D.text(320,244,'新人',{size:17,halo:false});
+  D.arrow(432,60,210,60,{stroke:s.acc});D.text(320,34,'每激活 1 个，付 5 元',{size:15,color:s.acc});
+  D.arrow(150,96,268,214);D.text(184,172,'送 3 个月会员',{size:15,anchor:'end'});
+  D.arrow(372,214,490,96);D.text(458,172,'激活账本，\n一部分续费',{size:15,anchor:'start'});
+ }],
+ line:['0 0 640 300',D=>{const s=D.st;
+  const v=[6,10,14,17,19,21,23,24,25,26,27,27,28,28,29,29,29,30,30,30,30,30,31,31,31,31,31,31,31,31];
+  const X=i=>70+i*(530/29),Y=p=>262-p*4.5;
+  D.arrow(60,262,620,262);D.arrow(60,262,60,20);
+  [0,20,40].forEach(p=>D.text(52,Y(p),p+'%',{size:14,anchor:'end'}));
+  D.text(X(0),284,'第 1 天',{size:14});D.text(X(14),284,'第 15 天',{size:14});D.text(X(29),284,'第 30 天',{size:14});
+  D.line(62,Y(40),610,Y(40),{strokeLineDash:[8,8],stroke:s.mute,strokeWidth:1.5});D.text(610,Y(40)-14,'目标 40%',{size:15,anchor:'end',color:s.mute});
+  D.lp(v.map((p,i)=>[X(i),Y(p)]),{stroke:s.acc,strokeWidth:s.sw+.8});
+  D.circ(X(29),Y(31),10,s.acc,{stroke:s.acc});D.text(X(29),Y(31)-20,'31%',{size:17,color:s.acc});
+  D.arrow(340,206,X(12)+4,Y(28)+10);D.text(350,218,'第 12 天后卡住：\n被邀请人要注册手机号',{size:15,anchor:'start'});
+ }]
+};
+const PH=hint=>['0 0 640 200',D=>{D.rect(20,16,600,168,null,{strokeLineDash:[8,8],stroke:D.st.mute});D.text(320,78,'在这里画一张图',{size:17,color:D.st.mute});D.text(320,118,hint,{size:18})}];
+function draw(svg,f){
+ if(!window.rough){svg.parentNode.innerHTML='<p style="padding:20px">手绘图要加载 rough.js，当前网络没加载成功。</p>';return}
+ try{f[1](mk(svg,f[0]))}catch(e){console.error(e)}
+}
+const $=id=>document.getElementById(id);
+const tbl=h=>h.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
+const sec=(h,b)=>`<section class="sec"><h4>${h}</h4><div class="sb">${b}</div></section>`;
+const nextTbl=rows=>'<div class="scroll"><table><tr><th>谁</th><th>何时</th><th>做什么</th></tr>'+rows.map(r=>`<tr><td class="nw">${r[0]}</td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</table></div>';
+const metaHTML=m=>`<dl class="meta">${m.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
+function egHTML(d){
+ return `<header><div class="dt">${d.type}</div><h3>${d.title}</h3></header>
+ <div class="tl"><b>一句话结论</b><p>${d.tldr}</p></div>
+ ${metaHTML([['阶段',d.stage],['负责人',d.owner],['读者',d.reader],['状态',d.status],['更新',d.date],['上游 → 下游',d.up+' → '+d.down]])}
+ <figure><div class="fw"><svg role="img" aria-label="${d.cap}"></svg></div><figcaption>${d.cap}</figcaption></figure>
+ <div class="body">${d.secs.map(s=>sec(s.t,tbl(s.b))).join('')}
+ ${sec(d.riskH||'风险与待决','<ul>'+d.risks.map(r=>`<li>${r}</li>`).join('')+'</ul>')}
+ ${sec(d.nextH||'下一步',nextTbl(d.next))}</div>`;
+}
+function tplHTML(d){const t=d.tpl;
+ return `<header><div class="dt">${d.type} · 空白模板</div><h3 class="ph">标题：用一句话写出结论</h3></header>
+ <div class="tl"><b>一句话结论</b><p class="ph">${t.tl}</p></div>
+ ${metaHTML([['阶段',d.stage],['负责人','部门 · 姓名'],['读者',d.reader],['状态','草稿 / 待评审 / 已定稿'],['更新','YYYY-MM-DD'],['上游 → 下游',d.up+' → '+d.down]])}
+ <p class="hint">〔方括号〕里是这一节要回答的问题，动笔时把它换成结论句。例：〔谁需要它〕→「情侣和新婚家庭在找一起记账的办法」。</p>
+ <figure><div class="fw"><svg role="img" aria-label="图的占位"></svg></div><figcaption>图：一句话说明这张图看什么</figcaption></figure>
+ <div class="body">${t.secs.map(x=>sec(`<span class="ph">${x[0]}</span>`,`<p class="gd">${x[1]}</p>`)).join('')}
+ ${sec(d.riskH||'风险与待决','<p class="gd">'+(t.risk||'每条写清风险是什么、负责人是谁、哪天之前解决')+'</p>')}
+ ${sec(d.nextH||'下一步',nextTbl([['部门 · 姓名','M 月 D 日','动词开头的一件事']]))}</div>`;
+}
+function md(d){const t=d.tpl;return [
+ `<!-- ${d.type}模板 · 全链路文档模板 v1 -->`,`# 〔标题：用一句话写出结论〕`,'',
+ `> **一句话结论**：〔${t.tl}〕`,'',
+ '| 类型 | 阶段 | 负责人 | 读者 | 状态 | 更新 | 上游 → 下游 |','|---|---|---|---|---|---|---|',
+ `| ${d.type} | ${d.stage} | 部门 · 姓名 | ${d.reader} | 草稿 | YYYY-MM-DD | ${d.up} → ${d.down} |`,'',
+ `![图：〔一句话说明这张图看什么〕](手绘图：${t.fig})`,'',
+ ...t.secs.flatMap(x=>[`## 〔${x[0]}〕`,`<!-- ${x[1]}。标题换成结论句 -->`,'']),
+ `## ${d.riskH||'风险与待决'}`,`- 〔${t.risk||'风险'}〕（负责人：部门 · 姓名，截止：M 月 D 日）`,'',
+ `## ${d.nextH||'下一步'}`,'| 谁 | 何时 | 做什么 |','|---|---|---|','| 部门 · 姓名 | M 月 D 日 | 〔动词开头的一件事〕 |',''].join('\n')}
+function render(){
+ const d=DOCS.find(x=>x.id===cur.doc)||DOCS[0],el=$('doc'),eg=cur.mode==='eg';
+ el.innerHTML=eg?egHTML(d):tplHTML(d);
+ draw(el.querySelector('svg'),eg?FIG[d.fig]:PH(d.tpl.fig));
+ document.querySelectorAll('#groups button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur.doc));
+ document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===cur.mode));
+ $('copied').textContent='';save();
+}
+$('groups').innerHTML=STAGES.map(s=>`<div class="grp"><i>${s}</i>${DOCS.filter(d=>d.stage===s).map(d=>`<button type="button" data-k="${d.id}">${d.tab}</button>`).join('')}</div>`).join('');
+$('groups').onclick=e=>{const b=e.target.closest('button');if(b){cur.doc=b.dataset.k;render()}};
+$('mode').onclick=e=>{const b=e.target.closest('button');if(b){cur.mode=b.dataset.k;render()}};
+$('copy').onclick=async()=>{const d=DOCS.find(x=>x.id===cur.doc);try{await navigator.clipboard.writeText(md(d));$('copied').textContent='已复制「'+d.type+'」的 Markdown 模板'}catch(e){$('copied').textContent='复制没成功，可以切到「空白模板」照着写'}};
+$('cat').innerHTML='<thead><tr><th>环节</th><th>文档</th><th>回答什么问题</th><th>谁写</th><th>谁看</th><th></th></tr></thead><tbody>'+
+ DOCS.map(d=>`<tr><td data-l="环节">${d.stage}</td><td data-l="文档">${d.type}</td><td data-l="回答">${d.ask}</td><td data-l="谁写">${d.writer}</td><td data-l="谁看">${d.reader}</td><td data-l=""><button type="button" data-k="${d.id}">看文档</button></td></tr>`).join('')+'</tbody>';
+$('cat').onclick=e=>{const b=e.target.closest('button');if(b){cur.doc=b.dataset.k;cur.mode='eg';render();$('viewer').scrollIntoView({behavior:'smooth'})}};
+draw($('map'),FIG.map);
+render();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{draw($('map'),FIG.map);render()});
+}
+</script>
+</body>
+</html>

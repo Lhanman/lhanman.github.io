@@ -1,6 +1,21 @@
 {
   "pages": [
     {
+      "slug": "doc-templates",
+      "title": "全链路文档模板",
+      "description": "产品全链路 16 类文档的统一模板：一页纸版式、手账彩铅手绘图，附样例和 Markdown 空白模板",
+      "tags": [
+        "文档模板",
+        "写作规范",
+        "产品",
+        "全链路"
+      ],
+      "project": "",
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "path": "文档/其他/全链路文档模板.html"
+    },
+    {
       "slug": "ashare-quant-roadmap",
       "title": "ashare-quant 路线图",
       "description": "ashare-quant 截至 2026-12-09 的进度、在收尾的事项、考试时间轴和动真钱的四道关",
