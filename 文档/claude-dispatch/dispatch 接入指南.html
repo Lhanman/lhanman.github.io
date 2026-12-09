@@ -193,26 +193,27 @@ td.ok{font:500 12.5px/1.5 var(--mono);color:var(--ok)}
 
 <main>
 <header>
-  <span class="eyebrow">Claude Code 插件 · dispatch 0.5.0</span>
+  <span class="eyebrow">Claude Code 插件 · dispatch 0.11.0 · 更新于 2026-12-10</span>
   <h1>dispatch 接入指南</h1>
   <p class="lede">在另一台电脑上装好 dispatch，或者交给另一个人使用：安装插件，接上知识库和文档站，再在项目里启用。插件本身不含任何个人路径，个人的东西都放在各自电脑的配置文件里。</p>
   <div class="ramp" aria-hidden="true"><i style="background:var(--t0)"></i><i style="background:var(--t1)"></i><i style="background:var(--t2)"></i><i style="background:var(--t3)"></i><i style="background:var(--t4)"></i></div>
   <div class="chips">
     <span class="chip">约 10 分钟</span>
     <span class="chip">需要 git、python3</span>
-    <span class="chip">知识库、文档站可选</span>
+    <span class="chip">知识库、个人笔记库、文档站可选</span>
+    <span class="chip">在 Orca 里自动启用并行</span>
   </div>
 </header>
 
 <section id="parts">
   <span class="kicker">装哪些东西</span>
   <h2>三样东西，分放三处</h2>
-  <p class="sub">只有插件是必装的。知识库和文档站不配置，相关规则就不会注入会话，也不占上下文。</p>
+  <p class="sub">只有插件是必装的。知识库、个人笔记库和文档站不配置，相关规则就不会注入会话，也不占上下文。Orca 编排不用配置：在 Orca 里运行就自动启用，离开 Orca 就没有。</p>
   <div class="tbl"><table>
     <thead><tr><th>内容</th><th>放在哪</th><th>怎么来</th></tr></thead>
     <tbody>
       <tr><td class="n">插件</td><td>GitHub 仓库 <code>Lhanman/claude-dispatch</code></td><td>用插件市场安装，每台电脑一次</td></tr>
-      <tr><td class="n">个人配置</td><td><code>~/.claude/dispatch/config</code></td><td>知识库和文档站的路径、敏感词；每台电脑各写一份</td></tr>
+      <tr><td class="n">个人配置</td><td><code>~/.claude/dispatch/config</code></td><td>知识库、个人笔记库和文档站的路径、公开白名单、敏感词；每台电脑各写一份</td></tr>
       <tr><td class="n">项目配置</td><td>各项目的 <code>CLAUDE.md</code></td><td>在项目里执行 <code>/dispatch:setup</code> 生成：验证命令、知识库对应目录</td></tr>
     </tbody>
   </table></div>
@@ -229,6 +230,8 @@ td.ok{font:500 12.5px/1.5 var(--mono);color:var(--ok)}
       <tr><td class="n">git + SSH</td><td>从 GitHub 安装插件；发布文档站</td><td><code>ssh -T git@github.com</code> 回复 Hi 用户名</td></tr>
       <tr><td class="n">python3</td><td>hook 解析、知识库检索、文档站发布</td><td><code>python3 --version</code>；没有时知识库和文档站功能不启用</td></tr>
       <tr><td class="n">OpenSpec（可选）</td><td>L3 以上的规格流程</td><td><code>openspec --version</code>；安装：<code>npm i -g @fission-ai/openspec</code></td></tr>
+      <tr><td class="n">Orca（可选）</td><td>把独立的工作派给多个 worker 并行做；文档多一个 Orca 产物出口</td><td>在 Orca 里打开项目即可；并行需要项目是 git 仓库</td></tr>
+      <tr><td class="n">humanizer-zh、impeccable（可选）</td><td>笔记和文档正文发布前润色一遍；界面改动和文档页面多一次检查</td><td>装了才会用，没装就跳过</td></tr>
     </tbody>
   </table></div>
   <p>插件仓库如果是私有的，别人要先被加为仓库协作者，才能装得上。</p>
@@ -277,11 +280,18 @@ kb_exclude=copilot                      <span class="c"># 不参与检索的顶�
 pages_repo=~/workbench/lhanman.github.io
 pages_url=https://lhanman.github.io
 pages_title=Lhanman 的文档
-pages_deny=公司名,内部项目名             <span class="c"># 发布前拦截的敏感词</span></code></pre>
+pages_deny=公司名,内部项目名             <span class="c"># 发布前拦截的敏感词</span>
+
+<span class="c"># 以下都是可选的</span>
+personal_dir=~/notes-personal           <span class="c"># 个人笔记库：记经历、计划、学习、复盘，和知识库互不检索，不会公开</span>
+kb_public=个人项目,技术笔记              <span class="c"># 允许同步到文档站的知识库顶层目录；不写这一行就不同步任何笔记</span>
+orca_artifacts=off                      <span class="c"># 在 Orca 里也不发 Orca 产物（默认发）</span></code></pre>
   <ul>
     <li>文档站仓库第一次发布时，会自动生成 <code>.github/</code> 下的部署流程。要到仓库的 Settings → Pages → Source 选 <strong>GitHub Actions</strong>，线上网址是英文的 <code>/p/&lt;slug&gt;/</code>。</li>
     <li>GitHub Pages 的站点是公开的，即使仓库是私有的也一样。<code>pages_deny</code> 填上自己的公司名和内部项目名，命中就不发布。</li>
-    <li>知识库只有你自己能看到，不需要这层把关；dispatch 往知识库里写笔记之前，都会先给你看。</li>
+    <li>知识库默认只有你自己能看到；dispatch 往知识库里写笔记之前，都会先给你看。</li>
+    <li>写了 <code>kb_public</code> 之后，这些目录里的笔记会由 <code>dispatch-pages kb-sync</code> 同步到公开的文档站。公司或私人内容的目录不要写进去。先用 <code>dispatch-pages kb-sync --dry-run</code> 看会同步哪些。下线只是从当前版本移除，公开过的内容在站点仓库的历史里仍然翻得到。</li>
+    <li>配置文件的路径可以用环境变量 <code>DISPATCH_CONFIG</code> 换掉，测试时用得上。</li>
   </ul>
 </section>
 
@@ -292,7 +302,8 @@ pages_deny=公司名,内部项目名             <span class="c"># 发布前拦�
     <li><div><b>探测构建方式</b><span>读取 package.json、Gradle、Makefile、CI 配置等，只读，不执行构建。</span></div></li>
     <li><div><b>拟定验证矩阵</b><span>L0 到 L3 以上每一级各一条能直接执行的命令，给你确认。</span></div></li>
     <li><div><b>检查 git 和 OpenSpec</b><span>不是 git 仓库时提醒你，但不会替你初始化；没有 OpenSpec 时，L3 的方案会写到 <code>docs/plans/</code>。</span></div></li>
-    <li><div><b>确定知识库目录</b><span>这个项目的笔记放在知识库的哪个目录：已有对应目录就复用，没有就用项目名。</span></div></li>
+    <li><div><b>确定知识库目录</b><span>这个项目的笔记放在知识库的哪个目录：已有对应目录就复用，没有就用项目名。没配置过个人笔记库和公开白名单时，会各问一次要不要配。</span></div></li>
+    <li><div><b>检查 Orca（只在 Orca 里）</b><span>确认项目是 Orca 管理的工作区、是 git 仓库。不是 git 仓库时，worker 只能和主会话共用一个目录，不能各开一个 worktree 并行。</span></div></li>
   </ol>
   <p>确认后写进项目的 CLAUDE.md，只新增或替换下面两节，不动文件里的其他内容：</p>
 <pre><code>## dispatch 验证矩阵
@@ -324,6 +335,10 @@ pages_deny=公司名,内部项目名             <span class="c"># 发布前拦�
       <tr><td class="n">验证脚本</td><td><code>dispatch-verify echo ok</code></td><td class="ok">✔ 通过 · 退出码 0</td></tr>
       <tr><td class="n">知识库</td><td><code>dispatch-kb path</code>，再 <code>dispatch-kb search &lt;词&gt;</code></td><td class="ok">打印知识库目录；每篇笔记一行</td></tr>
       <tr><td class="n">文档站</td><td><code>dispatch-pages url</code>，再 <code>dispatch-pages list</code></td><td class="ok">打印站点网址；每篇文档一行</td></tr>
+      <tr><td class="n">个人笔记库</td><td><code>dispatch-kb personal-path</code></td><td class="ok">打印个人笔记库目录；没配置时以非 0 退出</td></tr>
+      <tr><td class="n">L3 细则</td><td>问「L3 的流程是什么」</td><td class="ok">会先加载 <code>dispatch:l3-flow</code> 再回答</td></tr>
+      <tr><td class="n">Orca 编排</td><td>在 Orca 里新开会话，问「现在能派 Orca worker 吗」</td><td class="ok">能说出什么时候派、什么时候不派；不在 Orca 里时没有这段规则</td></tr>
+      <tr><td class="n">Orca 产物</td><td>在 Orca 里发布一篇文档</td><td class="ok">输出里除了文档站网址，多一行 Orca 产物链接</td></tr>
       <tr><td class="n">脑暴</td><td>说「脑暴一下……」</td><td class="ok">发散出 8–12 个想法，再归类对比、推荐方向</td></tr>
     </tbody>
   </table></div>
@@ -332,9 +347,10 @@ pages_deny=公司名,内部项目名             <span class="c"># 发布前拦�
 <section id="update">
   <span class="kicker">更新与卸载</span>
   <h2>开发机推送，其他电脑拉取</h2>
-<pre><code><span class="c"># 开发机：改完源码后</span>
+<pre><code><span class="c"># 开发机：改完源码后，先跑测试</span>
+python3 -m unittest discover -s tests
 git -C ~/workbench/claude-dispatch commit -am "说明这次改了什么"
-git -C ~/workbench/claude-dispatch push
+git -C ~/workbench/claude-dispatch push   <span class="c"># 推送后 GitHub Actions 会再跑一遍测试</span>
 
 <span class="c"># 其他电脑：拉取并更新，然后在会话里执行 /reload-plugins</span>
 claude plugin marketplace update claude-dispatch
@@ -342,7 +358,7 @@ claude plugin update dispatch@claude-dispatch
 
 <span class="c"># 卸载（~/.claude/dispatch/ 里的配置和日志会保留）</span>
 claude plugin uninstall dispatch@claude-dispatch</code></pre>
-  <p>版本号写在插件仓库的 <code>.claude-plugin/plugin.json</code> 里。改了功能就升一下版本号，其他电脑用 <code>claude plugin list</code> 就能看出装的是不是最新版。</p>
+  <p>版本号写在插件仓库的 <code>.claude-plugin/plugin.json</code> 里。改了功能就升一下版本号，其他电脑用 <code>claude plugin list</code> 就能看出装的是不是最新版。通过插件市场安装的电脑不会自动更新，要手动执行上面两条 update 命令。</p>
 </section>
 
 <section id="faq">
@@ -359,10 +375,14 @@ claude plugin uninstall dispatch@claude-dispatch</code></pre>
     <dd>执行 <code>dispatch-kb path</code> 或 <code>dispatch-pages url</code>，看报错。常见原因：配置文件里的路径不存在、目录不是 git 仓库，或者这台电脑没有 python3。</dd>
     <dt>文档站发布失败？</dt>
     <dd>退出码 3：敏感检查没通过，按提示修改内容或放行。退出码 4：已提交到本地但推送失败，检查 SSH。推送成功但网站没更新：确认仓库的 Pages 发布来源选的是 GitHub Actions。</dd>
+    <dt>在 Orca 里，不想要并行或产物出口？</dt>
+    <dd>在环境里设 <code>DISPATCH_ORCA=off</code>，编排规则和产物出口一起关。只想关产物出口，在配置里写 <code>orca_artifacts=off</code>。</dd>
+    <dt>别的 agent（Codex、Antigravity 等）能用 dispatch 吗？</dt>
+    <dd>不能直接用。dispatch 是 Claude Code 插件，别的 agent 不加载它。但在 Orca 里可以把它们当 worker：由装了 dispatch 的 Claude 会话当协调者，点名派活给它们，审查留在协调者这边。</dd>
     <dt>和别的流程插件冲突？</dt>
     <dd>不要同时启用另一套「每个任务都强制走流程」的插件，例如 superpowers。两套路由规则会互相冲突，还会重复占用上下文。</dd>
   </dl>
-  <p class="note">配套文档：<a href="https://lhanman.github.io/p/dispatch-manual/">dispatch 分级调度手册</a>（方案、原理和日常用法），<a href="https://lhanman.github.io/p/grill-openspec/">grill-me 与 OpenSpec 手册</a>（L3 流程）。</p>
+  <p class="note">配套文档：<a href="https://lhanman.github.io/p/dispatch-manual/">dispatch 分级调度手册</a>（方案、原理和日常用法），<a href="https://lhanman.github.io/p/grill-openspec/">grill-me 与 OpenSpec 手册</a>（L3 流程），<a href="https://lhanman.github.io/p/dispatch-orca-optimization/">dispatch 接入 Orca 与架构优化</a>（0.10 到 0.11 改了什么）。</p>
 </section>
 </main>
 </div>

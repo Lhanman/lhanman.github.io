@@ -16,6 +16,22 @@
       "path": "文档/其他/全链路文档模板.html"
     },
     {
+      "slug": "dispatch-setup",
+      "title": "dispatch 接入指南",
+      "description": "dispatch 接入指南（0.11.0）：在另一台电脑或给其他人装插件，接上知识库、个人笔记库和文档站，在项目里启用、检查和更新；在 Orca 里自动启用并行",
+      "tags": [
+        "Claude Code",
+        "dispatch",
+        "安装",
+        "接入",
+        "手册"
+      ],
+      "project": "claude-dispatch",
+      "created": "2026-09-19",
+      "updated": "2026-12-10",
+      "path": "文档/claude-dispatch/dispatch 接入指南.html"
+    },
+    {
       "slug": "dispatch-orca-optimization",
       "title": "dispatch 接入 Orca 与架构优化",
       "description": "dispatch 0.10.0–0.11.0：接入 Orca 并行编排和产物出口，ROUTER 瘦身、配置合并、补测试和 CI，以及并行流程第一次实跑的结果",
@@ -419,22 +435,6 @@
       "created": "2026-09-19",
       "updated": "2026-09-19",
       "path": "文档/claude-dispatch/grill-me 与 OpenSpec 手册.html"
-    },
-    {
-      "slug": "dispatch-setup",
-      "title": "dispatch 接入指南",
-      "description": "dispatch 接入指南：在另一台电脑或给其他人装插件，接上知识库和文档站，在项目里启用、检查和更新",
-      "tags": [
-        "Claude Code",
-        "dispatch",
-        "安装",
-        "接入",
-        "手册"
-      ],
-      "project": "claude-dispatch",
-      "created": "2026-09-19",
-      "updated": "2026-09-19",
-      "path": "文档/claude-dispatch/dispatch 接入指南.html"
     }
   ]
 }
