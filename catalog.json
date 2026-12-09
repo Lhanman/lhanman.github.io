@@ -1,6 +1,18 @@
 {
   "pages": [
     {
+      "slug": "ashare-quant-roadmap",
+      "title": "ashare-quant 路线图",
+      "description": "ashare-quant 截至 2026-12-09 的进度、在收尾的事项、考试时间轴和动真钱的四道关",
+      "tags": [
+        "roadmap"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-09",
+      "updated": "2026-12-09",
+      "path": "文档/ashare-quant/ashare-quant 路线图.html"
+    },
+    {
       "slug": "mahjong-settlement-calculator",
       "title": "牌局结算器",
       "description": "填最后筹码和公池代币数，自动算房费分摊（可让赢家多补、输家多退）、最少转账，并保存每局记录和累计战绩",

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ashare-quant 截至 2026-12-09 的进度、在收尾的事项、考试时间轴和动真钱的四道关">
+<link rel="index" href="../../index.html">
+<title>ashare-quant 路线图</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fafaf9}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* VOICE work：给自己看的项目状态文档，要一眼看清在哪、下一步干什么
+   IDEA 工程数据表：一条钴蓝标题条 + 精确对齐的面板，像一份项目进度单
+   PICTURE 整个项目的时间轴：建设期、三场考试各自的一年、体检点、今天这条线
+   COLOUR 白底、黑字、钴蓝 #1240e0 主色、浅蓝 #eef2ff 分区、朱红只标“今天”和“动真钱”
+   TYPE Space Grotesk 数字和英文 + 系统中文黑体
+   LAYOUT 桌面：标题条里左结论右四个数，下面整宽时间轴；手机：依次堆叠，时间轴横向滚动 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--soft:light-dark(#4a5162,#a7aec2);--line:light-dark(#d6dbe6,#263050);--zone:light-dark(#eef2ff,#121a33);--blue:light-dark(#1240e0,#6d8dff);--blue2:light-dark(#8aa3f5,#3e5bc0);--grey:light-dark(#b8bfcc,#4a5370);--red:light-dark(#d4231a,#ff6a5c);--strip:#1240e0;--stripInk:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--strip:#14245e}}
+:root[data-theme=dark]{--strip:#14245e}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;margin:0}
+.num,.fig text{font-family:"Space Grotesk","PingFang SC",system-ui,sans-serif}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--strip);color:var(--stripInk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.lede{font-size:18px;line-height:1.6;margin:0;max-width:34em;opacity:.95}
+.asof{margin:0 0 10px;font-size:14px;opacity:.85}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.28)}
+.kpi{background:var(--strip);padding:14px 16px}
+.kpi b{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kpi span{font-size:14px;opacity:.9}
+.kpi.hot b{color:#ffd2cc}
+h2{font-size:clamp(22px,2.4vw,28px);line-height:1.25;letter-spacing:-.01em;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 20px;max-width:44em}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fig{position:relative;min-height:330px;min-width:760px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+.zone{background:var(--zone)}
+.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:a;margin:0;padding:0;list-style:none}
+.asks li{background:var(--bg);border:1px solid var(--line);padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.asks h3{margin:0;font-size:18px;line-height:1.35}
+.asks p{margin:0;color:var(--soft);font-size:15px}
+.who{align-self:flex-start;font-size:13px;padding:2px 8px;border:1px solid var(--blue);color:var(--blue);white-space:nowrap}
+.who.you{background:var(--blue);color:#fff}
+.when{font:600 14px "Space Grotesk",sans-serif;color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:10px}
+.bar .t{flex:1;height:8px;background:var(--line);min-width:60px}
+.bar .t i{display:block;height:100%;background:var(--blue)}
+.bar .n{font:600 14px "Space Grotesk",sans-serif;white-space:nowrap;width:4.2em;text-align:right}
+.tag{font-size:13px;white-space:nowrap;color:var(--soft)}
+.tag.you{color:var(--blue);font-weight:600}
+.dates{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.dates li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.dates .d{font:600 16px "Space Grotesk",sans-serif;white-space:nowrap}
+.dates .d.r{color:var(--red)}
+.dates p{margin:0}
+.dates small{display:block;color:var(--soft);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);padding:18px;background:var(--bg)}
+.card h3{margin:0 0 8px;font-size:18px}
+.card ul,.card ol{margin:0;padding-left:1.3em}
+.card li{margin:4px 0}
+.gate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 20px;padding:0;list-style:none;border:1px solid var(--line)}
+.gate li{padding:14px 16px;border-right:1px solid var(--line);font-size:15px}
+.gate li:last-child{border-right:0}
+.gate b{display:block;font:700 22px "Space Grotesk",sans-serif;color:var(--blue)}
+.gate li.no{background:color-mix(in srgb,var(--red) 8%,transparent)}
+.gate li.no b{color:var(--red)}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.done{columns:2;column-gap:40px;margin:0;padding-left:1.2em}
+.done li{break-inside:avoid;margin:0 0 8px}
+.foot{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+.foot code{font-size:13px;overflow-wrap:anywhere}
+section+section{border-top:1px solid var(--line)}
+section.zone+section,section+section.zone{border-top:0}
+@media(max-width:900px){.head{grid-template-columns:1fr}.asks,.cols3{grid-template-columns:1fr}.gate{grid-template-columns:repeat(2,minmax(0,1fr))}.gate li:nth-child(2){border-right:0}.gate li:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.two{grid-template-columns:1fr}.done{columns:1}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:400;white-space:nowrap}.stack td:first-child{font-size:16px}.stack td:first-child::before{content:none}.stack td.wide{display:block}.stack td.wide::before{display:block}.dates li{grid-template-columns:1fr;gap:2px}.gate{grid-template-columns:1fr}.gate li{border-right:0;border-bottom:1px solid var(--line)}.gate li:last-child{border-bottom:0}}
+</style>
+
+<header class="band strip">
+  <div class="wrap head">
+    <div>
+      <p class="asof">截至 2026 年 12 月 9 日</p>
+      <h1>ashare-quant 路线图</h1>
+      <p class="lede">功能基本做完了。现在要做两件事：把每天的流程跑稳，等模拟盘攒够新数据去考试。个股线和 ETF 线都还没挂策略，最早 2027 年 10 月 8 日之后才可能动真钱。</p>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b>15</b><span>个变更已归档</span></div>
+      <div class="kpi"><b>12</b><span>个在收尾，大多只差验收</span></div>
+      <div class="kpi"><b>3</b><span>场考试在等新数据</span></div>
+      <div class="kpi hot"><b>2027.10</b><span>最早动真钱（8 日以后）</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>主要节点都排到了 2027 年秋天</h2>
+    <p class="sub">每一行是一个在考的账户或方案，从起算日考满一年；中间的圆圈是体检，体检不过就提前停掉。</p>
+    <div class="scroll"><div class="fig" id="tl"></div></div>
+    <div class="legend">
+      <span><i style="background:var(--grey)"></i>建设期</span>
+      <span><i style="background:var(--blue);width:22px;height:6px;vertical-align:2px"></i>考试期</span>
+      <span><i style="border:2px solid var(--blue);border-radius:50%;width:11px;height:11px"></i>体检（只许判停）</span>
+      <span><i style="background:var(--blue)"></i>正式考试</span>
+      <span><i style="background:var(--red);width:3px"></i>今天（12 月 9 日）</span>
+    </div>
+  </div>
+</section>
+
+<section class="band zone">
+  <div class="wrap">
+    <h2>眼前最值得做的三件事</h2>
+    <p class="sub">做完这三件，再加上我这边的文档收尾，在收尾的 12 项里有 9 项能归档。</p>
+    <ol class="asks">
+      <li>
+        <span class="when">12 月 11 日前</span>
+        <h3>P1 边用边考账户收尾</h3>
+        <p>打开配置，跑一次周末成绩单，看等级和周数对不对，记下用了多久。满 4 周（12 月 11 日）起它才可能开始推调仓单。</p>
+        <span class="who">我来做</span>
+      </li>
+      <li>
+        <span class="when">挑个空闲的十几分钟</span>
+        <h3>几步只能你动手的验收</h3>
+        <p>手机上设家里网页的口令，看一眼日报、持仓和模拟盘；在网页上改一次提醒阈值；另存一个策略版本跑回测；网站上开账、记一笔、撤销一笔；往 iCloud 放一份交割单。做完 M5、M6、M8 就能归档，M7a、T1 跟着排队归档。</p>
+        <span class="who you">要你动手</span>
+      </li>
+      <li>
+        <span class="when">随时</span>
+        <h3>手机上看一眼网站的两处改动</h3>
+        <p>W6：持仓页只显示名称和涨跌，没有股数、成本、盈亏。W5：AI 页能看到最近的报告。看完两项都能归档。</p>
+        <span class="who you">要你看一眼</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>在收尾的 12 项：代码都写完了，缺的是真实环境里的核对</h2>
+    <p class="sub">进度按任务清单里勾掉的条数算。</p>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>变更</th><th>进度</th><th>还差什么</th><th>谁来</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>已经定死的日子</h2>
+    <p class="sub">考试规矩：半年只许判停，不许判过关；考满一年只考一次。</p>
+    <ul class="dates">
+      <li><span class="d r">随时</span><p><code>lgbm_wide</code> 或 <code>qlib_wide</code> 最大回撤超过 25%，当场判不及格并停用。<small>早停线，2026-10-08 加上的</small></p></li>
+      <li><span class="d">2026-12-11</span><p><code>lgbm_wide_follow</code> 满 4 周，按证据等级开始可能推调仓单，第一次推附目标持仓清单。</p></li>
+      <li><span class="d">约 2027-01-08</span><p><code>lgbm_wide</code> 第 13 周体检：模型分数在新数据上的平均预测力不高于 0，就判模型失效，同模型的账户一起停。</p></li>
+      <li><span class="d">约 2027-02 上旬</span><p><code>qlib_wide</code> 第 13 周体检，用 <code>aq qlib ic</code> 算；只停 <code>qlib_wide</code>。</p></li>
+      <li><span class="d">2027-04-08</span><p><code>lgbm_wide</code> 满半年，第 26 周再体检一次（低于 0.01 判失效）。</p></li>
+      <li><span class="d">约 2027-05 上旬</span><p><code>qlib_wide</code> 第 26 周体检。</p></li>
+      <li><span class="d r">2027-10-08</span><p><code>lgbm_wide</code> 正式考试，五条全过才算过关：不亏、回撤不超过 25%、平仓不少于 30 笔、不输中证 1000、不输对照组。T1 择时同日用 <code>aq timing exam</code> 考；这一年里中证 1000 没跌过 15% 就算“没考成”，延后半年。</p></li>
+      <li><span class="d">2027-11-13</span><p><code>qlib_wide</code> 正式考试，标准同上，报告里写明有几周沿用了旧分数。</p></li>
+      <li><span class="d">约 2027-11-15</span><p><code>lgbm_wide_follow</code> 满 52 周，下结论。它不是研究候选，不影响 <code>lgbm_wide</code> 的考试。</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band zone">
+  <div class="wrap">
+    <h2>动真钱要连过四关，现在卡在第一关</h2>
+    <p class="sub">四关都过才动真钱，所以不会早于 2027 年 10 月 8 日。</p>
+    <ol class="gate">
+      <li class="no"><b>1</b>候选在新数据上考试过关<br><small>现在没有一个候选过关</small></li>
+      <li><b>2</b>模拟盘至少 8 周，和同口径回测对得上</li>
+      <li><b>3</b>拿计划资金的 20% 小额实盘至少 3 个月</li>
+      <li><b>4</b>分几次加到计划资金</li>
+    </ol>
+    <div class="two">
+      <div class="card">
+        <h3>考过了</h3>
+        <ul>
+          <li>把候选挂到个股线上，开小额实盘。</li>
+          <li>加上影子组合、偏差告警、指标衰减告警和归因。</li>
+          <li>账户熔断以后要等你确认才恢复。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>没考过</h3>
+        <ul>
+          <li>个股线继续空着，用更新的数据开下一轮研究。</li>
+          <li>同时在考的主候选最多 2 个；先封存规则，再登记账户，各考各的一年。</li>
+          <li>合理的期望是：扣完成本，长期每年比基准多几个百分点，允许有的年份跑输。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>还没开工的，都要你点头才立项</h2>
+    <p class="sub">前两条已经定了方向，后面的是研究记录里留下的想法。</p>
+    <div class="cols3">
+      <div class="card">
+        <h3>AI2 · 14:20 候选清单</h3>
+        <p>先用量化粗筛，AI 最多深看 5 只，标“实验”推送，配合 14:30 手动下单。只给建议，不下单，结果落盘做前瞻成绩单。</p>
+      </div>
+      <div class="card">
+        <h3>V1 · 第二把尺子</h3>
+        <p>同一份周度打分，用 RQAlpha 再撮合一遍，只比执行结果，用来核对自写的回测引擎有没有算错。</p>
+      </div>
+      <div class="card">
+        <h3>数据：暂不买 Tushare</h3>
+        <p>继续用免费的 Baostock，每晚自存原始快照。等真出过影响决策的数据错，再买 2000 积分那档（约 200 元）。</p>
+      </div>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="card">
+        <h3>选股的下一轮候选想法</h3>
+        <ul>
+          <li>改成买前 20 只或前 40 只</li>
+          <li>再避开换手最高、近 5 天涨得最多的那一截</li>
+          <li>机器学习分数和对照组分数取平均</li>
+          <li>模型每半年重训一次</li>
+          <li>两周或一个月换一次仓，成交价按 14:30 算</li>
+        </ul>
+        <p class="sub" style="margin:10px 0 0">每个都要新开模拟账户，再考一年。</p>
+      </div>
+      <div class="card">
+        <h3>ETF 和“以后再说”</h3>
+        <ul>
+          <li>ETF 改成按类分散持有、只做小幅倾斜，算新的一轮研究</li>
+          <li>美股、A50 这些外围数据进策略，前提是先用回测证明有效</li>
+          <li>人工复盘统计、可转债和商品期货、手机原生客户端</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two">
+    <div>
+      <h2>已经走完的</h2>
+      <ul class="done">
+        <li><b>基础</b>：M1 数据、M2 回测、M3 个股诊断</li>
+        <li><b>架构</b>：A1 数据升级，A2 组合、风控、执行接口</li>
+        <li><b>研究</b>：M4 策略打磨、M4b 多指标和机器学习打分、E1 ETF 轮动，都没考过，结论已记</li>
+        <li><b>新路线</b>：Q1 Qlib 研究轨道、Q2 Qlib 候选账户、S1 数据底座</li>
+        <li><b>公网网站</b>：W1 登录、W2 看板、W3 网站记账、W4 说一句话记账</li>
+      </ul>
+    </div>
+    <div>
+      <h2>明确不做的</h2>
+      <ul class="done" style="columns:1">
+        <li>对接券商、自动下单：只留接口，不写连接代码，不存账号密码</li>
+        <li>逐分钟提醒买点：A 股高开常常低走，改成每天 14:20 出一次清单</li>
+        <li>在网页上下单，在网页上做对比研究和考试</li>
+        <li>神经网络、大模型挖因子；北向资金、股指期货升贴水进择时</li>
+        <li>拿 2023 年以后的老数据当选股考卷</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">依据：<code>docs/specs/2026-10-10-后期规划与里程碑.md</code>、<code>openspec/changes/</code> 下各变更的任务清单（2026-12-09 统计）、项目说明 <code>CLAUDE.md</code>。这份只汇总，不新增决定；和设计方案冲突的地方，以设计方案为准。</div>
+</footer>
+
+<script>
+{
+const rows=[
+  ["W6 网站只看涨跌",7,8,"已发版、旧数据已清，只差手机核对","you"],
+  ["W5 网站 AI 报告",9,10,"开关已开，只差手机核对","you"],
+  ["P1 边用边考账户",21,22,"跑一次周末成绩单、记耗时（12-11 前）","me"],
+  ["AI1 个股 AI 分析",83,90,"两周真实运行验收，然后归档；原定的独立托管站并进了公网网站，不另做","me"],
+  ["M5 盘前简报",38,39,"设计方案里把 M5 标成完成","me"],
+  ["M7a 微信问答",8,8,"任务已勾完；微信已停用，直接归档","me"],
+  ["S1 兜底补丁",5,5,"任务已勾完，直接归档","me"],
+  ["T1 账户层择时",34,35,"只差按顺序归档（排在 M6 后面）","me"],
+  ["M6 每日调仓与模拟盘",32,34,"网站上开账、记一笔、撤销一笔；放一份交割单","you"],
+  ["M7b 盘中告警",15,18,"开账后核对止损价；做一次断网测试","both"],
+  ["M8 家里网页控制台",41,47,"手机设口令；网页改阈值；另存策略跑回测","you"],
+  ["M4b3 选股改进版",19,23,"网页看一眼持仓只数；其余等半年、一年考试","both"]
+];
+const who={you:'<span class="tag you">要你动手</span>',me:'<span class="tag">我来做</span>',both:'<span class="tag you">一起</span>'};
+document.getElementById('rows').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td data-l="进度"><div class="bar"><span class="t"><i style="width:${Math.round(r[1]/r[2]*100)}%"></i></span><span class="n">${r[1]}/${r[2]}</span></div></td><td class="wide" data-l="还差什么">${r[3]}</td><td data-l="谁来">${who[r[4]]}</td></tr>`).join('');
+
+const D=s=>Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
+const T0=D("2026-09-01"),T1=D("2027-12-31"),TODAY=D("2026-12-09");
+const lanes=[
+  {name:"功能建设",sub:"M1 到 W6",bars:[["2026-09-19","2026-11-29","grey"]],marks:[]},
+  {name:"lgbm_wide",sub:"选股改进版",bars:[["2026-10-08","2027-10-08","blue"]],marks:[["2027-01-08","13 周体检","o"],["2027-04-08","满半年","o"],["2027-10-08","正式考试","x"]]},
+  {name:"T1 择时",sub:"只看趋势",bars:[["2026-10-08","2027-10-08","blue2"]],marks:[["2027-10-08","正式考试","x"]]},
+  {name:"qlib_wide",sub:"Qlib 候选",bars:[["2026-11-13","2027-11-13","blue"]],marks:[["2027-02-12","13 周体检","o"],["2027-05-14","26 周体检","o"],["2027-11-13","正式考试","x"]]},
+  {name:"lgbm_wide_follow",sub:"边用边考",bars:[["2026-11-16","2027-11-15","dash"]],marks:[["2026-12-11","可开始推","o"],["2027-02-15","初步有效？","o"],["2027-05-17","有效？","o"],["2027-11-15","下结论","x"]]}
+];
+const box=document.getElementById('tl');
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const draw=()=>{
+  const W=box.clientWidth,H=box.clientHeight,L=150,R=24,top=54,lh=(H-top-12)/lanes.length;
+  const x=t=>L+(D(t)-T0)/(T1-T0)*(W-L-R);
+  let s='';
+  for(let y=2026,m=8;;){const t=Date.UTC(y,m,1);if(t>T1)break;const xx=L+(t-T0)/(T1-T0)*(W-L-R);
+    s+=`<line x1="${xx}" y1="${top-6}" x2="${xx}" y2="${H-8}" stroke="var(--line)" stroke-width="1"/>`;
+    if(m%2===0||W>1000)s+=`<text x="${xx+3}" y="${top-12}" font-size="13" fill="var(--soft)">${m+1}月</text>`;
+    if(m===0||(y===2026&&m===8))s+=`<text x="${xx+3}" y="${top-32}" font-size="14" font-weight="700" fill="var(--ink)">${y}</text>`;
+    m++;if(m>11){m=0;y++}}
+  const xt=x("2026-12-09");
+  s+=`<line x1="${xt}" y1="${top-6}" x2="${xt}" y2="${H-8}" stroke="var(--red)" stroke-width="2.5"/><text x="${xt-5}" y="${top-32}" text-anchor="end" font-size="13" font-weight="700" fill="var(--red)">今天</text>`;
+  lanes.forEach((ln,i)=>{
+    const cy=top+lh*i+lh*0.42;
+    s+=`<text x="0" y="${cy-2}" font-size="14" font-weight="600" fill="var(--ink)">${ln.name}</text><text x="0" y="${cy+16}" font-size="13" fill="var(--soft)">${ln.sub}</text>`;
+    ln.bars.forEach(([a,b,c])=>{
+      const x1=x(a),x2=x(b);
+      if(c==="dash")s+=`<rect x="${x1}" y="${cy-5}" width="${x2-x1}" height="10" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/>`;
+      else s+=`<rect x="${x1}" y="${cy-5}" width="${x2-x1}" height="10" fill="var(--${c})"/>`;
+    });
+    ln.marks.forEach(([d,label,k])=>{
+      const xx=x(d);
+      s+=k==="x"?`<rect x="${xx-7}" y="${cy-7}" width="14" height="14" fill="var(--blue)" stroke="var(--bg)" stroke-width="2"/>`
+               :`<circle cx="${xx}" cy="${cy}" r="7" fill="var(--bg)" stroke="var(--blue)" stroke-width="2.5"/>`;
+      const anchor=xx>W-R-40?"end":"middle";
+      s+=`<text x="${xx}" y="${cy+26}" text-anchor="${anchor}" font-size="13" fill="var(--ink)">${label}</text>`;
+    });
+  });
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="项目时间轴">${s}</svg>`;
+  box.querySelectorAll('svg text').forEach(t=>{t.style.paintOrder='stroke';t.style.stroke='var(--bg)';t.style.strokeWidth='4px'});
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+}
+</script>
+</body>
+</html>
