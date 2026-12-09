@@ -32,13 +32,11 @@
     {
       "slug": "dispatch-orca-optimization",
       "title": "dispatch 接入 Orca 与架构优化",
-      "description": "dispatch 0.10.0–0.11.0：接入 Orca 并行编排和产物出口，ROUTER 瘦身、配置合并、补测试和 CI，以及并行流程第一次实跑的结果",
+      "description": "dispatch 0.10.0–0.12.0：接入 Orca 并行编排和产物出口，七条架构优化建议全部做完，三种 agent 当 worker 的实测",
       "tags": [
         "dispatch",
-        "Orca",
-        "ClaudeCode",
-        "架构",
-        "优化"
+        "orca",
+        "架构"
       ],
       "project": "claude-dispatch",
       "created": "2026-12-09",
