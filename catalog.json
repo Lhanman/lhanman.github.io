@@ -18,13 +18,11 @@
     {
       "slug": "dispatch-setup",
       "title": "dispatch 接入指南",
-      "description": "dispatch 接入指南（0.11.0）：在另一台电脑或给其他人装插件，接上知识库、个人笔记库和文档站，在项目里启用、检查和更新；在 Orca 里自动启用并行",
+      "description": "dispatch 接入指南（0.12.0）：在另一台电脑或给其他人装插件，接上知识库、个人笔记库和文档站，在项目里启用、逐项检查",
       "tags": [
-        "Claude Code",
         "dispatch",
-        "安装",
-        "接入",
-        "手册"
+        "claude-code",
+        "接入"
       ],
       "project": "claude-dispatch",
       "created": "2026-09-19",
