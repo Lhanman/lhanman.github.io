@@ -54,7 +54,7 @@
 
 ### 其他
 
-- [全链路文档模板](%E6%96%87%E6%A1%A3/%E5%85%B6%E4%BB%96/%E5%85%A8%E9%93%BE%E8%B7%AF%E6%96%87%E6%A1%A3%E6%A8%A1%E6%9D%BF.html) · [线上](https://lhanman.github.io/p/doc-templates/) · 2026-12-09 — 产品全链路 16 类文档的统一模板：一页纸版式、手账彩铅手绘图，附样例和 Markdown 空白模板
+- [全链路文档模板](%E6%96%87%E6%A1%A3/%E5%85%B6%E4%BB%96/%E5%85%A8%E9%93%BE%E8%B7%AF%E6%96%87%E6%A1%A3%E6%A8%A1%E6%9D%BF.html) · [线上](https://lhanman.github.io/p/doc-templates/) · 2026-12-10 — 产品全链路 16 类文档的统一模板：一页纸版式、手账彩铅手绘图，附样例和 Markdown 空白模板
 - [小说 AI 改编评估](%E6%96%87%E6%A1%A3/%E5%85%B6%E4%BB%96/%E5%B0%8F%E8%AF%B4%20AI%20%E6%94%B9%E7%BC%96%E8%AF%84%E4%BC%B0.html) · [线上](https://lhanman.github.io/p/novel-ai-adaptation/) · 2026-09-19 — 输入书名，产出章节高光与概述、章节漫画、多角色有声剧：国内与海外模型方案的成本对比、可行性、实现方案与风险
 
 ## 知识库笔记（17 篇）

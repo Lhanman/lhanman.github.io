@@ -8,7 +8,7 @@
 <title>全链路文档模板</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Long+Cang&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fafaf9}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -17,7 +17,7 @@
    IDEA 一本摊开的手账：每份文档是一页纸，图用彩铅手绘
    PICTURE 顶部是手绘的「产品全链路地图」，下面是 16 份文档的样张和空白模板
    COLOUR 页面白底黑字一支蓝笔；纸面暖米色、棕墨、橙红批注、便签黄
-   TYPE 正文系统黑体；图里文字用龙藏体手写
+   TYPE 正文系统黑体；图里文字用站酷快乐体手写
    LAYOUT 标题横跨顶部，地图在下；文档库按环节分组的标签切换，手机上单栏 */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#141518);--ink:light-dark(#17181b,#eceae6);--mute:light-dark(#5b5e66,#a4a7ae);--line:light-dark(#e2e2e4,#2e3036);--soft:light-dark(#f5f5f3,#1b1d21);--acc:light-dark(#2254d6,#93b2ff)}
 :root[data-theme=light]{color-scheme:light}
@@ -55,7 +55,8 @@ a{color:var(--acc)}
 button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #copied{font-size:14px;color:var(--mute)}
 /* 纸面：手账彩铅，深色模式下仍是一张浅色纸 */
-.paper{--pp:#fbf5e6;--pi:#4a3728;--pa:#c2410c;--pm:#ffc9a0;--pl:#e6d7b8;--pmu:#7d6a55;background-color:var(--pp);color:var(--pi);background-image:radial-gradient(#e2d3b2 1px,transparent 1.3px);background-size:18px 18px}
+.paper{--pp:#fbf5e6;--pi:#33251a;--pa:#b8390a;--pm:#ffc9a0;--pl:#e2d2b0;--pmu:#655440;background-color:var(--pp);color:var(--pi)}
+.dots{background-image:radial-gradient(#e6d9bd 1px,transparent 1.3px);background-size:18px 18px}
 .doc{padding:clamp(20px,4.5vw,48px);border-radius:8px;border:1px solid var(--line);line-height:1.7}
 .doc .dt{font-size:14px;font-weight:600;color:var(--pa)}
 .doc h3{font-size:clamp(24px,3.6vw,32px);line-height:1.22;letter-spacing:-.01em;margin:4px 0 16px}
@@ -65,7 +66,7 @@ button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .doc .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 20px;margin:0 0 22px;font-size:14px;padding-bottom:16px;border-bottom:1.5px dashed var(--pl)}
 .doc .meta dt{color:var(--pmu)}
 .doc .meta dd{margin:0;font-weight:500}
-.doc figure{margin:0 0 6px}
+.doc figure{margin:0 0 6px;padding:10px;border-radius:6px;background-image:radial-gradient(#e6d9bd 1px,transparent 1.3px);background-size:18px 18px}
 .doc .fw svg{display:block;width:100%;min-width:540px;max-width:780px;height:auto}
 .doc figcaption{font-size:14px;color:var(--pmu);margin-top:6px}
 .doc .body{max-width:820px}
@@ -124,8 +125,8 @@ table.cat{border-collapse:collapse;width:100%;font-size:15px}
  <div class="wrap">
   <h1>全链路文档模板</h1>
   <p class="lede">一个产品从调研到赚钱，要经过九个环节、七八个部门，一共 16 份文档。所有文档都按同一套骨架写，版式是「一页纸」，图用手账彩铅风格手绘。每份文档都有样例和空白模板，空白模板可以复制成 Markdown 直接用。</p>
-  <p class="upd">更新于 2026-12-09 · v1 定稿</p>
-  <div class="paper mapbox"><div class="fw"><svg id="map" role="img" aria-label="产品全链路地图：洞察、定义、设计、开发、测试、发布、增长、变现、复盘九个环节，每个环节标出负责部门和要交的文档"></svg></div></div>
+  <p class="upd">更新于 2026-12-10 · v1.1：手绘图换成更清楚的手写体，纸面去掉文字背后的点阵</p>
+  <div class="paper dots mapbox"><div class="fw"><svg id="map" role="img" aria-label="产品全链路地图：洞察、定义、设计、开发、测试、发布、增长、变现、复盘九个环节，每个环节标出负责部门和要交的文档"></svg></div></div>
   <p class="note">图：产品全链路。框里是环节和负责部门，框下是这个环节要交的文档，复盘结论会带进下一轮洞察。</p>
  </div>
 </header>
@@ -392,7 +393,7 @@ const DOCS=[
 ];
 /*END*/
 const STAGES=['洞察','定义','设计','开发','测试','发布','增长','变现','复盘'];
-const ST={font:'"Long Cang","Kaiti SC","STKaiti",cursive',fs:1.22,paper:'#fbf5e6',ink:'#4a3728',acc:'#c2410c',mute:'#8f7c66',fills:['#ffe680','#ffc0a8','#a8e6cf','#cdbdf7','#a5d8ff'],fillStyle:'solid',rough:1.7,bow:1.6,sw:1.8,gap:5,fw:1};
+const ST={font:'"ZCOOL KuaiLe","Kaiti SC","STKaiti",cursive',fs:1.08,paper:'#fbf5e6',ink:'#33251a',acc:'#b8390a',mute:'#6b5944',fills:['#ffe680','#ffc0a8','#a8e6cf','#cdbdf7','#a5d8ff'],fillStyle:'solid',rough:1.7,bow:1.6,sw:1.8,gap:5,fw:1};
 const NS='http://www.w3.org/2000/svg';
 let cur={doc:'research',mode:'eg'};
 try{const s=JSON.parse(localStorage.getItem('doc-tpl-v1')||'null');if(s&&DOCS.some(d=>d.id===s.doc))cur=Object.assign(cur,s)}catch(e){}
@@ -434,7 +435,7 @@ const FIG={
   STAGES.forEach((n,i)=>{const[x,y]=P[i],ds=DOCS.filter(d=>d.stage===n).map(d=>d.type.replace('（PRD）',' PRD').replace('（GTM）',''));
    D.rect(x-85,y-32,170,64,i===7?s.acc:F[i%5],i===7?{fillStyle:'hachure',hachureGap:8}:{});
    D.text(x,y-9,n,{size:22,halo:i===7});D.text(x,y+17,dept[i],{size:14,halo:i===7});
-   D.text(x,y+50+ds.length*10,ds.join('\n'),{size:13})});
+   D.text(x,y+50+ds.length*11,ds.join('\n'),{size:14.5})});
   for(let i=0;i<4;i++)D.arrow(P[i][0]+92,105,P[i+1][0]-92,105);
   for(let i=5;i<8;i++)D.arrow(P[i][0]-92,315,P[i+1][0]+92,315);
   D.curve([[1128,105],[1172,160],[1172,260],[1128,315]]);D.head(1128,315,2.4);
@@ -478,9 +479,9 @@ const FIG={
  }],
  events:['0 0 640 290',D=>{const s=D.st,F=s.fills;
   const R1=[['看到邀请卡','invite_card_show'],['发出邀请','invite_send'],['对方点开链接','invite_link_open']],R2=[['下载 App','app_install'],['注册','register_done'],['加入账本','ledger_join']];
-  R1.forEach((r,i)=>{const x=20+i*225;D.box(x,20,150,50,r[0],F[i%2?4:0],{size:16});D.text(x+75,90,r[1],{size:12,color:s.mute})});
+  R1.forEach((r,i)=>{const x=20+i*225;D.box(x,20,150,50,r[0],F[i%2?4:0],{size:16});D.text(x+75,90,r[1],{size:13,color:s.mute})});
   for(let i=0;i<2;i++)D.arrow(20+i*225+156,45,20+(i+1)*225-6,45);
-  R2.forEach((r,i)=>{const x=470-i*225;D.box(x,180,150,50,r[0],F[i%2?4:0],{size:16});D.text(x+75,250,r[1],{size:12,color:s.mute})});
+  R2.forEach((r,i)=>{const x=470-i*225;D.box(x,180,150,50,r[0],F[i%2?4:0],{size:16});D.text(x+75,250,r[1],{size:13,color:s.mute})});
   for(let i=0;i<2;i++)D.arrow(470-i*225-6,205,470-(i+1)*225+156,205);
   D.curve([[624,50],[636,125],[624,200]]);D.head(624,202,2.1);
   D.text(320,138,'邀请码把两个人串成一条线',{size:15,color:s.acc});
