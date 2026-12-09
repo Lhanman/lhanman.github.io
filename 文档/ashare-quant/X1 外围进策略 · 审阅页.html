@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X1 外围进策略 · 审阅页</title>
+<style>
+:root{--sp-bg:#fbfaf7;--sp-fg:#1f2328;--sp-muted:#6b7280;--sp-card:#ffffff;--sp-line:#e5e2da;--sp-accent:#c2410c;--sp-accent-soft:#fde7d8;--sp-grey:#9ca3af;--sp-grey-soft:#f1f0ec;--sp-hi:#b91c1c;--sp-mid:#b45309;--sp-lo:#15803d}
+@media (prefers-color-scheme:dark){:root{--sp-bg:#16181c;--sp-fg:#e7e7e4;--sp-muted:#a1a1aa;--sp-card:#1f2227;--sp-line:#33363d;--sp-accent:#fb923c;--sp-accent-soft:#3b2416;--sp-grey:#6b7280;--sp-grey-soft:#26292f;--sp-hi:#f87171;--sp-mid:#fbbf24;--sp-lo:#4ade80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sp-bg);color:var(--sp-fg);font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 48px}
+header p{color:var(--sp-muted);margin:4px 0 0;font-size:14px}
+h1{font-size:24px;margin:0}
+h2{font-size:19px;margin:36px 0 10px;border-left:4px solid var(--sp-accent);padding-left:10px}
+.lead{background:var(--sp-accent-soft);border-radius:10px;padding:14px 16px;margin-top:18px}
+.card{background:var(--sp-card);border:1px solid var(--sp-line);border-radius:10px;padding:14px 16px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
+th,td{border-bottom:1px solid var(--sp-line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--sp-muted);font-weight:600}
+.hi{color:var(--sp-hi);font-weight:600}.mid{color:var(--sp-mid);font-weight:600}.lo{color:var(--sp-lo);font-weight:600}
+ol li,ul li{margin:4px 0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--sp-grey-soft);padding:1px 4px;border-radius:4px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.rec{color:var(--sp-accent);font-weight:600}
+.small{font-size:14px;color:var(--sp-muted)}
+</style>
+</head>
+<body><main>
+<header>
+<h1>X1：外围数据（隔夜美股）进策略</h1>
+<p>变更 <code>x1-overseas-signals</code> · 审阅页生成于 2026-12-10</p>
+</header>
+
+<h2>1. 一句话结论</h2>
+<p>检验"把隔夜美股加进选股打分或择时有没有用"：先把美股历史补到 2016 年，再在练习区间里按规矩试，有用的封存后用以后的新数据考一年。早上的简报不变，正在考的账户一个数也不变。</p>
+
+<h2>2. 大白话摘要</h2>
+<div class="lead">现在隔夜美股只在早上的简报里给你看，不影响任何买卖。这次分四步：① 把美股日线从 2021 年补到 2016 年，让练习区间（2018—2022）整段都有外围数据；② 定死一份"外围指标清单"，在看任何结果之前提交；③ 只在练习区间里试，每试一个版本记一次，最多 10 个；④ 挑出来的候选先封存再登记，用以后的新数据考满一年。选股候选走<b>观察账户</b>（不算成绩、不占两个主候选名额），择时候选是新方案、新账户，T1 一个字不动。<br><br><b>代价：</b>最早 2027 年底、更可能 2028 年才知道有没有用；练习区间只有约 5 年，规律可能是偶然的；外围<b>不用于下单时机</b>（那要改回测引擎）。</div>
+
+<h2>3. 改前 / 改后</h2>
+<p>要点：外围数据多了一条通往策略的路，但只能经过 <code>Context</code>（策略取数的唯一窗口），而且只看得到"A 股开盘前已经收盘的美股"。</p>
+<div class="card">
+<svg viewBox="0 0 820 400" role="img" aria-label="改前改后数据流对比">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--sp-grey)"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--sp-accent)"/></marker></defs>
+  <text x="200" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="var(--sp-fg)">改前</text>
+  <text x="620" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="var(--sp-fg)">改后</text>
+  <line x1="410" y1="10" x2="410" y2="390" stroke="var(--sp-line)" stroke-dasharray="4 4"/>
+  <!-- before -->
+  <rect x="30" y="50" width="160" height="50" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/>
+  <text x="110" y="72" text-anchor="middle" font-size="13" fill="var(--sp-fg)">美股日线</text>
+  <text x="110" y="90" text-anchor="middle" font-size="12" fill="var(--sp-muted)">2021-09 起</text>
+  <rect x="230" y="50" width="150" height="50" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/>
+  <text x="305" y="80" text-anchor="middle" font-size="13" fill="var(--sp-fg)">盘前简报（给人看）</text>
+  <line x1="190" y1="75" x2="228" y2="75" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="30" y="180" width="160" height="50" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/>
+  <text x="110" y="210" text-anchor="middle" font-size="13" fill="var(--sp-fg)">A 股行情</text>
+  <rect x="230" y="180" width="150" height="50" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/>
+  <text x="305" y="210" text-anchor="middle" font-size="13" fill="var(--sp-fg)">Context</text>
+  <line x1="190" y1="205" x2="228" y2="205" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="230" y="290" width="150" height="70" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/>
+  <text x="305" y="318" text-anchor="middle" font-size="13" fill="var(--sp-fg)">选股打分（14 个指标）</text>
+  <text x="305" y="340" text-anchor="middle" font-size="13" fill="var(--sp-fg)">择时（16 个指标）</text>
+  <line x1="305" y1="230" x2="305" y2="288" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#a)"/>
+  <text x="110" y="135" text-anchor="middle" font-size="12" fill="var(--sp-muted)">外围到不了策略</text>
+  <!-- after -->
+  <rect x="440" y="50" width="160" height="50" rx="8" fill="var(--sp-accent-soft)" stroke="var(--sp-accent)" stroke-width="2"/>
+  <text x="520" y="72" text-anchor="middle" font-size="13" fill="var(--sp-fg)">美股日线</text>
+  <text x="520" y="90" text-anchor="middle" font-size="12" fill="var(--sp-accent)">补到 2016 起</text>
+  <rect x="640" y="50" width="150" height="50" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/>
+  <text x="715" y="80" text-anchor="middle" font-size="13" fill="var(--sp-fg)">盘前简报（不变）</text>
+  <line x1="600" y1="75" x2="638" y2="75" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="440" y="180" width="160" height="50" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/>
+  <text x="520" y="210" text-anchor="middle" font-size="13" fill="var(--sp-fg)">A 股行情</text>
+  <rect x="640" y="180" width="150" height="50" rx="8" fill="var(--sp-accent-soft)" stroke="var(--sp-accent)" stroke-width="2"/>
+  <text x="715" y="201" text-anchor="middle" font-size="13" fill="var(--sp-fg)">Context</text>
+  <text x="715" y="219" text-anchor="middle" font-size="11" fill="var(--sp-accent)">只给 D 日开盘前已收盘的</text>
+  <line x1="600" y1="205" x2="638" y2="205" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M560,100 C600,140 680,140 700,178" fill="none" stroke="var(--sp-accent)" stroke-width="2" marker-end="url(#b)"/>
+  <text x="640" y="150" text-anchor="middle" font-size="11" fill="var(--sp-accent)">新路（A50 不走）</text>
+  <rect x="610" y="290" width="200" height="90" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/>
+  <text x="710" y="312" text-anchor="middle" font-size="12.5" fill="var(--sp-fg)">选股：14 个 <tspan fill="var(--sp-accent)">+ 外围 4 个</tspan></text>
+  <text x="710" y="334" text-anchor="middle" font-size="12.5" fill="var(--sp-fg)">择时：16 个 <tspan fill="var(--sp-accent)">+ 外围分组</tspan></text>
+  <text x="710" y="356" text-anchor="middle" font-size="11" fill="var(--sp-muted)">原有部分只给老策略和 T1 用，</text>
+  <text x="710" y="371" text-anchor="middle" font-size="11" fill="var(--sp-muted)">外围只给 X1 的新候选用</text>
+  <line x1="715" y1="230" x2="715" y2="288" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#a)"/>
+  <rect x="440" y="290" width="150" height="50" rx="8" fill="var(--sp-accent-soft)" stroke="var(--sp-accent)" stroke-width="2"/>
+  <text x="515" y="312" text-anchor="middle" font-size="12.5" fill="var(--sp-fg)">blend 打分器</text>
+  <text x="515" y="330" text-anchor="middle" font-size="11" fill="var(--sp-muted)">模型 0.8 + 外围 0.2</text>
+  <line x1="608" y1="315" x2="592" y2="315" stroke="var(--sp-accent)" stroke-width="2" marker-end="url(#b)"/>
+</svg>
+</div>
+
+<p style="margin-top:18px">第二张图回答"一个候选从想法到考试要走几步、卡在哪"：</p>
+<div class="card">
+<svg viewBox="0 0 820 170" role="img" aria-label="研究到考试的流程">
+  <defs><marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--sp-grey)"/></marker></defs>
+  <g font-size="12.5" text-anchor="middle">
+  <rect x="10" y="30" width="120" height="56" rx="8" fill="var(--sp-accent-soft)" stroke="var(--sp-accent)"/><text x="70" y="54" fill="var(--sp-fg)">补数据</text><text x="70" y="72" fill="var(--sp-muted)" font-size="11">第 1 组</text>
+  <rect x="150" y="30" width="120" height="56" rx="8" fill="var(--sp-accent-soft)" stroke="var(--sp-accent)"/><text x="210" y="54" fill="var(--sp-fg)">写研究记录</text><text x="210" y="72" fill="var(--sp-muted)" font-size="11">事前标准先提交</text>
+  <rect x="290" y="30" width="120" height="56" rx="8" fill="var(--sp-accent-soft)" stroke="var(--sp-accent)"/><text x="350" y="54" fill="var(--sp-fg)">样本内试</text><text x="350" y="72" fill="var(--sp-muted)" font-size="11">2018—2022，≤10 版</text>
+  <rect x="430" y="30" width="120" height="56" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/><text x="490" y="54" fill="var(--sp-fg)">没用？</text><text x="490" y="72" fill="var(--sp-muted)" font-size="11">记"没用"，结束</text>
+  <rect x="570" y="30" width="120" height="56" rx="8" fill="var(--sp-accent-soft)" stroke="var(--sp-accent)"/><text x="630" y="54" fill="var(--sp-fg)">封存 + 登记</text><text x="630" y="72" fill="var(--sp-muted)" font-size="11">先问你</text>
+  <rect x="710" y="30" width="100" height="56" rx="8" fill="var(--sp-grey-soft)" stroke="var(--sp-grey)"/><text x="760" y="54" fill="var(--sp-fg)">考一年</text><text x="760" y="72" fill="var(--sp-muted)" font-size="11">新数据</text>
+  <line x1="130" y1="58" x2="148" y2="58" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#c)"/>
+  <line x1="270" y1="58" x2="288" y2="58" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#c)"/>
+  <line x1="410" y1="58" x2="428" y2="58" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#c)"/>
+  <line x1="550" y1="58" x2="568" y2="58" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#c)"/>
+  <line x1="690" y1="58" x2="708" y2="58" stroke="var(--sp-grey)" stroke-width="2" marker-end="url(#c)"/>
+  <text x="490" y="120" fill="var(--sp-muted)" font-size="11.5">"有用"的标准事前定死：选股要 IC 的 t ≥ 2 且组合成绩不输 lgbm_wide；择时要过 T1 的三条再加"比 T1 好"</text>
+  <text x="630" y="145" fill="var(--sp-muted)" font-size="11.5">选股 → 观察账户（不占名额，转正后重新考一年）；择时 → 新方案、一对新账户</text>
+  </g>
+</svg>
+</div>
+
+<h2>4. 影响范围</h2>
+<p>动的都是"新增"，已有行为都有回归测试守着。</p>
+<div class="tbl"><table>
+<tr><th>哪里</th><th>怎么变</th><th>谁会感受到</th><th>风险</th></tr>
+<tr><td>外围日线表</td><td>往前补到 2016；复权调整时从最早一天起整段重写</td><td>你（多一个回补命令，跑一次几分钟）</td><td class="mid">中</td></tr>
+<tr><td>新命令 <code>aq data backfill overseas</code></td><td>回补前自动备份；指数逐行比对，个股查接缝</td><td>你（本机跑一次）</td><td class="lo">低</td></tr>
+<tr><td>策略取数窗口 <code>Context</code></td><td>多一个取外围的口子，只给开盘前已收盘的美股</td><td>只有用外围的新策略</td><td class="mid">中</td></tr>
+<tr><td>选股指标</td><td>另起一张 4 个外围指标的清单，不进原来的 14 个</td><td>研究命令 <code>aq factor list/eval</code></td><td class="mid">中</td></tr>
+<tr><td>择时指标</td><td>新分组"外围"，T1 读数逐日不变</td><td>研究命令 <code>aq timing …</code></td><td class="lo">低</td></tr>
+<tr><td>新打分器 <code>blend</code></td><td>两个打分器按名次加权</td><td>只有 X1 选股候选</td><td class="lo">低</td></tr>
+<tr><td>研究护栏</td><td><code>x1_</code> 选股碰 2023 年后拒绝；研究记录没提交就拒绝</td><td>研究时的命令</td><td class="lo">低</td></tr>
+</table></div>
+<p class="small"><b>明确不受影响：</b>盘前简报的规则和输出、回测引擎 <code>engine</code>、模拟盘 <code>paper</code>、机器学习 <code>ml</code>、现有策略文件和指纹、<code>lgbm_wide</code> 等在考账户和 T1 三个择时账户的每一个数、配置文件（这次不改）。</p>
+
+<h2>5. 风险与回退</h2>
+<ol>
+<li><b>补数据把已有数据弄坏</b>：回补前自动整表备份；指数和已有数据逐行比对、对不上这只不写；个股查接缝。出了问题用备份还原。</li>
+<li><b>不小心改变了在考账户</b>：外围指标不进原 14 个、不进机器学习特征；回归测试比对策略指纹、模型摘要、T1 读数，任何一个变了测试就失败。</li>
+<li><b>样本内试出偶然的好结果</b>：指标少（4 + 1×3）、版本上限 10、事前标准，不达标就记"没用"；真正的判定只看登记后的新数据。</li>
+</ol>
+
+<h2>6. 需要你拍板的事</h2>
+<ol>
+<li><b>两支都做吗</b>（选股、择时）—— <span class="rec">推荐：两支都做</span>。互不影响，各自最多 10 个版本。</li>
+<li><b>择时都不达标时</b>：不定稿 / 像 T1 那样仍挑一个登记 —— <span class="rec">推荐：不定稿</span>。加了外围没用，就不该多一个账户。</li>
+<li><b>择时多一条"要比 T1 好"</b> —— <span class="rec">推荐：要</span>。否则考一年也说明不了外围的功劳。</li>
+<li><b>选股模样定死</b>："<code>lgbm_wide</code> 的规则 + 外围占 0.2 权重"，权重不调 —— <span class="rec">推荐：同意</span>。</li>
+<li><b>指标清单和行业对照表</b>（选股 4 个；择时看纳指、中概股、费城半导体相对均线的位置；6 组行业对照，例如电子 → 费城半导体、医药 → 礼来和诺和诺德）—— <span class="rec">推荐：照这份定死</span>，提交后就不能改。</li>
+<li><b>观察账户规矩还没审定时，选股候选只封存、不登记</b> —— <span class="rec">推荐：同意</span>。</li>
+<li><b>本机补数据什么时候跑</b> —— <span class="rec">推荐：第 1 组合并后马上跑</span>（几分钟，先自动备份）。</li>
+</ol>
+<p><b>我替你选了的默认项</b>（不同意可以推翻）：</p>
+<ul>
+<li>接缝检查：比本地最早一天之后 5 天的涨跌幅，再查新数据前后有没有 ±30% 的单日跳变。</li>
+<li>择时前 3 个版本各加 1 个外围指标（中概股、纳指、费城半导体，60 日），权重取 T1 已有指标的平均。</li>
+<li>"外围指标和模型分数像不像"由 <code>aq factor eval</code> 多出一张表给出。</li>
+<li>隔夜敏感度的回归包括当天（收盘后算，开盘价已知）。</li>
+</ul>
+
+<h2>7. 这次不做的事</h2>
+<ul>
+<li>外围用于下单时机（例如"外围强、高开 5% 以上不追"写进撮合）：要改回测引擎。</li>
+<li>A50 夜盘进策略（历史还原不出来）；把外围加进机器学习模型的特征重训；改简报。</li>
+</ul>
+
+<h2>8. 规格文件</h2>
+<ul class="small">
+<li><code>openspec/changes/x1-overseas-signals/proposal.md</code>（末尾有待拍板 7 条）</li>
+<li><code>openspec/changes/x1-overseas-signals/design.md</code></li>
+<li><code>openspec/changes/x1-overseas-signals/tasks.md</code></li>
+<li><code>openspec/changes/x1-overseas-signals/specs/</code>：<code>overseas-signals</code>、<code>overseas-data</code>、<code>data-cli</code>、<code>factor-library</code>、<code>strategy-research</code></li>
+</ul>
+</main></body></html>

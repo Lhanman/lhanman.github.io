@@ -32,6 +32,18 @@
       "path": "文档/claude-dispatch/dispatch 接入 Orca 与架构优化.html"
     },
     {
+      "slug": "ashare-quant-x1-review",
+      "title": "X1 外围进策略 · 审阅页",
+      "description": "X1 外围数据进策略规格审阅页",
+      "tags": [
+        "规格审阅"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-10",
+      "updated": "2026-12-10",
+      "path": "文档/ashare-quant/X1 外围进策略 · 审阅页.html"
+    },
+    {
       "slug": "ashare-quant-app1-review",
       "title": "iPhone App 第一期审阅",
       "description": "iPhone App 第一期（只看）规格审阅页",
