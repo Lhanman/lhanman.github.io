@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选股第四步审阅</title>
+<style>
+:root{--sp-bg:#fbfaf7;--sp-fg:#1f2328;--sp-muted:#6b7078;--sp-card:#ffffff;--sp-line:#e3e1dc;--sp-accent:#c2410c;--sp-accent-soft:#fde7dc;--sp-gray:#c9ccd1;--sp-ok:#15803d;--sp-mid:#b45309;--sp-high:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--sp-bg:#16181c;--sp-fg:#e6e7e9;--sp-muted:#9aa0a8;--sp-card:#1f2228;--sp-line:#33373e;--sp-accent:#fb923c;--sp-accent-soft:#3b2417;--sp-gray:#4b5058;--sp-ok:#4ade80;--sp-mid:#fbbf24;--sp-high:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sp-bg);color:var(--sp-fg);font:16px/1.7 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+header p{color:var(--sp-muted);margin:4px 0 0;font-size:14px}
+h1{font-size:24px;margin:0}
+h2{font-size:19px;margin:32px 0 10px;padding-bottom:4px;border-bottom:1px solid var(--sp-line)}
+.card{background:var(--sp-card);border:1px solid var(--sp-line);border-radius:10px;padding:14px 16px}
+.lead{border-left:4px solid var(--sp-accent);background:var(--sp-accent-soft)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border-bottom:1px solid var(--sp-line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--sp-muted);font-weight:600}
+.r-h{color:var(--sp-high);font-weight:600}.r-m{color:var(--sp-mid);font-weight:600}.r-l{color:var(--sp-ok);font-weight:600}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.9em;background:var(--sp-line);padding:1px 4px;border-radius:4px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--sp-fg);font-size:13px}
+svg .muted{fill:var(--sp-muted)}
+.decide li{margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;background:var(--sp-accent-soft);color:var(--sp-accent);margin-right:4px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>选股第四步：七个观察账户一起跑</h1>
+<p>变更 <code>m4b4-next-selection-batch</code> · 生成于 2026-12-10</p>
+</header>
+
+<h2>一句话结论</h2>
+<div class="card lead">新代码做完、封存之后，会多出 7 个只看不算的“观察账户”，一个想法一个账户，攒一年的新数据看谁真有用；其中“前 20 只 + 多两道筛选”是事先定好的唯一转正对象，等名额空出就原样转正去考。</div>
+
+<h2>大白话摘要</h2>
+<div class="card">
+<p>使用者 2026-12-10 定了：这一批选股想法一起做，个股主候选名额满了就先开观察账户。所以登记 7 个观察账户：6 个各只比 <code>lgbm_wide</code> 改一处，1 个是“前 20 只 + 多两道筛选”的组合，事先指定它将来唯一能转正。观察成绩只看不算，不占名额、不能让策略过关；名额空出时组合账户原样转正，从转正那天起重新考一年。</p>
+<p>代价：要新做四样东西（多道筛选、分数平均、半年重训、两周换仓），有的要动模型打分器和引擎的换仓日程，只许“加新选项”，在考账户一个数都不能变，靠测试证明。每晚多跑 7 个账户、多训练几套模型。</p>
+</div>
+
+<h2>改前 / 改后</h2>
+<div class="card">
+<svg viewBox="0 0 800 330" role="img" aria-label="改前改后对比">
+  <text x="20" y="24" font-weight="600">改前</text>
+  <rect x="20" y="36" width="170" height="44" rx="8" fill="none" stroke="var(--sp-gray)"/>
+  <text x="34" y="63" class="muted">lgbm_wide（在考）</text>
+  <rect x="210" y="36" width="170" height="44" rx="8" fill="none" stroke="var(--sp-gray)"/>
+  <text x="224" y="63" class="muted">qlib_wide（在考）</text>
+  <text x="400" y="63" class="muted">名额 2/2 已满，新想法只能等</text>
+
+  <text x="20" y="120" font-weight="600">改后</text>
+  <rect x="20" y="132" width="170" height="44" rx="8" fill="none" stroke="var(--sp-gray)"/>
+  <text x="34" y="159" class="muted">lgbm_wide（在考，不动）</text>
+  <rect x="210" y="132" width="170" height="44" rx="8" fill="none" stroke="var(--sp-gray)"/>
+  <text x="224" y="159" class="muted">qlib_wide（在考，不动）</text>
+
+  <rect x="20" y="196" width="760" height="120" rx="10" fill="var(--sp-accent-soft)" stroke="var(--sp-accent)"/>
+  <text x="34" y="218" font-weight="600">新增：7 个观察账户（只看不算，同一天起算，都不推调仓单）</text>
+  <g>
+    <rect x="34" y="232" width="100" height="30" rx="6" fill="var(--sp-card)" stroke="var(--sp-accent)"/><text x="44" y="252">只买前 20</text>
+    <rect x="142" y="232" width="100" height="30" rx="6" fill="var(--sp-card)" stroke="var(--sp-accent)"/><text x="152" y="252">多两道筛选</text>
+    <rect x="250" y="232" width="100" height="30" rx="6" fill="var(--sp-card)" stroke="var(--sp-accent)"/><text x="260" y="252">分数平均</text>
+    <rect x="358" y="232" width="100" height="30" rx="6" fill="var(--sp-card)" stroke="var(--sp-accent)"/><text x="368" y="252">半年重训</text>
+    <rect x="466" y="232" width="100" height="30" rx="6" fill="var(--sp-card)" stroke="var(--sp-accent)"/><text x="476" y="252">两周换仓</text>
+    <rect x="574" y="232" width="100" height="30" rx="6" fill="var(--sp-card)" stroke="var(--sp-accent)"/><text x="584" y="252">每月换仓</text>
+    <rect x="34" y="272" width="208" height="32" rx="6" fill="var(--sp-accent)" /><text x="44" y="293" style="fill:#fff">组合 obs_focus（唯一转正对象）</text>
+  </g>
+  <text x="260" y="293" class="muted">名额空出 → 原样转正成 lgbm_focus → 从转正日起考一年</text>
+</svg>
+</div>
+
+<h2>影响范围</h2>
+<div class="tbl"><table>
+<tr><th>哪里</th><th>怎么变</th><th>谁会感受到</th><th>风险</th></tr>
+<tr><td>研究规矩</td><td>新增「观察账户的规矩」；「候选批次的规矩」里“想登记第三个主候选”的场景改成“可以先开观察账户”</td><td>以后每一批新想法</td><td class="r-m">中</td></tr>
+<tr><td>选股组件</td><td>多道筛选、分数平均（新打分器）、半年重训（新参数）、两周换仓（新档位）</td><td>只有写了新选项的策略</td><td class="r-h">高：碰到模型打分器、换仓日程，必须证明在考账户不变</td></tr>
+<tr><td>模拟盘</td><td>账户可写 <code>observe: true</code>；观察账户不推、不考；体检和补算按账户取起算日和模型</td><td>每晚的重放和日报</td><td class="r-m">中</td></tr>
+<tr><td>日报、<code>aq paper status</code>、网页</td><td>多一节「观察（不算成绩）」，触线时写“建议停用”</td><td>你每天看日报时</td><td class="r-l">低</td></tr>
+<tr><td>运行开销</td><td>每晚多跑 7 个账户，多训练三套模型（半年、两周、每月）</td><td>每晚流水线耗时</td><td class="r-m">中：第一次训练要实测</td></tr>
+</table></div>
+<p><b>明确不受影响：</b><code>lgbm_wide</code>、<code>lgbm_wide_plain</code>、<code>qlib_wide</code>、<code>lgbm_wide_follow</code>、对照组和 T1 账户的规则、成绩、考试日期一个都不变；模型训练代码三件不改；现有策略文件不改。</p>
+
+<h2>风险与回退</h2>
+<div class="card"><ul>
+<li><b>在考账户被新代码带偏</b>：开工第一步先存“不变性基准”（指纹、训练指纹、换仓日、合成行情上的逐笔成交），每组改完都要逐笔相同；上线当晚再看一眼在考账户的存档和前一晚一样。出问题就回退那一组提交，观察账户可以晚几天登记。</li>
+<li><b>七个账户放一起，容易被最好看的那个吸引</b>：转正对象现在写死，只能整份转正，看过成绩只许取消不许换人；季度记录必须写全 7 个。</li>
+<li><b>训练太慢</b>：冒烟时实测耗时和内存，超过每晚流水线的限时先回来问。</li>
+</ul></div>
+
+<h2>需要你拍板的事</h2>
+<div class="card decide"><ol>
+<li><span class="tag">新问题</span><b>分数平均要在引擎的结果汇总里加一个分支</b>（<code>engine/runner.py</code> 的模型产物汇总认得新打分器，只加不改）。推荐：<b>同意</b>。不加的话，分数平均账户的结果目录里看不到模型训练摘要，排查困难。</li>
+<li>已定：名额满了先开观察账户（2026-12-10）。</li>
+<li>已定：分数平均、半年重训、改换仓频率这一批一起做（2026-12-10）。</li>
+<li>已定：可以改模拟盘代码，在考账户一个数不变（2026-12-10）。</li>
+</ol>
+<p><b>我替你选了的默认项</b>（想推翻就说）：</p>
+<ul>
+<li>转正对象定为 <code>obs_focus</code>（前 20 只 + 多两道筛选）：两处都只改“怎么用分数”，不动模型，最好解释。</li>
+<li>两周换仓按“从 2000-01-03 那周数起的奇数周”换，整周休市就跳过不补。</li>
+<li>两周、每月换仓的账户只做第 26 周那一次体检（13 周时期数太少）。</li>
+<li>名额在 2027-04-08 之前空出时，先等 <code>lgbm_wide</code> 第二次模型体检做完再转正。</li>
+<li><code>lgbm_wide</code> 先过关以后 <code>lgbm_focus</code> 也过关：默认不替换，到时再定。</li>
+</ul></div>
+
+<h2>这次不做的事</h2>
+<div class="card"><ul>
+<li>不跑回测、不改配置、不登记账户（这份只是方案）。</li>
+<li>不做“前 40 只”（每只钱不够最低 5000 元）和 14:30 成交价（没有分钟级历史）。</li>
+</ul></div>
+
+<h2>规格文件</h2>
+<div class="card"><ul>
+<li><code>openspec/changes/m4b4-next-selection-batch/proposal.md</code></li>
+<li><code>openspec/changes/m4b4-next-selection-batch/design.md</code></li>
+<li><code>openspec/changes/m4b4-next-selection-batch/tasks.md</code></li>
+<li><code>openspec/changes/m4b4-next-selection-batch/specs/</code>（strategy-research、portfolio-construction、ml-scoring、observation-account）</li>
+<li><code>docs/research/2026-12-09-选股第四步研究记录.md</code></li>
+</ul></div>
+</main>
+</body>
+</html>

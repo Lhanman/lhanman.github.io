@@ -44,6 +44,18 @@
       "path": "文档/ashare-quant/X1 外围进策略 · 审阅页.html"
     },
     {
+      "slug": "ashare-quant-m4b4-review",
+      "title": "选股第四步审阅",
+      "description": "选股第四步：7 个观察账户的规格审阅页",
+      "tags": [
+        "规格审阅"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-10",
+      "updated": "2026-12-10",
+      "path": "文档/ashare-quant/选股第四步审阅.html"
+    },
+    {
       "slug": "ashare-quant-app1-review",
       "title": "iPhone App 第一期审阅",
       "description": "iPhone App 第一期（只看）规格审阅页",

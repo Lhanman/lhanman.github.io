@@ -13,11 +13,12 @@
 
 这些文件全部由 `dispatch-pages` 自动生成，不要手动修改；笔记的正文请在知识库里改，下一次同步会覆盖这里的副本。
 
-## 文档清单（29 篇）
+## 文档清单（30 篇）
 
 ### ashare-quant
 
 - [X1 外围进策略 · 审阅页](%E6%96%87%E6%A1%A3/ashare-quant/X1%20%E5%A4%96%E5%9B%B4%E8%BF%9B%E7%AD%96%E7%95%A5%20%C2%B7%20%E5%AE%A1%E9%98%85%E9%A1%B5.html) · [线上](https://lhanman.github.io/p/ashare-quant-x1-review/) · 2026-12-10 — X1 外围数据进策略规格审阅页
+- [选股第四步审阅](%E6%96%87%E6%A1%A3/ashare-quant/%E9%80%89%E8%82%A1%E7%AC%AC%E5%9B%9B%E6%AD%A5%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-m4b4-review/) · 2026-12-10 — 选股第四步：7 个观察账户的规格审阅页
 - [iPhone App 第一期审阅](%E6%96%87%E6%A1%A3/ashare-quant/iPhone%20App%20%E7%AC%AC%E4%B8%80%E6%9C%9F%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-app1-review/) · 2026-12-10 — iPhone App 第一期（只看）规格审阅页
 - [AI2 候选清单审阅](%E6%96%87%E6%A1%A3/ashare-quant/AI2%20%E5%80%99%E9%80%89%E6%B8%85%E5%8D%95%E5%AE%A1%E9%98%85.html) · [线上](https://lhanman.github.io/p/ashare-quant-ai2-review/) · 2026-12-10 — AI2 每天 14:20 候选清单的规格审阅页，含 9 条待拍板
 - [ashare-quant 路线图](%E6%96%87%E6%A1%A3/ashare-quant/ashare-quant%20%E8%B7%AF%E7%BA%BF%E5%9B%BE.html) · [线上](https://lhanman.github.io/p/ashare-quant-roadmap/) · 2026-12-09 — ashare-quant 截至 2026-12-09 的进度、在收尾的事项、考试时间轴和动真钱的四道关
