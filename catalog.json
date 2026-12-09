@@ -50,13 +50,11 @@
     {
       "slug": "dispatch-manual",
       "title": "dispatch 分级调度手册",
-      "description": "dispatch 插件手册（0.11.0）：分层方案、七条原则、运行过程、五个级别、模型与消耗、Orca 并行编排、知识库与个人笔记库、文档站与 Orca 产物、上手步骤和已知限制",
+      "description": "dispatch 插件手册（0.12.0）：分层方案、七条原则、运行过程、五个级别、模型与消耗、Orca 并行编排、知识库、文档站、日常用法",
       "tags": [
         "dispatch",
-        "ClaudeCode",
-        "工作流",
-        "插件",
-        "Orca"
+        "claude-code",
+        "手册"
       ],
       "project": "claude-dispatch",
       "created": "2026-09-19",
