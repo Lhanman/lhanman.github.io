@@ -13,6 +13,19 @@
       "path": "文档/daily-news/晨星报迁移方案.html"
     },
     {
+      "slug": "morningstar-db-migration",
+      "title": "晨星报数据库迁移方案",
+      "description": "九张 SQLite 表、可重复跑的导入脚本、双写对账与切换",
+      "tags": [
+        "数据库",
+        "迁移"
+      ],
+      "project": "daily-news",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "path": "文档/daily-news/晨星报数据库迁移方案.html"
+    },
+    {
       "slug": "morningstar-architecture",
       "title": "晨星报技术架构方案",
       "description": "晨星报迁到香港服务器的目标架构：systemd、SQLite、FastAPI，Cloudflare 继续在前",

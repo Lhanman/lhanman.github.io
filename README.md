@@ -13,7 +13,7 @@
 
 这些文件全部由 `dispatch-pages` 自动生成，不要手动修改；笔记的正文请在知识库里改，下一次同步会覆盖这里的副本。
 
-## 文档清单（34 篇）
+## 文档清单（35 篇）
 
 ### ashare-quant
 
@@ -40,6 +40,7 @@
 ### daily-news
 
 - [晨星报迁移方案](%E6%96%87%E6%A1%A3/daily-news/%E6%99%A8%E6%98%9F%E6%8A%A5%E8%BF%81%E7%A7%BB%E6%96%B9%E6%A1%88.html) · [线上](https://lhanman.github.io/p/morningstar-migration/) · 2026-12-11 — 分 A、B、C 三期迁移，每期的步骤、放行条件和回滚
+- [晨星报数据库迁移方案](%E6%96%87%E6%A1%A3/daily-news/%E6%99%A8%E6%98%9F%E6%8A%A5%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%81%E7%A7%BB%E6%96%B9%E6%A1%88.html) · [线上](https://lhanman.github.io/p/morningstar-db-migration/) · 2026-12-11 — 九张 SQLite 表、可重复跑的导入脚本、双写对账与切换
 - [晨星报技术架构方案](%E6%96%87%E6%A1%A3/daily-news/%E6%99%A8%E6%98%9F%E6%8A%A5%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84%E6%96%B9%E6%A1%88.html) · [线上](https://lhanman.github.io/p/morningstar-architecture/) · 2026-12-11 — 晨星报迁到香港服务器的目标架构：systemd、SQLite、FastAPI，Cloudflare 继续在前
 
 ### tesla-assistant
