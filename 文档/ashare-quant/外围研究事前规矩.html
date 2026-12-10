@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="外围进策略研究开始前定死的规矩，只有一处读数方式待选">
+<link rel="index" href="../../index.html">
+<title>外围研究事前规矩</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fafaf9}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* 布局：单栏阅读页，顶部一句话结论，中间分节讲规矩，底部一个选择题和回复方式 */
+:root{
+  --bg:#f5f7fa; --panel:#ffffff; --fg:#1b2430; --muted:#5b6675; --line:#dde3ea;
+  --accent:#1f5fbf; --accent-soft:#e6eefa; --good:#1d7a46; --good-soft:#e5f3ea; --warn:#9a5b00; --warn-soft:#fbf0dc;
+  --font:"PingFang SC","Hiragino Sans GB","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11161d; --panel:#18202a; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2a3542;
+  --accent:#7fb0ff; --accent-soft:#1c2c45; --good:#6fd39a; --good-soft:#16301f; --warn:#f0b65a; --warn-soft:#33270f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11161d; --panel:#18202a; --fg:#e4e9ef; --muted:#9aa6b4; --line:#2a3542;
+  --accent:#7fb0ff; --accent-soft:#1c2c45; --good:#6fd39a; --good-soft:#16301f; --warn:#f0b65a; --warn-soft:#33270f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.7}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1{font-size:1.5rem;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:1.1rem;margin:0 0 8px;text-wrap:balance}
+.eyebrow{font-size:.8rem;letter-spacing:.06em;color:var(--muted);margin:0}
+.lead{margin:0;color:var(--fg)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+p{margin:0 0 8px} p:last-child{margin-bottom:0}
+ol,ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.muted{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;font-size:.78rem;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:6px;vertical-align:1px}
+.note{background:var(--warn-soft);border-color:transparent}
+.note h2{color:var(--warn)}
+.ask{border:2px solid var(--accent)}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:12px}
+.opt.rec{border-color:var(--good);background:var(--good-soft)}
+.opt b{display:block;margin-bottom:4px}
+.rec-badge{font-size:.78rem;color:var(--good);font-weight:600;margin-left:6px}
+.reply{display:grid;gap:8px;margin-top:12px}
+.reply div{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.reply code{font-family:var(--font);font-weight:600;background:var(--accent-soft);color:var(--accent);padding:2px 10px;border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two > div{min-width:0}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.k{font-size:.85rem;color:var(--muted);margin-bottom:2px}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">外围进策略（X1）· 研究记录「事前」一节 · 2026-12-11</p>
+  <h1>开始研究之前，先把规矩定死</h1>
+  <p class="lead">外围数据（美股指数和几只美股）已经补到 2016 年、验收通过。正式研究之前，要先把“怎么算有用、候选长什么样、事先怎么想”写下来并提交，之后不能再改，免得看了结果再挪门槛。下面是这份规矩的大白话版。<b>只有最后一处要你选</b>，其余都是你 12 月 10 日已经拍过板的内容。</p>
+
+  <section>
+    <h2>研究两件事</h2>
+    <div class="two">
+      <div>
+        <p class="k">选股</p>
+        <p>给每只 A 股多看 4 个外围读数：它所属行业对应的美股近 5 天、近 20 天涨了多少；它开盘跟着前一晚中概股、纳指跳得有多紧。</p>
+      </div>
+      <div>
+        <p class="k">择时</p>
+        <p>在现在在考的择时方案（T1，只看 A 股自己的趋势）上，加一个“美股指数离自己均线多远”，指数从纳指、中概股、费城半导体里挑。</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:8px">外围只用来打分和定仓位，不用来决定当天几点下单。研究只用 2018-03 到 2022-12 的老数据，2023 年以后的数据程序直接拦住不让碰。</p>
+  </section>
+
+  <section>
+    <h2>怎么才算“有用”</h2>
+    <ol>
+      <li><span class="tag">选股 · 第一道门</span>4 个读数里至少有一个预测力在统计上站得住（t 值至少 2），而且它和现在机器学习选股的打分不是一回事（相关性低于 0.5）。一个都不满足，就记“外围对选股没用”，选股这一支到此结束。</li>
+      <li><span class="tag">选股 · 第二道门</span>过了第一道门才做候选：规则和“机器学习选股·买 30 只避开波动最大三成”一模一样，只是打分里机器学习占八成、外围占两成，这个比例不调。候选要在老数据上收益和“收益÷回撤”都不输原版，才算过。</li>
+      <li><span class="tag">择时</span>四条都要满足：回撤明显变小（不超过不择时的四分之三）；个股这边“收益÷回撤”比不择时好；ETF 这边不比不择时差；而且要比 T1 好，外围得比“只看 A 股趋势”多出点东西。一版都不满足，就不出候选，记“外围对择时没用”。</li>
+      <li><span class="tag">次数上限</span>选股、择时各最多试 10 个版本，超过就哪个都不定。</li>
+    </ol>
+  </section>
+
+  <section class="note">
+    <h2>照实交代的一件事</h2>
+    <p>9 月做“外围和高开低走”那次研究时，用到过 2023 年以后的数据。那次的结论是中概股、纳指对第二天开盘影响最大，这次挑这几个指数，多少受了那次的影响。记录里写明了这一点。另外，那次说的都是“第二天开多高”，没回答过“拿几周赚不赚”，这次要验证的是后者。</p>
+  </section>
+
+  <section>
+    <h2>事先的预期</h2>
+    <p>外围主要影响开盘，拿一周以上的话，这点影响大概率被别的因素盖过。所以事先估计：<b>选股大概率不过</b>；择时稍有希望，但四条同时满足也不容易。不管结果是有用还是没用，都照实写进记录。</p>
+  </section>
+
+  <section class="ask" id="ask">
+    <h2>要你选的一处：择时里的美股指数怎么读数</h2>
+    <p class="muted">选定后写进规矩，之后不再改。</p>
+    <div class="opts">
+      <div class="opt rec">
+        <b>A. 只看在不在均线上面<span class="rec-badge">推荐</span></b>
+        美股指数在均线上方记“偏强”，下方记“偏弱”。现在在考的择时（T1）四个读数都是这样读的，口径一致，也少一个能调的地方，不容易被试出偶然结果。
+      </div>
+      <div class="opt">
+        <b>B. 看离均线的距离在近一年里排多高</b>
+        把“离均线多远”换成近一年里的排位（0 到 1）。更细一些，但和 T1 的读法不一样，多一层变化。
+      </div>
+    </div>
+    <div class="reply">
+      <p class="k">在对话里回一句就行：</p>
+      <div><code>外围可以</code><span class="muted">规矩照上面定，读数选 A</span></div>
+      <div><code>外围选 B</code><span class="muted">规矩照上面定，读数选 B</span></div>
+      <div><code>外围等等</code><span class="muted">先不开始研究</span></div>
+    </div>
+  </section>
+
+  <p class="muted">你回复以后，我把记录标题里的“草稿”两个字去掉再提交，程序才会放行研究命令。研究跑完，我再把结论用同样的方式给你看。</p>
+</div>
+</body>
+</html>

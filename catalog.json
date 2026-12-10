@@ -39,6 +39,20 @@
       "path": "文档/daily-news/晨星报技术架构方案.html"
     },
     {
+      "slug": "ashare-quant-x1-prereg",
+      "title": "外围研究事前规矩",
+      "description": "外围进策略研究开始前定死的规矩，只有一处读数方式待选",
+      "tags": [
+        "ashare-quant",
+        "研究规矩",
+        "外围"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "path": "文档/ashare-quant/外围研究事前规矩.html"
+    },
+    {
       "slug": "doc-templates",
       "title": "全链路文档模板",
       "description": "产品全链路 16 类文档的统一模板：一页纸版式、手账彩铅手绘图，附样例和 Markdown 空白模板",
