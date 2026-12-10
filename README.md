@@ -13,7 +13,7 @@
 
 这些文件全部由 `dispatch-pages` 自动生成，不要手动修改；笔记的正文请在知识库里改，下一次同步会覆盖这里的副本。
 
-## 文档清单（32 篇）
+## 文档清单（33 篇）
 
 ### ashare-quant
 
@@ -36,6 +36,10 @@
 - [dispatch 分级调度手册](%E6%96%87%E6%A1%A3/claude-dispatch/dispatch%20%E5%88%86%E7%BA%A7%E8%B0%83%E5%BA%A6%E6%89%8B%E5%86%8C.html) · [线上](https://lhanman.github.io/p/dispatch-manual/) · 2026-12-10 — dispatch 插件手册（0.12.0）：分层方案、七条原则、运行过程、五个级别、模型与消耗、Orca 并行编排、知识库、文档站、日常用法
 - [分级调度方案](%E6%96%87%E6%A1%A3/claude-dispatch/%E5%88%86%E7%BA%A7%E8%B0%83%E5%BA%A6%E6%96%B9%E6%A1%88.html) · [线上](https://lhanman.github.io/p/dispatch-design/) · 2026-09-22 — dispatch 的设计决策记录：L0–L4 定级、路由规则、子 agent 编制、审查触发的修订、成本对比，以及业界方案调研与取舍
 - [grill-me 与 OpenSpec 手册](%E6%96%87%E6%A1%A3/claude-dispatch/grill-me%20%E4%B8%8E%20OpenSpec%20%E6%89%8B%E5%86%8C.html) · [线上](https://lhanman.github.io/p/grill-openspec/) · 2026-09-19 — grill-me 需求拷问与 OpenSpec 规格驱动开发的使用手册：安装位置、命令、流程和两者的配合
+
+### daily-news
+
+- [晨星报技术架构方案](%E6%96%87%E6%A1%A3/daily-news/%E6%99%A8%E6%98%9F%E6%8A%A5%E6%8A%80%E6%9C%AF%E6%9E%B6%E6%9E%84%E6%96%B9%E6%A1%88.html) · [线上](https://lhanman.github.io/p/morningstar-architecture/) · 2026-12-11 — 晨星报迁到香港服务器的目标架构：systemd、SQLite、FastAPI，Cloudflare 继续在前
 
 ### tesla-assistant
 

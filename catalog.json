@@ -1,6 +1,19 @@
 {
   "pages": [
     {
+      "slug": "morningstar-architecture",
+      "title": "晨星报技术架构方案",
+      "description": "晨星报迁到香港服务器的目标架构：systemd、SQLite、FastAPI，Cloudflare 继续在前",
+      "tags": [
+        "架构",
+        "迁移"
+      ],
+      "project": "daily-news",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "path": "文档/daily-news/晨星报技术架构方案.html"
+    },
+    {
       "slug": "doc-templates",
       "title": "全链路文档模板",
       "description": "产品全链路 16 类文档的统一模板：一页纸版式、手账彩铅手绘图，附样例和 Markdown 空白模板",
