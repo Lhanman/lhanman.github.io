@@ -41,10 +41,11 @@
     {
       "slug": "ashare-ta-indicators",
       "title": "A股技术指标调研",
-      "description": "A 股技术分析常用指标：是什么、常用参数、怎么用、坑和公开研究证据",
+      "description": "A 股常用技术指标有哪些、怎么用、在 A 股到底有没有用，以及报告页据此补了什么",
       "tags": [
         "量化",
-        "技术分析"
+        "技术分析",
+        "调研"
       ],
       "project": "ashare-quant",
       "created": "2026-12-11",
