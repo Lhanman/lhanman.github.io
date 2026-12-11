@@ -1,6 +1,19 @@
 {
   "pages": [
     {
+      "slug": "ashare-ta-handbook",
+      "title": "技术指标手册",
+      "description": "看技术指标先记三件事：多半在说同一件事、都慢半拍、强势里会钝化",
+      "tags": [
+        "量化",
+        "技术指标"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-12",
+      "updated": "2026-12-12",
+      "path": "文档/ashare-quant/技术指标手册.html"
+    },
+    {
       "slug": "morningstar-migration",
       "title": "晨星报迁移方案",
       "description": "分 A、B、C 三期迁移，每期的步骤、放行条件和回滚",
