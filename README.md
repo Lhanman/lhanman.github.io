@@ -13,11 +13,12 @@
 
 这些文件全部由 `dispatch-pages` 自动生成，不要手动修改；笔记的正文请在知识库里改，下一次同步会覆盖这里的副本。
 
-## 文档清单（37 篇）
+## 文档清单（38 篇）
 
 ### ashare-quant
 
 - [A股技术指标调研](%E6%96%87%E6%A1%A3/ashare-quant/A%E8%82%A1%E6%8A%80%E6%9C%AF%E6%8C%87%E6%A0%87%E8%B0%83%E7%A0%94.html) · [线上](https://lhanman.github.io/p/ashare-ta-indicators/) · 2026-12-11 — A 股常用技术指标有哪些、怎么用、在 A 股到底有没有用，以及报告页据此补了什么
+- [报告技术分析方案](%E6%96%87%E6%A1%A3/ashare-quant/%E6%8A%A5%E5%91%8A%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%96%B9%E6%A1%88.html) · [线上](https://lhanman.github.io/p/ashare-report-ta-plan/) · 2026-12-11 — 盘前、14:30、收盘三份报告各讲什么，技术指标按什么口径算
 - [外围研究事前规矩](%E6%96%87%E6%A1%A3/ashare-quant/%E5%A4%96%E5%9B%B4%E7%A0%94%E7%A9%B6%E4%BA%8B%E5%89%8D%E8%A7%84%E7%9F%A9.html) · [线上](https://lhanman.github.io/p/ashare-quant-x1-prereg/) · 2026-12-11 — 外围进策略研究开始前定死的规矩，只有一处读数方式待选
 - [X1 外围进策略 · 审阅页](%E6%96%87%E6%A1%A3/ashare-quant/X1%20%E5%A4%96%E5%9B%B4%E8%BF%9B%E7%AD%96%E7%95%A5%20%C2%B7%20%E5%AE%A1%E9%98%85%E9%A1%B5.html) · [线上](https://lhanman.github.io/p/ashare-quant-x1-review/) · 2026-12-10 — X1 外围数据进策略规格审阅页
 - [ashare-quant 进展汇报](%E6%96%87%E6%A1%A3/ashare-quant/ashare-quant%20%E8%BF%9B%E5%B1%95%E6%B1%87%E6%8A%A5.html) · [线上](https://lhanman.github.io/p/ashare-quant-progress-1210/) · 2026-12-10 — ashare-quant 截至 2026-12-10 的进展汇报：变更进度、这两天做完的事、模拟盘数字（账户写明策略）、待办

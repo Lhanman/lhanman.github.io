@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>报告技术分析方案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+/* dispatch:doc 起手页 · 全链路文档模板 v1.1：一页纸版式 + 手账彩铅画风。
+   复制这个文件，只改 <title> 和脚本里的 DOC；图从 FIG 里挑一个改，样式不要动。 */
+:root{color-scheme:light;--line:#e2d2b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#efe6d2;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding:clamp(12px,4vw,40px) max(4vw,12px);overflow-x:clip}
+.scroll,.fw{overflow-x:auto}
+.doc{max-width:960px;margin:0 auto}
+.foot{max-width:960px;margin:12px auto 0;font-size:13px;color:#655440}
+.paper{--pp:#fbf5e6;--pi:#33251a;--pa:#b8390a;--pm:#ffc9a0;--pl:#e2d2b0;--pmu:#655440;background-color:var(--pp);color:var(--pi)}
+.dots{background-image:radial-gradient(#e6d9bd 1px,transparent 1.3px);background-size:18px 18px}
+.doc{padding:clamp(20px,4.5vw,48px);border-radius:8px;border:1px solid var(--line);line-height:1.7}
+.doc .dt{font-size:14px;font-weight:600;color:var(--pa)}
+.doc h3{font-size:clamp(24px,3.6vw,32px);line-height:1.22;letter-spacing:-.01em;margin:4px 0 16px}
+.doc .tl{margin:0 0 18px;padding:14px 18px;border:2.5px solid var(--pi);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;max-width:820px}
+.doc .tl b{display:block;font-size:13px;color:var(--pa);margin-bottom:2px}
+.doc .tl p{margin:0;font-size:18px;line-height:1.6;font-weight:500}
+.doc .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 20px;margin:0 0 22px;font-size:14px;padding-bottom:16px;border-bottom:1.5px dashed var(--pl)}
+.doc .meta dt{color:var(--pmu)}
+.doc .meta dd{margin:0;font-weight:500}
+.doc figure{margin:0 0 6px;padding:10px;border-radius:6px;background-image:radial-gradient(#e6d9bd 1px,transparent 1.3px);background-size:18px 18px}
+.doc .fw svg{display:block;width:100%;min-width:540px;max-width:780px;height:auto}
+.doc figcaption{font-size:14px;color:var(--pmu);margin-top:6px}
+.doc .body{max-width:820px}
+.doc .sec h4{font-size:19px;line-height:1.4;margin:26px 0 6px}
+.doc .sec p{margin:0 0 8px}
+.doc ul{margin:0;padding-left:1.2em}
+.doc li{margin:2px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:15px;margin:2px 0 6px}
+.doc th,.doc td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--pl);vertical-align:top}
+.doc th{font-weight:600;font-size:14px;color:var(--pmu)}
+.doc code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.doc mark{color:inherit;background:linear-gradient(transparent 52%,var(--pm) 52%)}
+.doc .ph{color:var(--pmu)}
+.doc h4 .ph::before{content:"〔"}
+.doc h4 .ph::after{content:"〕"}
+.doc .gd{color:var(--pmu);font-size:15px}
+.doc .hint{font-size:14px;color:var(--pi);background:rgba(255,230,128,.45);padding:8px 12px;border-radius:4px;margin:-6px 0 18px;max-width:820px}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;margin-right:6px;font-weight:600}
+.tag.add{background:#d3f9d8;color:#2b6a37}
+.tag.mod{background:#fff3bf;color:#7a5d00}
+.tag.del{background:#ffe3e3;color:#b02525}
+td.ok{color:#2b7a3e;font-weight:600;white-space:nowrap}
+td.no{color:#c02525;font-weight:600;white-space:nowrap}
+td.nw{white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.doc th,.doc td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<article class="doc paper" id="doc"><p>正在加载…</p></article>
+<p class="foot">按 dispatch:doc 全链路文档模板编写</p>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+{
+/* ① 内容。字段：type 文档类型 · title 标题（结论句）· tldr 一句话结论 · stage/owner/reader/status/date/up/down 文档卡
+   fig 用 FIG 里哪张图 · cap 图下说明 · secs 正文（t 结论句标题，b 正文 HTML，可用 p/ul/table/mark/code）
+   risks 风险（每条带负责人）· next 下一步 [谁, 何时, 做什么]。面向用户的文档可加 riskH/nextH 改这两节的标题。 */
+const DOC={id:'tech',tab:'技术方案',type:'技术方案 · 报告里的技术分析',stage:'开发',
+ title:'三份报告共用一张“环境读数”，各在自己的时点讲最该看的数',owner:'量化助手 · 调研会话',status:'已定稿，三条拍板已落进统一报告页',date:'2026-12-10',up:'看盘经验记录（11-29）',down:'A 股技术指标调研（12-11）、统一报告页（R1）',reader:'使用者',
+ tldr:'盘前、14:30、收盘三份报告都先摆一张“环境读数”：科创 50、机器人、沪深 300、中证 1000 各看周线和日线在左侧还是右侧，合起来落进四种情形之一，再补均线位置、MACD(5,10,3)、KDJ、九转、量能和关键价位。同一个数只在最该看它的时点细讲。口径全部复用现有代码，只补几样计算；持仓只写名称、涨跌和技术事实。',
+ fig:'slots',cap:'图：三个时点各回答一个问题。用的数据从“昨天收盘后”到“此刻盘中”再到“今天正式日线”。',
+ secs:[
+ {t:'环境读数：四个风向标的周线、日线左右侧合成四种情形',b:`
+<p><mark>右侧 = 收盘在 5 日（5 周）均线上方，且这根均线比前一天（前一周）高</mark>；否则是左侧。日线连续 3 天右侧算“确定右侧”。周线只在每周最后一个交易日定稿，平时标“本周未完”。</p>
+<table><tr><th></th><th>日线右侧</th><th>日线左侧</th></tr>
+<tr><td class="nw"><b>周线右侧</b></td><td>上行</td><td>大方向还在、短期回调</td></tr>
+<tr><td class="nw"><b>周线左侧</b></td><td>震荡上行、会有回踩（可以小仓位做波段）</td><td>下行（只适合做 T）</td></tr></table>
+<p>每行再补：MA5 拐头、均线阶梯（在 MA5/10/20/30 哪根上下）、MACD、KDJ、九转、成交量对 120 日均量、离最近支撑和压力多远。风向标是科创 50、机器人，大盘底色是沪深 300、中证 1000，国证 2000、北证 50 作参考。</p>`},
+ {t:'同一个数只在最该看它的时点细讲，别的时点最多一行引用',b:`
+<table><tr><th>时点</th><th>回答什么</th><th>重点讲</th><th>不讲</th></tr>
+<tr><td class="nw">盘前 08:30</td><td>今天大环境偏哪边、外围给不给力、盯哪几个价</td><td>环境读数、今天盯的支撑压力、隔夜外围和对应板块、昨天市场温度一行</td><td>行业排序、资金流、涨停梯队（昨晚讲过）</td></tr>
+<tr><td class="nw">盘中 14:30</td><td><mark>如果现在收盘，日线会变成什么样</mark></td><td>按现价重算的日线读数（标出和早上相比翻了的格子）、同时刻量比和折算全天量、炸板率、昨日涨停今日表现、板块此刻</td><td>外围、两融、周线细节</td></tr>
+<tr><td class="nw">收盘 18:00</td><td>今天环境变了什么、市场热不热、钱往哪走</td><td>“今天变了什么”、指数表和日 K、市场温度全套、主题强弱排序、领头带跟随；周五附周 K 专版</td><td>外围、分时</td></tr></table>
+<p class="gd">盘中所有数都标“盘中，以收盘为准”。周线盘中不重算，免得来回跳。</p>`},
+ {t:'指标口径全部复用现有代码，只补几样计算',b:`
+<table><tr><th>指标</th><th>口径</th><th>新增？</th></tr>
+<tr><td>MACD</td><td><b>(5,10,3)</b>，日线、周线、个股、指数、ETF 一律这套；5 天内的金叉死叉写“几天前”，记在零轴上方还是下方</td><td>复用</td></tr>
+<tr><td>KDJ</td><td>(9,3,3)，同花顺、通达信口径；K&gt;80 超买、&lt;20 超卖</td><td>加周线 KDJ</td></tr>
+<tr><td>九转</td><td>收盘和 4 天前比，连续数；6—8 天标黄、满 9 醒目；不做 13 计数</td><td>只改呈现</td></tr>
+<tr><td>布林带</td><td>(20,2)，只在震荡时显示（带宽分位 &lt; 30% 或周左日右、周右日左）</td><td>只改呈现</td></tr>
+<tr><td>放量缩量</td><td><b>按成交量，不按成交额</b>：指数类对 120 日均量；个股主要和前 4 天同一时刻比</td><td>新口径</td></tr>
+<tr><td>同时刻量比</td><td>到此刻的累计量 ÷ 前 4 天同一分钟累计量的平均。A 股成交两头多中间少，直线折算会上午偏高、下午偏低</td><td>新增</td></tr>
+<tr><td>三样凑齐</td><td>放量、MACD 金叉、MA5 拐头同一天出现 = 强，3 天内各出现过 = 普通；旁边固定写“旧数据统计里没看出比平常日子好，只当事实看”</td><td>新增</td></tr>
+<tr><td>支撑压力</td><td>20/60/120 日线和 20 日高低，再加 MA5/10/20/30，取离现价最近的上下各一个</td><td>加均线候选</td></tr>
+<tr><td>连板、晋级率、炸板率</td><td>本地日线往回数连续涨停；东方财富涨停池只当对照和取涨停原因</td><td>改本地算</td></tr>
+<tr><td>主题强弱</td><td>约 20 个主题各挑一只代表 ETF（上市最早、成交额最大，挑完写死），按 20 日相对沪深 300 的超额排序</td><td>新增</td></tr>
+<tr><td>北向资金</td><td>2024 年起交易所不再按日公布净买入，不做，页面写明原因</td><td>不做</td></tr></table>
+<p>技术事实只算一次，存成 <code>market_tech.json</code>，报告和 AI 点评都读它，数字不会对不上。止损价、移动止盈价按成本算，<mark>写出来等于泄露成本，一律不写</mark>。</p>
+<details><summary>展开：和现有 technical.py、position.py 的差异</summary>
+<table><tr><th>项</th><th>现在</th><th>改成</th><th>影响</th></tr>
+<tr><td>均线</td><td>排列判断 5/10/20/60</td><td>排列不变，另加 MA30 和均线阶梯</td><td>技术版本号加 1，AI 计数不变</td></tr>
+<tr><td>周线方向</td><td>20 周线</td><td>新增 5 周线左右侧，20 周线留作参考</td><td>AI 点评页的周线标签一起换</td></tr>
+<tr><td>日线左右侧</td><td>没有</td><td>收盘在 MA5 上方且 MA5 向上</td><td>新增</td></tr>
+<tr><td>放量缩量（收盘）</td><td>个股 5 日量比</td><td>报告另算一份“对 120 日均量”</td><td>AI 个股报告的量价口径不动</td></tr>
+<tr><td>放量缩量（盘中）</td><td>AI2 直线折算</td><td>报告用同时刻对比</td><td>AI2 已定稿的口径不动</td></tr>
+<tr><td>支撑压力</td><td>不含 MA5/10/20/30</td><td>新函数加进候选</td><td>原函数不动</td></tr></table></details>`},
+ {t:'三条拍板已定，并在统一报告页里落地',b:`
+<table><tr><th>问题</th><th>使用者的决定（12-10）</th></tr>
+<tr><td>周线左右侧用哪根线</td><td>用 <b>5 周均线</b>；报告和 AI 点评页统一换，20 周线只放折叠里作参考</td></tr>
+<tr><td>放量缩量怎么判</td><td>指数类以 120 日均量为基准；个股主要和前几天同一时刻比（收盘时拿全天量和前 4 天全天比），120 日均量只作参考；盘中折算全天用同时刻折算</td></tr>
+<tr><td>新报告和 AI 早午收评怎么摆</td><td>融合成每个时点一份报告页（早报、午报、盘中小结、收盘日报），AI 点评作为其中一块，AI 缺席时照常出</td></tr></table>
+<p class="gd">默认项照推荐：自选只列当天有技术事件的，最多 10 只；九转不做 13 计数；日韩指数先只写一行涨跌。</p>`}],
+ risks:['技术事实不等于买卖建议：四轮旧数据统计里周左日右、三样凑齐都没有稳定优势，报告只摆事实、用使用者原话（负责人：报告页 R1）',
+  '这些读数只给人看，不进 T1 择时、不进模拟盘和策略，边界有测试守着（负责人：报告页 R1）',
+  '四个风向标常同涨同跌，“四个都右侧”不是四次独立确认（负责人：报告页 R1）',
+  '14:30 的日线读数是假设现在收盘，收盘可能翻回去，页面标“盘中”（负责人：报告页 R1）',
+  '机器人 ETF 2021 年底才上市，早年的 120 日均量不够长（负责人：调研会话）'],
+ next:[['你','12 月 14 日起','连续 5 个交易日看推送的报告页'],['协调会话','12 月 14—18 日','逐日记录每个时点到没到、几点到、手机能不能打开'],['协调会话','12 月 18 日后','观察通过后终审，统一报告页收尾归档'],['你','攒几个月后','拿每天存下的 market_tech.json 回头对一对这些读数准不准']]};
+
+
+/* ② 手绘图。FIG 里是 16 种现成画法（viewBox 宽 640），挑最接近的改数据和文字，或照它的写法新加一项。
+   用 D.box/D.arrow/D.text/D.circ/D.person/D.star 等，字号不小于 13，颜色只用 ST 里的。 */
+const ST={font:'"ZCOOL KuaiLe","Kaiti SC","STKaiti",cursive',fs:1.08,paper:'#fbf5e6',ink:'#33251a',acc:'#b8390a',mute:'#6b5944',fills:['#ffe680','#ffc0a8','#a8e6cf','#cdbdf7','#a5d8ff'],fillStyle:'solid',rough:1.7,bow:1.6,sw:1.8,gap:5,fw:1};
+const NS='http://www.w3.org/2000/svg';
+function mk(svg,vb){
+ const st=ST;svg.innerHTML='';svg.setAttribute('viewBox',vb);
+ const rc=rough.svg(svg);let sd=11;
+ const add=n=>{svg.appendChild(n);return n};
+ const O=x=>Object.assign({roughness:st.rough,bowing:st.bow,stroke:st.ink,strokeWidth:st.sw,fillStyle:st.fillStyle,hachureGap:st.gap,fillWeight:st.fw,seed:sd++},x||{});
+ const F=(f,o)=>Object.assign(f?{fill:f}:{},o||{});
+ const D={st,
+  rect:(x,y,w,h,f,o)=>add(rc.rectangle(x,y,w,h,O(F(f,o)))),
+  line:(x1,y1,x2,y2,o)=>add(rc.line(x1,y1,x2,y2,O(o))),
+  circ:(x,y,d,f,o)=>add(rc.circle(x,y,d,O(F(f,o)))),
+  ell:(x,y,w,h,f,o)=>add(rc.ellipse(x,y,w,h,O(F(f,o)))),
+  poly:(p,f,o)=>add(rc.polygon(p,O(F(f,o)))),
+  curve:(p,o)=>add(rc.curve(p,O(o))),
+  lp:(p,o)=>add(rc.linearPath(p,O(o))),
+  head(x,y,a,o){const L=13;D.line(x,y,x-L*Math.cos(a-.42),y-L*Math.sin(a-.42),o);D.line(x,y,x-L*Math.cos(a+.42),y-L*Math.sin(a+.42),o)},
+  arrow(x1,y1,x2,y2,o){D.line(x1,y1,x2,y2,o);D.head(x2,y2,Math.atan2(y2-y1,x2-x1),o)},
+  text(x,y,s,o){o=o||{};const L=String(s).split('\n'),z=(o.size||18)*st.fs;
+   L.forEach((ln,i)=>{const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',x);t.setAttribute('y',y+(i-(L.length-1)/2)*z*1.18+z*.36);
+    t.setAttribute('font-size',z);t.setAttribute('text-anchor',o.anchor||'middle');
+    t.setAttribute('fill',o.color||st.ink);t.setAttribute('font-family',st.font);
+    if(o.halo!==false){t.setAttribute('stroke',st.paper);t.setAttribute('stroke-width',5);t.setAttribute('paint-order','stroke');t.setAttribute('stroke-linejoin','round')}
+    t.textContent=ln;add(t)})},
+  box(x,y,w,h,label,f,o){o=o||{};D.rect(x,y,w,h,f,o.r);D.text(x+w/2,y+h/2,label,{size:o.size||17,color:o.color,halo:false})},
+  person(x,y,c){D.circ(x,y,24,c);D.line(x,y+12,x,y+48);D.line(x-17,y+27,x+17,y+27);D.line(x,y+48,x-12,y+70);D.line(x,y+48,x+12,y+70)},
+  star(cx,cy,R,r,f){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;p.push([cx+k*Math.cos(a),cy+k*Math.sin(a)])}D.poly(p,f)}
+ };
+ return D;
+}
+const FIG={
+ slots:['0 0 640 300',D=>{const s=D.st,F=s.fills;
+  D.curve([[24,150],[120,140],[220,160],[320,144],[430,158],[540,142],[612,150]]);D.head(612,150,0.1);
+  const P=[[110,'盘前 08:30','今天偏哪边？','外围给不给力','昨天收盘后的数',F[4]],[320,'盘中 14:30','现在收盘会怎样？','量够不够','此刻盘中现价',F[0]],[530,'收盘 18:00','今天变了什么？','钱往哪走','今天正式日线',F[2]]];
+  P.forEach((p,i)=>{D.circ(p[0],148,30,p[5]);D.text(p[0],40,p[1],{size:20,color:i===1?s.acc:s.ink});
+   D.text(p[0],86,p[2],{size:16});D.text(p[0],112,p[3],{size:15,color:s.mute});D.text(p[0],200,p[4],{size:15,color:s.mute})});
+  D.box(150,236,340,46,'共用一张环境读数：周线 × 日线 → 四种情形',F[3],{size:15});
+  D.arrow(110,214,190,236,{stroke:s.mute});D.arrow(320,214,320,234,{stroke:s.mute});D.arrow(530,214,450,236,{stroke:s.mute});
+ }]
+};
+
+const tbl=h=>h.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
+const sec=(h,b)=>`<section class="sec"><h4>${h}</h4><div class="sb">${b}</div></section>`;
+const nextTbl=rows=>'<div class="scroll"><table><tr><th>谁</th><th>何时</th><th>做什么</th></tr>'+rows.map(r=>`<tr><td class="nw">${r[0]}</td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</table></div>';
+const metaHTML=m=>`<dl class="meta">${m.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
+function egHTML(d){
+ return `<header><div class="dt">${d.type}</div><h3>${d.title}</h3></header>
+ <div class="tl"><b>一句话结论</b><p>${d.tldr}</p></div>
+ ${metaHTML([['阶段',d.stage],['负责人',d.owner],['读者',d.reader],['状态',d.status],['更新',d.date],['上游 → 下游',d.up+' → '+d.down]])}
+ <figure><div class="fw"><svg role="img" aria-label="${d.cap}"></svg></div><figcaption>${d.cap}</figcaption></figure>
+ <div class="body">${d.secs.map(s=>sec(s.t,tbl(s.b))).join('')}
+ ${sec(d.riskH||'风险与待决','<ul>'+d.risks.map(r=>`<li>${r}</li>`).join('')+'</ul>')}
+ ${sec(d.nextH||'下一步',nextTbl(d.next))}</div>`;
+}
+function draw(svg,f){
+ if(!window.rough){svg.parentNode.innerHTML='<p style="padding:20px">手绘图要加载 rough.js，当前网络没加载成功。</p>';return}
+ try{f[1](mk(svg,f[0]))}catch(e){console.error(e)}
+}
+const el=document.getElementById('doc');
+el.innerHTML=egHTML(DOC);
+const go=()=>{const s=el.querySelector('svg');if(s)draw(s,FIG[DOC.fig])};
+go();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+}
+</script>
+</body>
+</html>
