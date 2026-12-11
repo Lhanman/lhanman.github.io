@@ -13,11 +13,12 @@
 
 这些文件全部由 `dispatch-pages` 自动生成，不要手动修改；笔记的正文请在知识库里改，下一次同步会覆盖这里的副本。
 
-## 文档清单（39 篇）
+## 文档清单（40 篇）
 
 ### ashare-quant
 
 - [技术指标手册](%E6%96%87%E6%A1%A3/ashare-quant/%E6%8A%80%E6%9C%AF%E6%8C%87%E6%A0%87%E6%89%8B%E5%86%8C.html) · [线上](https://lhanman.github.io/p/ashare-ta-handbook/) · 2026-12-12 — 看技术指标先记三件事：多半在说同一件事、都慢半拍、强势里会钝化
+- [财报分析手册](%E6%96%87%E6%A1%A3/ashare-quant/%E8%B4%A2%E6%8A%A5%E5%88%86%E6%9E%90%E6%89%8B%E5%86%8C.html) · [线上](https://lhanman.github.io/p/ashare-financial-statements/) · 2026-12-12 — 看财报按五步走：先看赚钱是不是真的、稳不稳，最后才问贵不贵
 - [A股技术指标调研](%E6%96%87%E6%A1%A3/ashare-quant/A%E8%82%A1%E6%8A%80%E6%9C%AF%E6%8C%87%E6%A0%87%E8%B0%83%E7%A0%94.html) · [线上](https://lhanman.github.io/p/ashare-ta-indicators/) · 2026-12-11 — A 股常用技术指标有哪些、怎么用、在 A 股到底有没有用，以及报告页据此补了什么
 - [报告技术分析方案](%E6%96%87%E6%A1%A3/ashare-quant/%E6%8A%A5%E5%91%8A%E6%8A%80%E6%9C%AF%E5%88%86%E6%9E%90%E6%96%B9%E6%A1%88.html) · [线上](https://lhanman.github.io/p/ashare-report-ta-plan/) · 2026-12-11 — 盘前、14:30、收盘三份报告各讲什么，技术指标按什么口径算
 - [外围研究事前规矩](%E6%96%87%E6%A1%A3/ashare-quant/%E5%A4%96%E5%9B%B4%E7%A0%94%E7%A9%B6%E4%BA%8B%E5%89%8D%E8%A7%84%E7%9F%A9.html) · [线上](https://lhanman.github.io/p/ashare-quant-x1-prereg/) · 2026-12-11 — 外围进策略研究开始前定死的规矩，只有一处读数方式待选

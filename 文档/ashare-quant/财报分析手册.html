@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>财报分析手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+<style>
+/* dispatch:doc 起手页 · 全链路文档模板 v1.1：一页纸版式 + 手账彩铅画风。
+   复制这个文件，只改 <title> 和脚本里的 DOC；图从 FIG 里挑一个改，样式不要动。 */
+:root{color-scheme:light;--line:#e2d2b0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#efe6d2;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;padding:clamp(12px,4vw,40px) max(4vw,12px);overflow-x:clip}
+.scroll,.fw{overflow-x:auto}
+.doc{max-width:960px;margin:0 auto}
+.foot{max-width:960px;margin:12px auto 0;font-size:13px;color:#655440}
+.paper{--pp:#fbf5e6;--pi:#33251a;--pa:#b8390a;--pm:#ffc9a0;--pl:#e2d2b0;--pmu:#655440;background-color:var(--pp);color:var(--pi)}
+.dots{background-image:radial-gradient(#e6d9bd 1px,transparent 1.3px);background-size:18px 18px}
+.doc{padding:clamp(20px,4.5vw,48px);border-radius:8px;border:1px solid var(--line);line-height:1.7}
+.doc .dt{font-size:14px;font-weight:600;color:var(--pa)}
+.doc h3{font-size:clamp(24px,3.6vw,32px);line-height:1.22;letter-spacing:-.01em;margin:4px 0 16px}
+.doc .tl{margin:0 0 18px;padding:14px 18px;border:2.5px solid var(--pi);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;max-width:820px}
+.doc .tl b{display:block;font-size:13px;color:var(--pa);margin-bottom:2px}
+.doc .tl p{margin:0;font-size:18px;line-height:1.6;font-weight:500}
+.doc .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px 20px;margin:0 0 22px;font-size:14px;padding-bottom:16px;border-bottom:1.5px dashed var(--pl)}
+.doc .meta dt{color:var(--pmu)}
+.doc .meta dd{margin:0;font-weight:500}
+.doc figure{margin:0 0 6px;padding:10px;border-radius:6px;background-image:radial-gradient(#e6d9bd 1px,transparent 1.3px);background-size:18px 18px}
+.doc .fw svg{display:block;width:100%;min-width:540px;max-width:780px;height:auto}
+.doc figcaption{font-size:14px;color:var(--pmu);margin-top:6px}
+.doc .body{max-width:820px}
+.doc .sec h4{font-size:19px;line-height:1.4;margin:26px 0 6px}
+.doc .sec p{margin:0 0 8px}
+.doc ul{margin:0;padding-left:1.2em}
+.doc li{margin:2px 0}
+.doc table{border-collapse:collapse;width:100%;font-size:15px;margin:2px 0 6px}
+.doc th,.doc td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--pl);vertical-align:top}
+.doc th{font-weight:600;font-size:14px;color:var(--pmu)}
+.doc code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.doc mark{color:inherit;background:linear-gradient(transparent 52%,var(--pm) 52%)}
+.doc .ph{color:var(--pmu)}
+.doc h4 .ph::before{content:"〔"}
+.doc h4 .ph::after{content:"〕"}
+.doc .gd{color:var(--pmu);font-size:15px}
+.doc .hint{font-size:14px;color:var(--pi);background:rgba(255,230,128,.45);padding:8px 12px;border-radius:4px;margin:-6px 0 18px;max-width:820px}
+.tag{display:inline-block;font-size:12px;padding:0 6px;border-radius:4px;margin-right:6px;font-weight:600}
+.tag.add{background:#d3f9d8;color:#2b6a37}
+.tag.mod{background:#fff3bf;color:#7a5d00}
+.tag.del{background:#ffe3e3;color:#b02525}
+td.ok{color:#2b7a3e;font-weight:600;white-space:nowrap}
+td.no{color:#c02525;font-weight:600;white-space:nowrap}
+td.nw{white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.doc th,.doc td{padding:6px 5px}}
+</style>
+</head>
+<body>
+<article class="doc paper" id="doc"><p>正在加载…</p></article>
+<p class="foot">按 dispatch:doc 全链路文档模板编写</p>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script>
+{
+/* ① 内容。字段：type 文档类型 · title 标题（结论句）· tldr 一句话结论 · stage/owner/reader/status/date/up/down 文档卡
+   fig 用 FIG 里哪张图 · cap 图下说明 · secs 正文（t 结论句标题，b 正文 HTML，可用 p/ul/table/mark/code）
+   risks 风险（每条带负责人）· next 下一步 [谁, 何时, 做什么]。面向用户的文档可加 riskH/nextH 改这两节的标题。 */
+const DOC={type:'使用手册 · 财报分析',stage:'发布',
+ title:'看财报按五步走：先看赚钱是不是真的、稳不稳，最后才问贵不贵',owner:'量化助手 · 调研会话',status:'已定稿',date:'2026-12-12',up:'A 股技术分析指标调研（12-11）',down:'AI 个股报告的基本面部分',reader:'使用者',
+ tldr:'你说的“市值率、市净值”标准叫法是市盈率（PE）和市净率（PB），它们只回答“贵不贵”。判断一家公司，顺序是：赚不赚钱 → 赚得好不好 → 是不是真钱 → 稳不稳 → 最后才看贵不贵。银行看 PB，周期股别看 PE，成长股看增长。',
+ fig:'five',cap:'图：五步看完一份财报。前四步判断公司好不好，只有第五步才看价格。',
+ secs:[
+ {t:'三张表是一家店的三本账：成绩单、家底、钱包，只看利润最容易被骗',b:`
+<table><tr><th>表</th><th>像什么</th><th>回答什么</th><th>重点看</th></tr>
+<tr><td class="nw"><b>利润表</b></td><td>成绩单</td><td>这一年卖了多少、最后赚了多少</td><td>营业收入、扣非净利润、毛利率</td></tr>
+<tr><td class="nw"><b>资产负债表</b></td><td>家底</td><td>店里有什么、欠别人多少、真正属于股东的有多少</td><td>净资产、资产负债率、应收账款、存货、商誉</td></tr>
+<tr><td class="nw"><b>现金流量表</b></td><td>钱包</td><td>赚的钱真的收进口袋没有</td><td>经营现金流</td></tr></table>
+<p>三本账要对得上：利润说“赚了”，现金流说“没收到”，就要多留个心。</p>`},
+ {t:'市盈率和市净率只回答“贵不贵”：PE 是几年回本，PB 是买价为家底的几倍',b:`
+<p>举个例子（数字是为了好算编的）：一家奶茶店<mark>开价 100 万</mark>，一年净赚 10 万，净资产 50 万，营收 200 万。</p>
+<table><tr><th>指标</th><th>算法</th><th>例子里</th><th>适合</th><th>小心</th></tr>
+<tr><td class="nw"><b>市盈率 PE</b></td><td>市值 ÷ 净利润</td><td>100÷10 = 10 倍，约 10 年回本</td><td>利润稳定的行业：消费、制造</td><td><mark>周期股陷阱</mark>：钢铁、煤炭、化工、养猪利润最高时 PE 最低，看着便宜，常是高点；亏钱的公司没有 PE</td></tr>
+<tr><td class="nw"><b>市净率 PB</b></td><td>市值 ÷ 净资产</td><td>100÷50 = 2 倍，花 2 块买 1 块家底</td><td>银行、保险、券商、周期股</td><td>低于 1 叫“破净”，不等于便宜：账上资产有坏账或存货跌价，家底就没那么多；轻资产公司不适用</td></tr>
+<tr><td class="nw"><b>市销率 PS</b></td><td>市值 ÷ 营收</td><td>100÷200 = 0.5 倍</td><td>还在亏钱但收入涨得快的新兴科技</td><td>收入不等于利润</td></tr>
+<tr><td class="nw"><b>PEG</b></td><td>PE ÷ 利润年增长率（%）</td><td>PE 30 倍、利润年增 30% → 1</td><td>成长股</td><td>小于 1 偏便宜；增长率是预测的，落空就失效</td></tr>
+<tr><td class="nw"><b>股息率</b></td><td>每股分红 ÷ 股价</td><td>像“房租回报”</td><td>银行、电力、高速、运营商</td><td>股价暴跌也会让它“变高”，要看分红能不能持续</td></tr>
+<tr><td class="nw"><b>估值分位</b></td><td>现在的 PE、PB 在过去几年里排第几</td><td>现在 30% = 比 70% 的时候便宜</td><td>所有标的，自己和自己比</td><td>20% 以下偏便宜，80% 以上偏贵，是经验线</td></tr></table>
+<p class="gd">AI 个股报告和 ETF、指数报告里用的就是估值分位。选股模型的 14 个指标里，ep、bp、sp 是 PE、PB、PS 的倒数，越高越便宜，只用来给几千只票排序。</p>`},
+ {t:'好不好看 ROE，真不真看经营现金流，稳不稳看负债、应收、存货和商誉',b:`
+<table><tr><th>指标</th><th>一句话</th><th>怎么看（经验值）</th><th>红旗</th></tr>
+<tr><td class="nw"><b>ROE</b><br>净资产收益率</td><td>净利润 ÷ 净资产：股东每投 100 块家底，一年赚回多少</td><td>长期（5 年以上）稳定在 15% 以上算优秀，10% 以下一般</td><td>靠借钱撑起来的高 ROE，一遇行业下行就塌</td></tr>
+<tr><td class="nw"><b>毛利率</b></td><td>卖 100 块，扣掉进货成本还剩多少</td><td>高 = 有定价权；重点看趋势</td><td>连续下滑 = 竞争变激烈或成本压不住</td></tr>
+<tr><td class="nw"><b>扣非净利润</b></td><td>扣掉卖资产、拿补贴这类一次性收入，只看主业</td><td>看同比（和去年同一季度比），避开季节影响</td><td>净利润大涨、扣非没涨 = 靠一次性收入撑的</td></tr>
+<tr><td class="nw"><b>经营现金流 ÷ 净利润</b></td><td>赚的利润有多少真的变成了现金</td><td>长期大于或接近 1 = 利润是真钱</td><td>长期远小于 1，或年年为负 = 利润是“白条”</td></tr>
+<tr><td class="nw"><b>资产负债率</b></td><td>总负债 ÷ 总资产：家底里多少是借的</td><td>一般制造业 60% 以下比较稳</td><td>超过 70% 要留神；银行、地产天生高，不能和别的行业比</td></tr>
+<tr><td class="nw"><b>应收账款、存货</b></td><td>客户欠的钱、仓库里没卖掉的货</td><td>增速不该明显快过营收</td><td>涨得比营收快很多 = 硬塞货或货卖不动</td></tr>
+<tr><td class="nw"><b>商誉</b></td><td>收购别的公司时多付的溢价</td><td>占净资产比例越小越稳</td><td>占三成以上，被收购公司一差就要一次性减值</td></tr></table>
+<details><summary>展开：ROE 拆开看（杜邦分析）</summary>
+<p>ROE = 净利率 × 资产周转率 × 杠杆。同样 20% 的 ROE，来路可以完全不同：靠“卖得贵”（净利率高，如白酒）、靠“卖得多”（周转快，如超市），还是靠“借得多”（杠杆高，如银行、地产）。前两种踏实，第三种脆。</p></details>`},
+ {t:'不同行业看的重点不一样：银行看 PB，周期股别看 PE，成长股看增长',b:`
+<table><tr><th>行业类型</th><th>主要看</th><th>原因</th></tr>
+<tr><td class="nw">银行、保险</td><td>PB、股息率、不良率</td><td>家底就是生意本身，利润较稳</td></tr>
+<tr><td class="nw">消费（白酒、家电、食品）</td><td>PE、ROE、毛利率</td><td>利润稳定，看赚钱能力和贵不贵</td></tr>
+<tr><td class="nw">科技、医药成长股</td><td>营收增长、PEG、PS、研发投入</td><td>现在利润少，买的是未来</td></tr>
+<tr><td class="nw">周期（钢、煤、化工、养猪、有色）</td><td>PB、产品价格、行业产能</td><td>利润大起大落，PE 会骗人</td></tr>
+<tr><td class="nw">公用事业（电力、高速、水务）</td><td>股息率、负债率</td><td>像“收租”，看分红稳不稳</td></tr>
+<tr><td class="nw">宽基指数、ETF</td><td>PE/PB 历史分位、股债性价比</td><td>看整个市场贵不贵，不看单家</td></tr></table>
+<p>财报每季度才更新一次，适合判断“这家公司能不能拿”；技术指标每天都在变，适合判断“现在是不是时候”。两个配合用。</p>`}],
+ riskH:'遇到问题',
+ risks:['<b>PE 很低就是便宜吗？</b>不一定。周期股利润最高时 PE 最低，常是高点；先看它是不是周期行业。',
+  '<b>破净（PB 低于 1）能买吗？</b>不能只凭这一条。先看资产有没有坏账、存货有没有跌价。',
+  '<b>净利润大涨要高兴吗？</b>先看扣非净利润和经营现金流。一次性收入撑起来的，明年未必有。',
+  '<b>财报是最新的吗？</b>不是，季度才更新一次，年报在次年 4 月前后。项目里用财报的地方按公告日期筛选，只用当时已经公布的，不会偷看。',
+  '<b>哪些情况要多留个心？</b>利润年年涨但经营现金流年年为负；应收和存货涨得比营收快；商誉占净资产三成以上；频繁换会计师事务所或审计意见不是标准无保留；大股东大比例质押、持续减持。',
+  '<b>15%、60%、70% 这些线是定律吗？</b>不是，都是经验值，各行业不一样。'],
+ nextH:'接下来可以试试',
+ next:[['你','这周','挑一只你关心的票，打开它的 AI 个股报告里的财报摘要，按五步过一遍'],['你','看完之后','告诉我最想让报告里多放哪几个财务指标，我再评估怎么算、放在哪个时点']]};
+
+/* ② 手绘图。FIG 里是 16 种现成画法（viewBox 宽 640），挑最接近的改数据和文字，或照它的写法新加一项。
+   用 D.box/D.arrow/D.text/D.circ/D.person/D.star 等，字号不小于 13，颜色只用 ST 里的。 */
+const ST={font:'"ZCOOL KuaiLe","Kaiti SC","STKaiti",cursive',fs:1.08,paper:'#fbf5e6',ink:'#33251a',acc:'#b8390a',mute:'#6b5944',fills:['#ffe680','#ffc0a8','#a8e6cf','#cdbdf7','#a5d8ff'],fillStyle:'solid',rough:1.7,bow:1.6,sw:1.8,gap:5,fw:1};
+const NS='http://www.w3.org/2000/svg';
+function mk(svg,vb){
+ const st=ST;svg.innerHTML='';svg.setAttribute('viewBox',vb);
+ const rc=rough.svg(svg);let sd=11;
+ const add=n=>{svg.appendChild(n);return n};
+ const O=x=>Object.assign({roughness:st.rough,bowing:st.bow,stroke:st.ink,strokeWidth:st.sw,fillStyle:st.fillStyle,hachureGap:st.gap,fillWeight:st.fw,seed:sd++},x||{});
+ const F=(f,o)=>Object.assign(f?{fill:f}:{},o||{});
+ const D={st,
+  rect:(x,y,w,h,f,o)=>add(rc.rectangle(x,y,w,h,O(F(f,o)))),
+  line:(x1,y1,x2,y2,o)=>add(rc.line(x1,y1,x2,y2,O(o))),
+  circ:(x,y,d,f,o)=>add(rc.circle(x,y,d,O(F(f,o)))),
+  ell:(x,y,w,h,f,o)=>add(rc.ellipse(x,y,w,h,O(F(f,o)))),
+  poly:(p,f,o)=>add(rc.polygon(p,O(F(f,o)))),
+  curve:(p,o)=>add(rc.curve(p,O(o))),
+  lp:(p,o)=>add(rc.linearPath(p,O(o))),
+  head(x,y,a,o){const L=13;D.line(x,y,x-L*Math.cos(a-.42),y-L*Math.sin(a-.42),o);D.line(x,y,x-L*Math.cos(a+.42),y-L*Math.sin(a+.42),o)},
+  arrow(x1,y1,x2,y2,o){D.line(x1,y1,x2,y2,o);D.head(x2,y2,Math.atan2(y2-y1,x2-x1),o)},
+  text(x,y,s,o){o=o||{};const L=String(s).split('\n'),z=(o.size||18)*st.fs;
+   L.forEach((ln,i)=>{const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',x);t.setAttribute('y',y+(i-(L.length-1)/2)*z*1.18+z*.36);
+    t.setAttribute('font-size',z);t.setAttribute('text-anchor',o.anchor||'middle');
+    t.setAttribute('fill',o.color||st.ink);t.setAttribute('font-family',st.font);
+    if(o.halo!==false){t.setAttribute('stroke',st.paper);t.setAttribute('stroke-width',5);t.setAttribute('paint-order','stroke');t.setAttribute('stroke-linejoin','round')}
+    t.textContent=ln;add(t)})},
+  box(x,y,w,h,label,f,o){o=o||{};D.rect(x,y,w,h,f,o.r);D.text(x+w/2,y+h/2,label,{size:o.size||17,color:o.color,halo:false})},
+  person(x,y,c){D.circ(x,y,24,c);D.line(x,y+12,x,y+48);D.line(x-17,y+27,x+17,y+27);D.line(x,y+48,x-12,y+70);D.line(x,y+48,x+12,y+70)},
+  star(cx,cy,R,r,f){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,k=i%2?r:R;p.push([cx+k*Math.cos(a),cy+k*Math.sin(a)])}D.poly(p,f)}
+ };
+ return D;
+}
+const FIG={
+ five:['0 0 640 280',D=>{const s=D.st,F=s.fills;
+  const P=[['①','赚不赚钱','营收\n扣非利润'],['②','赚得好不好','ROE\n毛利率'],['③','是不是真钱','经营现金流\n÷ 利润'],['④','稳不稳','负债 应收\n存货 商誉'],['⑤','贵不贵','PE PB\n历史分位']];
+  P.forEach((p,i)=>{const x=8+i*126;
+   D.rect(x,30,104,112,F[i%5]);
+   D.text(x+52,62,p[0],{size:22,halo:false});D.text(x+52,104,p[1],{size:16,halo:false});
+   D.text(x+52,200,p[2],{size:15,color:s.mute});
+   if(i<4)D.arrow(x+106,86,x+124,86,{stroke:s.acc});});
+  D.text(266,254,'前四步：这家公司好不好',{size:16,color:s.acc});D.text(570,254,'最后才看价格',{size:16,color:s.acc});
+ }]
+};
+
+const tbl=h=>h.replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
+const sec=(h,b)=>`<section class="sec"><h4>${h}</h4><div class="sb">${b}</div></section>`;
+const nextTbl=rows=>'<div class="scroll"><table><tr><th>谁</th><th>何时</th><th>做什么</th></tr>'+rows.map(r=>`<tr><td class="nw">${r[0]}</td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join('')+'</table></div>';
+const metaHTML=m=>`<dl class="meta">${m.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl>`;
+function egHTML(d){
+ return `<header><div class="dt">${d.type}</div><h3>${d.title}</h3></header>
+ <div class="tl"><b>一句话结论</b><p>${d.tldr}</p></div>
+ ${metaHTML([['阶段',d.stage],['负责人',d.owner],['读者',d.reader],['状态',d.status],['更新',d.date],['上游 → 下游',d.up+' → '+d.down]])}
+ <figure><div class="fw"><svg role="img" aria-label="${d.cap}"></svg></div><figcaption>${d.cap}</figcaption></figure>
+ <div class="body">${d.secs.map(s=>sec(s.t,tbl(s.b))).join('')}
+ ${sec(d.riskH||'风险与待决','<ul>'+d.risks.map(r=>`<li>${r}</li>`).join('')+'</ul>')}
+ ${sec(d.nextH||'下一步',nextTbl(d.next))}</div>`;
+}
+function draw(svg,f){
+ if(!window.rough){svg.parentNode.innerHTML='<p style="padding:20px">手绘图要加载 rough.js，当前网络没加载成功。</p>';return}
+ try{f[1](mk(svg,f[0]))}catch(e){console.error(e)}
+}
+const el=document.getElementById('doc');
+el.innerHTML=egHTML(DOC);
+const go=()=>{const s=el.querySelector('svg');if(s)draw(s,FIG[DOC.fig])};
+go();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);
+}
+</script>
+</body>
+</html>
