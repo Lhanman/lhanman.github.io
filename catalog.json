@@ -39,6 +39,19 @@
       "path": "文档/daily-news/晨星报技术架构方案.html"
     },
     {
+      "slug": "ashare-ta-indicators",
+      "title": "A股技术指标调研",
+      "description": "A 股技术分析常用指标：是什么、常用参数、怎么用、坑和公开研究证据",
+      "tags": [
+        "量化",
+        "技术分析"
+      ],
+      "project": "ashare-quant",
+      "created": "2026-12-11",
+      "updated": "2026-12-11",
+      "path": "文档/ashare-quant/A股技术指标调研.html"
+    },
+    {
       "slug": "ashare-quant-x1-prereg",
       "title": "外围研究事前规矩",
       "description": "外围进策略研究开始前定死的规矩，只有一处读数方式待选",
